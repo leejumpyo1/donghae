@@ -130,10 +130,14 @@ ol.steps,ul.ck{margin:0;padding-left:22px}ol.steps li,ul.ck li{margin:4px 0}
 .chips2 button{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
 .chips2 button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .chips2 button:disabled{opacity:.4;cursor:default}.chips2 .clr{border-style:dashed}
-.ct{border-collapse:collapse;min-width:100%;font-size:14px}
+.cmp .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:8px}
+.ct{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px}
+.ct tbody th,.ct thead th:first-child{position:sticky;left:0;z-index:1;background:var(--panel);box-shadow:1px 0 0 var(--line)}
+.ct thead th:first-child{background:light-dark(#f7f8f9,#191c1f)}
 .ct th,.ct td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:140px}
 .ct thead th{font:700 15px "Inter Tight",sans-serif;background:light-dark(#f7f8f9,#191c1f)}
 .ct tbody th{color:var(--mute);font-weight:500;min-width:120px}
+@media(max-width:600px){.ct{font-size:13px}.ct th,.ct td{min-width:124px;padding:7px 8px}.ct tbody th{min-width:92px;max-width:92px}}
 @media(max-width:860px){.sp-grid{grid-template-columns:minmax(0,1fr)}.sp-figs{position:static}}
 @media(max-width:600px){.st tr{display:grid}.st th{width:auto;border-bottom:0;padding-bottom:0;background:none;font-size:13px}.st td{padding-top:2px}.tile b{font-size:20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 header .topnav{display:flex;justify-content:flex-start;gap:4px;padding-block:0}
@@ -684,7 +688,7 @@ function specRows(s){return ROWS.map(sec=>[sec,sec[2].filter(r=>s.v[r[0]])]).fil
 function specText(name){const s=SPEC[name];let out=[name+" — "+(L==="ko"?"제원":"Technical specification")];
   for(const [sec,rows] of specRows(s)){out.push("",(L==="ko"?sec[1]:sec[0]).toUpperCase());for(const r of rows)out.push(`${LBL(r)}: ${s.v[r[0]]}`)}
   out.push("","DONGHAE MACHINERY & AVIATION Co., Ltd");return out.join("\n")}
-const CMPROWS=[["height"],["floor"],["reach"],["bucketCap"],["bucketRot"],["slew"],["arm"],["winch"],["span"],["dimAfter"],["vehicle"],["chassis"],["oil"]];
+const CMPROWS=[["height"],["floor"],["reach"],["bucketCap","Bucket load","버킷 적재 하중"],["bucketRot","Bucket rotation","버킷 회전"],["slew","Slewing","선회"],["arm","Arm boom rotation","암 붐 회전"],["winch"],["span","Outrigger span","아웃트리거 최대 폭"],["dimAfter"],["vehicle"],["chassis"],["oil","Oil tank","오일 탱크"]];
 function rowDef(k){for(const sec of ROWS)for(const r of sec[2])if(r[0]===k)return r}
 function renderSpecs(){const name=ser+" "+mod,s=SPEC[name];if(!s){$("#specs").innerHTML="";return}
   const tiles=TILES.filter(x=>s.v[x[0]]).map(x=>`<div class="tile"><b>${esc(s.v[x[0]])}</b><span>${esc(LBL(x))}</span></div>`).join("");
@@ -693,7 +697,7 @@ function renderSpecs(){const name=ser+" "+mod,s=SPEC[name];if(!s){$("#specs").in
   const figs=(s.img==="DHT120"?`<p class="fn">${esc(t("noWR"))}</p>`:fig("wr",t("wr")))+(s.noOD?`<p class="fn">${esc(t("note120"))}</p>`:fig("od",t("od")));
   const others=SERIES.flatMap(sr=>sr.m.map(m=>sr.k+" "+m[0])).filter(k=>SPEC[k]&&k!==name);
   const cols=[name,...cmp.filter(k=>SPEC[k])];
-  const ctab=cmp.length?`<div class="scroll"><table class="ct"><thead><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${CMPROWS.map(([k])=>{const r=rowDef(k);if(!cols.some(c=>SPEC[c].v[k]))return "";
+  const ctab=cmp.length?`<div class="scroll"><table class="ct"><thead><tr><th></th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${CMPROWS.map(([k,en,ko])=>{const r=en?[k,en,ko]:rowDef(k);if(!cols.some(c=>SPEC[c].v[k]))return "";
      return `<tr><th>${esc(LBL(r))}</th>${cols.map(c=>`<td>${esc(SPEC[c].v[k]||"—")}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>`:"";
   $("#specs").innerHTML=`<h1>${esc(name)}</h1>
    <div class="tiles" aria-label="${esc(t("keyF"))}">${tiles}</div>
