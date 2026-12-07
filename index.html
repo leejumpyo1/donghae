@@ -313,8 +313,8 @@ if($("#teeth"))$("#teeth").innerHTML=Array.from({length:12},(_,i)=>`<rect x="25"
 
 function build(){
  let h="";
- IN.forEach((r,i)=>{h+=`<div class="in-row" style="top:${24+i*20.9}px"><span class="nm${r.id==="LS01"?" pw":i>=10?" pk":""}">${esc(r.lb)}</span><button class="led g" data-id="${r.id}" aria-label="${esc(r.lb)}"></button><span class="ls">${r.id}</span></div>`});
- const X=[240,334,428],Y=[[34,60,86,112],[164,190,216,242],[294,320,346,372]];
+ IN.forEach((r,i)=>{h+=`<div class="in-row" style="top:${29+i*22.53}px"><span class="nm${r.id==="LS01"?" pw":i>=10?" pk":""}">${esc(r.lb)}</span><button class="led g" data-id="${r.id}" aria-label="${esc(r.lb)}"></button><span class="ls">${r.id}</span></div>`});
+ const X=[240,334,428],Y=[[28,54,80,106],[158,184,210,236],[288,314,340,366]];
  OUTCOLS.forEach((blk,b)=>blk.forEach((col,c)=>col.forEach((nm,r)=>{
   h+=`${nm?`<div class="pill" style="left:${X[c]}px;top:${Y[b][r]}px"><span>${esc(nm)}</span><button class="led o" data-id="${esc(nm)}" aria-label="${esc(nm)}"></button></div>`:`<div class="pill nu" style="left:${X[c]}px;top:${Y[b][r]}px" aria-hidden="true"><span></span><i class="x"></i></div>`}`})));
  $("#leds").innerHTML=h;
