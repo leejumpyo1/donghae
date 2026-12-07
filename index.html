@@ -163,6 +163,9 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 @media(max-width:860px){main .wrap{grid-template-columns:minmax(0,1fr)}.detail{position:static;order:-1}}
 @media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr)}.fig{padding:0 12px 12px}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
 @media(prefers-reduced-motion:no-preference){.hl{animation:pulse 1.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px #ffffff00,0 2px 8px #0006}}}
+
+/* Diagnostic tab: controller lamp guide */
+#diag{--card:var(--panel);--mut:var(--mute);--ok:#1fa34a;--warn:#e08a00;--stop:#e8251a;--info:#2f6fd8;padding-top:20px;padding-bottom:40px}#diag h1{font-size:clamp(28px,4vw,44px)}#diag .lead{color:var(--mute);margin:8px 0 18px;max-width:70ch}#diag button{cursor:pointer}#diag .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}@media(max-width:900px){#diag .layout{grid-template-columns:minmax(0,1fr)}}#diag .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}#diag .dgchip{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}#diag .dgchip.act{background:var(--ink);color:var(--card);border-color:var(--ink)}#diag .tools span{font-size:13px;color:var(--mut);margin-right:4px}#diag .fit{position:relative;width:100%}#diag .stage{position:absolute;top:0;left:0;width:760px;height:684px;transform-origin:0 0}#diag .case{position:absolute;inset:0;border-radius:26px;background:linear-gradient(160deg,#ffc83a,#f2a90f 55%,#e09a06);box-shadow:inset 0 2px 0 #fff6,inset 0 -6px 14px #a8700055,0 10px 24px #0004}#diag .screw{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4f4f4,#9a9a9a 70%,#6d6d6d);box-shadow:0 0 0 3px #c98e05,0 1px 2px #0006}#diag .screw::before,#diag .screw::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:3px;background:#555;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px}#diag .screw::after{transform:translate(-50%,-50%) rotate(-45deg)}#diag .face{position:absolute;left:62px;top:52px;width:636px;height:416px;border-radius:18px;background:#0f1c39;border:5px solid #2552b8;overflow:hidden}#diag .ttl{position:absolute;left:0;right:0;top:12px;text-align:center;color:#ff3b30;font:700 22px/1 Inter,sans-serif;letter-spacing:.02em}#diag .mdl{position:absolute;right:20px;top:20px;color:#ff3b30;font:700 12px Inter}#diag .caut{position:absolute;left:18px;top:52px;width:150px;height:342px;border:2px solid #3b6de0;border-radius:6px;padding:8px 9px;color:#ffd75e;font:500 9.6px/1.35 "Noto Sans KR",Inter,sans-serif}#diag .caut h4{margin:0 0 8px;text-align:center;color:#ff5a4e;font-size:12px;font-weight:700;border-bottom:1px solid #3b6de0;padding-bottom:4px}#diag .caut p{margin:0 0 9px}#diag .vbar{position:absolute;width:30px;background:#e8261c;border-radius:4px;color:#ffd75e;font:700 13px Inter;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;letter-spacing:0}#diag .vbar i{font-style:normal;line-height:1}#diag .lsbox{position:absolute;left:286px;top:58px;width:88px;height:338px;background:#1c3c94;border-radius:6px}#diag .in-row{position:absolute;left:46px;height:22px;display:flex;align-items:center;gap:6px}#diag .in-row .nm{width:68px;text-align:right;color:#fff;font:600 12.5px Inter;letter-spacing:.01em}#diag .in-row .nm.pw{color:#ff4d42}#diag .ls{display:inline-block;width:44px;height:19px;border:1.5px solid #6d97ff;border-radius:3px;color:#fff;font:600 12px/16px Inter;text-align:center;background:#123080}#diag .led{width:20px;height:20px;border-radius:50%;border:2px solid #9eb4ff;background:radial-gradient(circle at 40% 35%,#3a4566,#141b30);padding:0;flex:none;position:relative}#diag .led::after{content:"";position:absolute;inset:-9px}#diag .led.on{border-color:#fff}#diag .led.on.g{background:radial-gradient(circle at 40% 35%,#d6ffd9,#38e05a 45%,#13892c);box-shadow:0 0 10px 3px #38e05a99}#diag .led.on.o{background:radial-gradient(circle at 40% 35%,#fff1cf,#ffb020 45%,#c46a00);box-shadow:0 0 10px 3px #ffb02099}#diag .led.sel{outline:3px solid #fff;outline-offset:3px}#diag .pill{position:absolute;height:24px;width:88px;border:1.5px solid #6d97ff;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 3px 0 9px;color:#fff;font:600 12px Inter;background:#13265a}#diag .pill .led{width:18px;height:18px}#diag .foot{position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(#2b55c4,#1f45ab);display:flex;align-items:center;padding:0 22px;gap:16px;color:#fff}#diag .foot svg{flex:none}#diag .foot .co{font:700 22px "Noto Sans KR",sans-serif;letter-spacing:.02em}#diag .foot .co small{font-size:14px;font-weight:500;margin-right:4px}#diag .foot .en{font:500 11px Inter;letter-spacing:.06em;margin-top:2px}#diag .foot .tel{margin-left:auto;text-align:right;font:600 13px Inter}#diag .foot .tel span{display:block;font-weight:500;font-size:11px;margin-top:8px}#diag .code{position:absolute;right:56px;bottom:8px;color:#fff;font:600 11px Inter}#diag .emb{position:absolute;left:150px;top:504px;width:460px;height:130px;border-radius:16px;box-shadow:inset 2px 2px 3px #b37c00aa,inset -2px -2px 3px #ffe08a;display:flex;align-items:center;gap:18px;padding:0 26px;color:#f5b21f;text-shadow:-1px -1px 0 #ffe08a,1px 1px 1px #a87300}#diag .emb b{font:800 46px/1 Inter;letter-spacing:.04em}#diag .emb small{display:block;font:700 11px Inter;letter-spacing:.08em;margin-top:6px}#diag .dgchips{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}#diag .dgchips h3{width:100%;margin:6px 0 0;font-size:13px;color:var(--mut);font-weight:600}#diag .lc{height:40px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}#diag .lc i{width:12px;height:12px;border-radius:50%;background:#8a93a0;opacity:.45}#diag .lc.on.g i{background:#2fcf52;opacity:1;box-shadow:0 0 6px #2fcf52}#diag .lc.on.o i{background:#ffa31a;opacity:1;box-shadow:0 0 6px #ffa31a}#diag .lc.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}@media(max-width:700px){#diag .dgchips{display:flex}}#diag .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}#diag .card+.card{margin-top:14px}#diag .kicker{font-size:13px;color:var(--mut);font-weight:500}#diag .card h2{margin:2px 0 8px;font-size:24px;line-height:1.15;display:flex;align-items:center;gap:10px;flex-wrap:wrap}#diag .dgtag{font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;color:#fff}#diag .dgtag.ok{background:var(--ok)}#diag .dgtag.warn{background:var(--warn)}#diag .dgtag.stop{background:var(--stop)}#diag .dgtag.info{background:var(--info)}#diag .dgtag.off{background:var(--mut)}#diag .state{display:flex;gap:6px;margin:8px 0 12px}#diag .state button{flex:1;height:44px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-weight:600}#diag .state button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--card)}#diag .blk{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}#diag .blk.on{border-color:var(--warn)}#diag .blk.on.ok{border-color:var(--ok)}#diag .blk.on.stop{border-color:var(--stop)}#diag .blk b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}#diag .blk p{margin:0}#diag .dgempty{color:var(--mut);margin:0}#diag ul.lit{list-style:none;margin:0;padding:0}#diag ul.lit li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}#diag ul.lit li:first-child{border-top:0}#diag ul.lit button{border:0;background:none;padding:0;text-align:left;font-weight:600}#diag ul.lit small{display:block;color:var(--mut);font-weight:400}#diag .dgdot{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}#diag .dgnote{font-size:13px;color:var(--mut);margin-top:14px}#diag .src{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;background:var(--line);color:var(--ink)}#diag .src.m{background:#d8f3df;color:#0f5c27}#diag table.sf{width:100%;border-collapse:collapse;font-size:14px}#diag table.sf th,#diag table.sf td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line)}#diag table.sf th{font-size:12px;color:var(--mut);font-weight:600;border-top:0}#diag table.sf td:first-child{font-weight:600}#diag table.sf td small{display:block;color:var(--mut);font-weight:500}#diag .draft{display:inline-block;font-size:12px;font-weight:700;background:#fff3cd;color:#7a5300;border-radius:4px;padding:2px 8px}@media(max-width:700px){#diag table.sf thead{display:none}#diag table.sf tr{display:grid;padding:8px 0;border-top:1px solid var(--line)}#diag table.sf td{border:0;padding:3px 0}#diag table.sf td:not(:first-child)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}@media(prefers-reduced-motion:no-preference){#diag .led{transition:background .15s,box-shadow .2s}}
 </style>
 </head>
 <body>
@@ -172,13 +175,41 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ko">한국어</button></div>
   </div>
 </div>
-<nav class="wrap topnav" id="topnav" aria-label="Sections"><button data-sec="specs" data-i="navP"></button><button data-sec="codes" data-i="navC"></button></nav>
+<nav class="wrap topnav" id="topnav" aria-label="Sections"><button data-sec="specs" data-i="navP"></button><button data-sec="codes" data-i="navC"></button><button data-sec="diag" data-i="navD"></button></nav>
 </header>
 
 <nav class="wrap crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
 <nav class="wrap mtabs" id="mtabs" hidden></nav>
 <section class="wrap specs" id="specs" hidden></section>
 <section class="wrap pick" id="pick" hidden></section>
+<section class="wrap diag" id="diag" hidden>
+ <h1 data-t="h1"></h1>
+ <p class="lead" data-t="lead"></p>
+ <div class="layout">
+  <div>
+   <div class="tools" id="tools"></div>
+   <div class="fit" id="fit"><div class="stage" id="stage">
+    <div class="case"></div>
+    <div class="screw" style="left:22px;top:22px"></div><div class="screw" style="right:22px;top:22px"></div>
+    <div class="screw" style="left:22px;bottom:22px"></div><div class="screw" style="right:22px;bottom:22px"></div>
+    <div class="face" id="face">
+     <div class="vbar" style="left:18px;top:22px;height:338px"><i>S</i><i>E</i><i>N</i><i>S</i><i>O</i><i>R</i><i>&nbsp;</i><i>I</i><i>N</i><i>P</i><i>U</i><i>T</i></div>
+     <div class="vbar" style="right:14px;top:22px;height:380px"><i>O</i><i>U</i><i>T</i><i>P</i><i>U</i><i>T</i><i>&nbsp;</i><i>I</i><i>N</i><i>D</i><i>I</i><i>C</i><i>A</i><i>T</i><i>O</i><i>R</i></div>
+     <div id="leds"></div>
+    </div>
+    <div class="emb"><svg width="84" height="84" viewBox="0 0 56 56" aria-hidden="true"><g fill="none" stroke="#f5b21f" stroke-width="3" style="filter:drop-shadow(-1px -1px 0 #ffe08a) drop-shadow(1px 1px 1px #a87300)"><circle cx="28" cy="28" r="17"/><circle cx="28" cy="28" r="9"/></g></svg>
+     <div><b>DONGHAE</b><small>MACHINERY &amp; AVIATION Co., Ltd.</small></div></div>
+   </div></div>
+   <div class="dgchips" id="chips"></div>
+  </div>
+  <aside>
+   <section class="card" id="info"></section>
+   <section class="card"><div class="kicker" data-t="litT"></div><div id="lit"></div>
+    <p class="dgnote"><span class="draft" data-t="draft"></span> <span data-t="draftL"></span></p></section>
+  </aside>
+ </div>
+ <section class="card" style="margin-top:20px"><h2 data-t="safeT" style="font-size:22px;margin:0 0 8px"></h2><div class="scroll" id="safe"></div></section>
+</section>
 <div id="codes">
 <section class="wrap top">
   <h1 data-i="title"></h1>
@@ -200,6 +231,149 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 
 <script>
 {
+/* Lamp data. sev = what a LIT lamp means: ok (normal), info, warn, stop.
+   Descriptions are a working draft and must be checked against the DHVC-10P manual. */
+const TILT_RES=["Machine stops. Allowed: boom retraction, winch releasing. Slewing is prohibited.","작업 정지. 붐 수축·윈치 풀기만 가능, 선회 금지."];
+const TILT_CHK=["Lifting weight, working radius, outrigger stabilization.","인양 하중, 작업 반경, 아웃트리거 수평 상태."];
+const TILT_SOL=["Retract the boom, release the winch, rotate the boom toward the untilted side.","붐 수축, 윈치 풀기, 기울지 않은 방향으로 붐 선회."];
+const OW_RES=["Winch winding is prohibited, boom extension is limited.","윈치 감기 금지, 붐 신장 제한."];
+const OW_CHK=["Check where the winch hook body is.","윈치 후크 위치 확인."];
+const OW_SOL=["Release the winch (winch down).","윈치 풀기(윈치 다운)."];
+/* m: true = taken from the manual; false = working draft. lit sev: ok / info / warn / stop */
+const IN=[
+ {id:"LS01",lb:"POWER",m:1,sev:"ok",n:["Power (LS PWR)","전원 (LS PWR)"],on:["Power on.","전원 ON."],off:["Power off — check main switch / PTO, battery, fuse and power connector.","전원 OFF — 메인 스위치·PTO, 배터리, 퓨즈, 전원 커넥터 점검."]},
+ {id:"LS02",lb:"BOOM",m:1,sev:"info",n:["Boom stowing sensor","붐 거치 센서"],on:["Boom is stowed on the bracket. Outriggers can be operated only in this state (outrigger interlock).","붐이 거치대에 거치됨. 이 상태에서만 아웃트리거 조작 가능(아웃트리거 인터록)."],off:["Boom is moving / off the bracket — outriggers cannot be operated.","붐 이동 중 / 거치대에서 벗어남 — 아웃트리거 조작 불가."],chk:["If outriggers won't move, check that LS02 is lit with the boom on the bracket.","아웃트리거가 안 움직이면 붐 거치 상태에서 LS02 점등 확인."]},
+ {id:"LS03",lb:"S.FRT",m:1,sev:"info",n:["Slewing front / rear (SL.FR)","선회 전방 / 후방 (SL.FR)"],on:["Boom is located on the front side.","붐이 전방에 위치."],off:["Boom is located on the rear side.","붐이 후방에 위치."]},
+ {id:"LS04",lb:"F.TILT",m:1,sev:"stop",n:["Level sensor — front","수평 센서 — 전방"],on:["Chassis is tilted more than 3° to the front.","차체가 전방으로 3° 이상 기울어짐."],off:["Front tilt within limit — normal.","전방 경사 정상."],res:TILT_RES,chk:TILT_CHK,sol:TILT_SOL},
+ {id:"LS05",lb:"L.TILT",m:1,sev:"stop",n:["Level sensor — left","수평 센서 — 좌측"],on:["Chassis is tilted more than 2° to the left.","차체가 좌측으로 2° 이상 기울어짐."],off:["Left tilt within limit — normal.","좌측 경사 정상."],res:TILT_RES,chk:TILT_CHK,sol:TILT_SOL},
+ {id:"LS06",lb:"R.TILT",m:1,sev:"stop",n:["Level sensor — right","수평 센서 — 우측"],on:["Chassis is tilted more than 2° to the right.","차체가 우측으로 2° 이상 기울어짐."],off:["Right tilt within limit — normal.","우측 경사 정상."],res:TILT_RES,chk:TILT_CHK,sol:TILT_SOL},
+ {id:"LS07",lb:"OT.LEG",m:1,sev:"warn",n:["Outrigger sensor (O/T.S1)","아웃트리거 센서 (O/T.S1)"],on:["Outrigger stabilization is UNSTABLE — boom cannot be operated.","아웃트리거 수평이 불안정 — 붐 조작 불가."],off:["Outriggers are stabilized — boom can be operated.","아웃트리거 안정 — 붐 조작 가능."],chk:["If the boom won't move, LS07 must go out: set all outriggers firmly on the ground.","붐이 안 움직이면 LS07이 꺼져야 함: 모든 아웃트리거를 확실히 접지."]},
+ {id:"LS08",lb:"OT.STS",m:1,sev:"info",n:["Outrigger switch (O/T.S2)","아웃트리거 스위치 (O/T.S2)"],on:["Outrigger switch is turned on.","아웃트리거 스위치 ON."],off:["Outrigger switch is turned off.","아웃트리거 스위치 OFF."]},
+ {id:"LS09",lb:"W.OFF",m:0,sev:"warn",n:["Winch stop","윈치 정지"],on:["Winch stop input active — winch movement cut.","윈치 정지 입력 작동 — 윈치 동작 차단."],off:["Winch free to operate.","윈치 동작 가능."]},
+ {id:"LS10",lb:"A.OFF",m:0,sev:"warn",n:["Auto stop (safety cut)","자동 정지 (안전 차단)"],on:["A safety device has cut operation. Find the active sensor and move back to the safe side.","안전장치가 동작 차단. 작동 센서를 찾아 안전 방향으로 복귀."],off:["No safety cut.","안전 차단 없음."]},
+ {id:"LS11",lb:"W1.OV",m:0,sev:"stop",n:["Winch over-wind #1","윈치 과권 #1"],on:["Hook at the top limit (over-wind).","후크 상한 도달(과권)."],off:["No over-wind.","과권 없음."],res:OW_RES,chk:OW_CHK,sol:OW_SOL,mx:1},
+ {id:"LS12",lb:"W2.OV",m:0,sev:"stop",n:["Winch over-wind #2","윈치 과권 #2"],on:["Second over-wind switch active.","2번 과권 스위치 작동."],off:["No over-wind.","과권 없음."],res:OW_RES,chk:OW_CHK,sol:OW_SOL,mx:1},
+ {id:"LS13",lb:"EPP.ON",m:0,sev:"warn",n:["Emergency pump switch","비상 펌프 스위치"],on:["Emergency pump switch ON — used to stow the boom after engine/pump failure.","비상 펌프 ON — 엔진·펌프 고장 시 붐 수납용."],off:["Emergency pump not requested.","비상 펌프 미사용."]},
+ {id:"LS14",lb:"LS..14",m:0,sev:"info",n:["Spare input 14","예비 입력 14"],on:["Spare input.","예비 입력."],off:["—","—"]},
+ {id:"LS15",lb:"LS..15",m:0,sev:"info",n:["Spare input 15","예비 입력 15"],on:["Spare input.","예비 입력."],off:["—","—"]},
+ {id:"LS16",lb:"LS..16",m:0,sev:"info",n:["Spare input 16","예비 입력 16"],on:["Spare input.","예비 입력."],off:["—","—"]},
+];
+/* Safety devices table from the manual */
+const SAFE=[
+ [["Pressure sensor","압력 센서"],"—",["Prevents chassis overturning; lifting capacity control","차체 전도 방지, 인양 능력 제어"],["Stopping; no boom raising, no boom extension, no winch raising","정지; 붐 기복 업·신장·윈치 감기 불가"],["Lifting weight, working radius","인양 하중, 작업 반경"],["Lower the boom, retract the boom, release the winch","붐 다운, 붐 수축, 윈치 풀기"]],
+ [["F/L/R level sensor","F/L/R 수평 센서"],"LS04 · LS05 · LS06",["Prevents overturning","전도 방지"],TILT_RES,TILT_CHK,TILT_SOL],
+ [["Winch over-wind prevention sensor","윈치 과권 방지 센서"],"—",["Prevents winch over-winding","윈치 과권 방지"],OW_RES,OW_CHK,OW_SOL],
+ [["Winch pressure sensor","윈치 압력 센서"],"—",["Prevents over-lifting","과하중 인양 방지"],["Stops winch operation; prohibits extension / raising / winding","윈치 정지; 신장·기복·감기 금지"],["Check the overloaded material","과적 하물 확인"],["Release the winch, remove the overloaded material","윈치 풀기, 과적 하물 제거"]],
+ [["Bucket safe angle sensor","버킷 안전 각도 센서"],"—",["Prevents falling","추락 방지"],["Alarm or stopping; movement to the tilted direction prohibited","경보 또는 정지; 기운 방향 동작 금지"],["Check bucket tilting","버킷 기울기 확인"],["Keep the bucket horizontal","버킷 수평 유지"]],
+ [["Boom stowing sensor","붐 거치 센서"],"LS02",["Senses outrigger stabilization condition; outrigger interlock","아웃트리거 상태 감지, 아웃트리거 인터록"],["Outriggers can be operated when the boom is stowed on the bracket","붐이 거치대에 거치되면 아웃트리거 조작 가능"],["Check that the related LS is lit","해당 LS 점등 확인"],["—","—"]],
+ [["Outrigger sensor","아웃트리거 센서"],"LS07",["Senses outrigger stabilization condition","아웃트리거 안정 상태 감지"],["Boom can be operated when outriggers are stabilized","아웃트리거 안정 시 붐 조작 가능"],["Check that the related LS goes out","해당 LS 소등 확인"],["—","—"]],
+];
+const OUTN={ "Start":["Engine start","엔진 시동"],"Buz. #1":["Buzzer #1 (alarm)","부저 #1 (경보)"],"Buz. #2":["Buzzer #2 (alarm)","부저 #2 (경보)"],"RPM #1":["Engine speed-up step 1","엔진 RPM 업 1단"],"RPM #2":["Engine speed-up step 2","엔진 RPM 업 2단"],
+ "E.Pump":["Emergency pump motor","비상 펌프 모터"],"AC. On":["Accelerator on","액셀 ON"],"W.BP":["Winch by-pass valve","윈치 바이패스 밸브"],
+ "SW. L":["Slew left","선회 좌"],"SW. R":["Slew right","선회 우"],"Der. U":["Boom up (derrick)","붐 기복 업"],"Der. D":["Boom down (derrick)","붐 기복 다운"],
+ "Tel. E":["Boom extend","붐 신장"],"Tel. R":["Boom retract","붐 수축"],"PF. U":["Platform up","플랫폼 업"],"PF. D":["Platform down","플랫폼 다운"],
+ "W. U":["Winch up","윈치 업"],"W. D":["Winch down","윈치 다운"],"PF. L":["Platform rotate left","플랫폼 회전 좌"],"PF. R":["Platform rotate right","플랫폼 회전 우"]};
+const OUTCOLS=[[["Start","Buz. #1","Buz. #2","RPM #1"],["PP.3-A","PP.3-B","PP.4-A","PP.4-B"],["SW. L","SW. R","Der. U","Der. D"]],
+ [["RPM #2","E.Pump","AC. On","W.BP"],["PP.5-A","PP.5-B","PP.6-A","PP.6-B"],["Tel. E","Tel. R","PF. U","PF. D"]],
+ [["PP.1-A","PP.1-B","PP.2-A","PP.2-B"],["PP.7-A","PP.7-B","PP.8-A","PP.8-B"],["W. U","W. D","PF. L","PF. R"]]];
+const T={en:{appT:"Lamp guide",h1:"Controller lamps — what they mean",lead:"Tap the lamps that are lit on your controller. Each lamp shows what it means and what to check.",
+  sc:"Examples:",scN:"Normal work",scO:"Over-wind",scT:"Chassis tilted",scL:"Outriggers not set",scC:"Clear",
+  input:"Sensor input",output:"Output",lit:"Lit",off:"Off",whenOn:"When lit",whenOff:"When off",pick:"Tap any lamp on the controller.",
+  litT:"Lamps marked as lit",none:"No lamps marked. Tap the lamps you see lit.",
+  outOn:"The controller is sending this command. If the lamp is lit but the part does not move, check the hydraulic side: solenoid valve, its connector and coil, oil pressure.",
+  outOff:"No command. If you operate the lever and this lamp stays off, check the signal side: remote / lever, and the sensor lamps on the left — a safety input may be blocking it.",
+  res:"Machine response",chk:"Check",sol:"What to do",srcM:"From the manual",srcD:"Not in the manual tables yet — draft.",srcMx:"LS number not confirmed; machine response and solution are from the manual (winch over-wind sensor).",srcG:"General rule for outputs",safeT:"Safety devices (from the manual)",cS:"Sensor",cF:"Function",cR:"Machine response",cC:"Check",cX:"What to do",
+  ppOn:"Proportional valve channel is driven. Lit with no movement → check the valve coil, connector and pressure.",ppOff:"Channel not driven.",
+  draft:"Draft",draftL:"LS09–LS16 are not in the manual tables yet; LS01–LS08 and the safety devices follow the manual.",
+  sev:{ok:"Normal",info:"Status",warn:"Caution",stop:"Stop"}},
+ ko:{appT:"램프 안내",h1:"컨트롤러 램프 — 의미와 조치",lead:"컨트롤러에서 켜져 있는 램프를 누르세요. 램프마다 의미와 점검 방법이 표시됩니다.",
+  sc:"예시:",scN:"정상 작업",scO:"과권",scT:"차체 경사",scL:"아웃트리거 미접지",scC:"초기화",
+  input:"센서 입력",output:"출력",lit:"점등",off:"소등",whenOn:"켜져 있을 때",whenOff:"꺼져 있을 때",pick:"컨트롤러의 램프를 눌러 보세요.",
+  litT:"점등으로 표시한 램프",none:"표시한 램프가 없습니다. 켜져 있는 램프를 누르세요.",
+  outOn:"컨트롤러가 이 동작 신호를 보내고 있음. 램프는 켜졌는데 움직이지 않으면 유압 쪽 점검: 솔레노이드 밸브, 커넥터·코일, 유압.",
+  outOff:"신호 없음. 레버를 조작해도 이 램프가 안 켜지면 신호 쪽 점검: 리모컨·레버, 그리고 왼쪽 센서 램프 — 안전 입력이 막고 있을 수 있음.",
+  res:"장비 반응",chk:"점검",sol:"조치",srcM:"매뉴얼 기준",srcD:"매뉴얼 표에 아직 없음 — 초안.",srcMx:"LS 번호 미확인; 장비 반응·조치는 매뉴얼(윈치 과권 방지 센서) 기준.",srcG:"출력 램프 공통 규칙",safeT:"안전장치 (매뉴얼)",cS:"센서",cF:"기능",cR:"장비 반응",cC:"점검",cX:"조치",
+  ppOn:"비례 밸브 채널 구동 중. 켜졌는데 움직임이 없으면 밸브 코일·커넥터·유압 점검.",ppOff:"채널 미구동.",
+  draft:"초안",draftL:"LS09–LS16은 아직 매뉴얼 표에 없음; LS01–LS08과 안전장치는 매뉴얼 기준.",
+  sev:{ok:"정상",info:"상태",warn:"주의",stop:"정지"}}};
+const SC={scN:["LS01","LS03","RPM #1","Der. U"],scO:["LS01","LS11","Buz. #1"],scT:["LS01","LS05","Buz. #1"],scL:["LS01","LS02","LS07","LS08"]};
+
+let L="en",t=T.en,on=new Set(["LS01","LS02"]),sel="LS01";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inById=id=>IN.find(r=>r.id===id);
+const sevCol={ok:"var(--ok)",info:"var(--info)",warn:"var(--warn)",stop:"var(--stop)"};
+
+// gear teeth on the footer logo
+if($("#teeth"))$("#teeth").innerHTML=Array.from({length:12},(_,i)=>`<rect x="25" y="5" width="6" height="8" rx="1" transform="rotate(${i*30} 28 28)"/>`).join("");
+
+function build(){
+ let h="";
+ IN.forEach((r,i)=>{h+=`<div class="in-row" style="top:${24+i*20.9}px"><span class="nm${r.id==="LS01"?" pw":""}">${esc(r.lb)}</span><button class="led g" data-id="${r.id}" aria-label="${esc(r.lb)}"></button><span class="ls">${r.id}</span></div>`});
+ const X=[240,334,428],Y=[[34,60,86,112],[164,190,216,242],[294,320,346,372]];
+ OUTCOLS.forEach((blk,b)=>blk.forEach((col,c)=>col.forEach((nm,r)=>{
+  h+=`<div class="pill" style="left:${X[c]}px;top:${Y[b][r]}px"><span>${esc(nm)}</span><button class="led o" data-id="${esc(nm)}" aria-label="${esc(nm)}"></button></div>`})));
+ $("#leds").innerHTML=h;
+}
+function chips(){
+ const outs=OUTCOLS.flat(2);
+ $("#chips").innerHTML=`<h3>${esc(t.input)}</h3>`+IN.map(r=>`<button class="lc g" data-id="${r.id}"><i></i>${esc(r.lb)}</button>`).join("")+`<h3>${esc(t.output)}</h3>`+outs.map(n=>`<button class="lc o" data-id="${esc(n)}"><i></i>${esc(n)}</button>`).join("");
+}
+function paint(){
+ document.querySelectorAll("#diag .lc").forEach(b=>{const id=b.dataset.id;b.classList.toggle("on",on.has(id));b.classList.toggle("sel",id===sel);b.setAttribute("aria-pressed",on.has(id))});
+ document.querySelectorAll("#diag .led").forEach(b=>{const id=b.dataset.id;b.classList.toggle("on",on.has(id));b.classList.toggle("sel",id===sel);b.setAttribute("aria-pressed",on.has(id))});
+ renderInfo();renderLit();
+}
+function describe(id){
+ const r=inById(id);
+ if(r){const k=L==="ko"?1:0,g=a=>a?a[k]:null;return{grp:t.input,name:g(r.n),code:r.id+" · "+r.lb,sev:r.sev,onTxt:g(r.on),offTxt:g(r.off),res:g(r.res),chk:g(r.chk),sol:g(r.sol),src:r.m?"m":"d",mx:r.mx}}
+ const pp=/^PP\./.test(id),n=OUTN[id];
+ return{grp:t.output,name:pp?(L==="ko"?"비례 밸브 ":"Proportional valve ")+id.slice(3):(n?n[L==="ko"?1:0]:id),code:id,sev:id.startsWith("Buz")?"warn":"info",onTxt:pp?t.ppOn:t.outOn,offTxt:pp?t.ppOff:t.outOff,src:"g"};
+}
+function renderInfo(){
+ if(!sel){$("#info").innerHTML=`<p class="dgempty">${esc(t.pick)}</p>`;return}
+ const d=describe(sel),lit=on.has(sel);
+ $("#info").innerHTML=`<div class="kicker">${esc(d.grp)} · ${esc(d.code)}</div>
+  <h2>${esc(d.name)} ${lit?`<span class="dgtag ${d.sev}">${esc(t.sev[d.sev])}</span>`:`<span class="dgtag off">${esc(t.off)}</span>`}</h2>
+  <div class="state" role="group"><button data-st="1" aria-pressed="${lit}">● ${esc(t.lit)}</button><button data-st="0" aria-pressed="${!lit}">○ ${esc(t.off)}</button></div>
+  <div class="blk ${lit?"on "+d.sev:""}"><b>${esc(t.whenOn)}</b><p>${esc(d.onTxt)}</p></div>
+  <div class="blk ${lit?"":"on warn"}"><b>${esc(t.whenOff)}</b><p>${esc(d.offTxt)}</p></div>
+  ${d.res?`<div class="blk"><b>${esc(t.res)}</b><p>${esc(d.res)}</p></div>`:""}
+  ${d.chk?`<div class="blk"><b>${esc(t.chk)}</b><p>${esc(d.chk)}</p></div>`:""}
+  ${d.sol?`<div class="blk on ok"><b>${esc(t.sol)}</b><p>${esc(d.sol)}</p></div>`:""}
+  <p class="dgnote">${d.src==="m"?`<span class="src m">${esc(t.srcM)}</span>`:d.src==="d"?`<span class="draft">${esc(t.draft)}</span> ${esc(d.mx?t.srcMx:t.srcD)}`:`<span class="src">${esc(t.srcG)}</span>`}</p>`;
+}
+function renderLit(){
+ const ids=[...on];
+ if(!ids.length){$("#lit").innerHTML=`<p class="dgempty">${esc(t.none)}</p>`;return}
+ const rank={stop:0,warn:1,info:2,ok:3};
+ const rows=ids.map(id=>({id,d:describe(id)})).sort((a,b)=>rank[a.d.sev]-rank[b.d.sev]);
+ $("#lit").innerHTML=`<ul class="lit">${rows.map(({id,d})=>`<li><span class="dgdot" style="background:${sevCol[d.sev]}"></span><div><button data-go="${esc(id)}">${esc(d.code)} — ${esc(d.name)}</button><small>${esc(d.onTxt)}</small></div></li>`).join("")}</ul>`;
+}
+function safe(){const k=L==="ko"?1:0;
+ $("#safe").innerHTML=`<table class="sf stack"><thead><tr><th>${esc(t.cS)}</th><th>${esc(t.cF)}</th><th>${esc(t.cR)}</th><th>${esc(t.cC)}</th><th>${esc(t.cX)}</th></tr></thead><tbody>${SAFE.map(r=>`<tr><td>${esc(r[0][k])}<small>${esc(r[1])}</small></td><td data-l="${esc(t.cF)}">${esc(r[2][k])}</td><td data-l="${esc(t.cR)}">${esc(r[3][k])}</td><td data-l="${esc(t.cC)}">${esc(r[4][k])}</td><td data-l="${esc(t.cX)}">${esc(r[5][k])}</td></tr>`).join("")}</tbody></table>`}
+function tools(){
+ $("#tools").innerHTML=`<span>${esc(t.sc)}</span>`+["scN","scO","scT","scL","scC"].map(k=>`<button class="dgchip" data-sc="${k}">${esc(t[k])}</button>`).join("");
+}
+function lang(l){L=l;t=T[l];
+ document.querySelectorAll("#diag [data-t]").forEach(e=>e.textContent=t[e.dataset.t]);tools();chips();safe();paint()}
+
+document.getElementById("diag").addEventListener("click",e=>{
+ const led=e.target.closest(".led,.lc");
+ if(led){const id=led.dataset.id;if(sel===id){on.has(id)?on.delete(id):on.add(id)}else{sel=id;if(!on.has(id))on.add(id)}paint();return}
+ const st=e.target.closest("[data-st]");if(st&&sel){st.dataset.st==="1"?on.add(sel):on.delete(sel);paint();return}
+ const go=e.target.closest("[data-go]");if(go){sel=go.dataset.go;paint();return}
+ const sc=e.target.closest("[data-sc]");if(sc){on=new Set(SC[sc.dataset.sc]||[]);sel=[...on].map(id=>({id,d:describe(id)})).sort((a,b)=>({stop:0,warn:1,info:2,ok:3})[a.d.sev]-({stop:0,warn:1,info:2,ok:3})[b.d.sev])[0]?.id||null;paint();return}
+});
+// scale the 920×800 device drawing to the column width
+const fit=$("#fit"),stage=$("#stage");
+const ro=new ResizeObserver(()=>{const crop=window.innerWidth<700,W=crop?636:760,H=crop?416:684,ox=crop?62:0,oy=crop?52:0,k=fit.clientWidth/W;
+ stage.style.transform=`scale(${k}) translate(${-ox}px,${-oy}px)`;fit.style.height=H*k+"px";fit.style.overflow="hidden";fit.style.borderRadius=crop?"10px":"0"});ro.observe(fit);
+build();window.DIAG={render:l=>{if(l!==L||!done){done=true;lang(l)}}};let done=false;
+}
+
+</script>
+<script>
+{
 const T={
 en:{brand:"Donghae Service",brandSub:"Products & error codes",model:"Model",title:"Find an error code and how to fix it",
 lead:"Type the code from the display (e.g. P13, E08) or a word like “joystick”. Codes can be read on the bucket, main and post circuit boards; press “Error” on the lower controller to show them.",
@@ -207,7 +381,7 @@ ph:"Search code or word…",all:"All",none:"No codes match. Try only the number,
 err:"Error",sol:"Solution (checking point)",shown:"Related part",relS:"Related sensor",pos:"Install position",kind:"Type",range:"Normal output",
 s1:"Breakage symptom 1",s2:"Breakage symptom 2",rep:"Repair",ck:"General checks",copy:"Copy link to this code",copied:"Link copied",
 src:"Source: DHT 150S/150AS/160S/160AS Maintenance Manual, “Inspection and Diagnosis”, p.",src2:"Source: DHS 950L / DHS 1200L Maintenance Manual, “5. Error and restriction codes”, p.",sym:"Symptom",notes:"Warnings",lead2:"Type the code from the display (e.g. A.5, D.2) or a word like “winch”. Codes apply to both DHS 950L and DHS 1200L.",tr:"English translation from the Korean manual — to be checked.",
-waT:"Send to service (WhatsApp)",waL:"Fill in both fields, then choose the service group in WhatsApp.",sn:"Serial number",snPh:"e.g. DH260521-8",pn:"Program no.",cm:"Comment (optional)",cmPh:"Where, what happened…",waB:"Send to WhatsApp",waCp:"Copy text",waNeed:"Enter the serial number and program no.",waCopied:"Text copied",mReq:"Service request",mModel:"Model",mErr:"Error",mSym:"Symptom",mSol:"Solution (manual)",mCm:"Comment",mLink:"Link",pickS:"Choose a series",pickSl:"Select the equipment series, then the model.",pickM:"Choose a model",pickMl:"Grey models have no data yet.",series:"Series",nodata:"No data yet",models:n=>n+(n===1?" model":" models"),open:"Open codes",navP:"Products",navC:"Error codes",pickSlP:"Select the series, then the model, to see its specifications.",tSpecs:"Specifications",tCodes:"Error codes",noCodes:"No error codes for this model yet.",cpSpec:"Copy specifications",cpDone:"Copied",cmpT:"Compare models",cmpTo:n=>"Compare models to "+n,cmpL:"Pick up to 3 models to compare with this one.",cmpClear:"Clear",wr:"Working range diagram",od:"Overall dimensions",full:"Open full size",srcS:"Source: ",valNote:"Values as written in the manufacturer's specification.",note950:"The general information page of the same document states 7 m.",note120:"The overall dimension drawing in this document is labelled DHT 110, so it is not shown.",noWR:"No working range diagram in the document.",keyF:"Key figures",
+waT:"Send to service (WhatsApp)",waL:"Fill in both fields, then choose the service group in WhatsApp.",sn:"Serial number",snPh:"e.g. DH260521-8",pn:"Program no.",cm:"Comment (optional)",cmPh:"Where, what happened…",waB:"Send to WhatsApp",waCp:"Copy text",waNeed:"Enter the serial number and program no.",waCopied:"Text copied",mReq:"Service request",mModel:"Model",mErr:"Error",mSym:"Symptom",mSol:"Solution (manual)",mCm:"Comment",mLink:"Link",pickS:"Choose a series",pickSl:"Select the equipment series, then the model.",pickM:"Choose a model",pickMl:"Grey models have no data yet.",series:"Series",nodata:"No data yet",models:n=>n+(n===1?" model":" models"),open:"Open codes",navP:"Products",navC:"Error codes",navD:"Diagnostic",pickSlP:"Select the series, then the model, to see its specifications.",tSpecs:"Specifications",tCodes:"Error codes",noCodes:"No error codes for this model yet.",cpSpec:"Copy specifications",cpDone:"Copied",cmpT:"Compare models",cmpTo:n=>"Compare models to "+n,cmpL:"Pick up to 3 models to compare with this one.",cmpClear:"Clear",wr:"Working range diagram",od:"Overall dimensions",full:"Open full size",srcS:"Source: ",valNote:"Values as written in the manufacturer's specification.",note950:"The general information page of the same document states 7 m.",note120:"The overall dimension drawing in this document is labelled DHT 110, so it is not shown.",noWR:"No working range diagram in the document.",keyF:"Key figures",
 foot:"Donghae Machinery & Aviation Co., Ltd.\nThis information is for reference only.",foot2:"For more information, please contact",
 preT:"Pre-check procedure (do it daily)",
 pre:["Stabilize the outriggers at minimum extension.","Turn the boom right and place it in the rest position.","Set the boom up/down angle to 10°.","Press the “Pre-check” button.","Read the code on the display: an error shows a code with an alarm; no error shows “---” with no alarm."],
@@ -219,7 +393,7 @@ ph:"코드 또는 단어 검색…",all:"전체",none:"일치하는 코드가 �
 err:"에러",sol:"조치(점검 포인트)",shown:"관련 부위",relS:"관련 센서",pos:"설치 위치",kind:"종류",range:"정상 출력",
 s1:"고장 증상 1",s2:"고장 증상 2",rep:"정비",ck:"일반 점검 항목",copy:"이 코드 링크 복사",copied:"링크 복사됨",
 src:"출처: DHT 150S/150AS/160S/160AS 정비 매뉴얼 “점검 및 진단”, p.",src2:"출처: DHS 950L / DHS 1200L 정비 매뉴얼 “5. 에러 및 규제 코드”, p.",sym:"증상",notes:"경고",lead2:"디스플레이에 표시된 코드(예: A.5, D.2)나 “윈치” 같은 단어를 입력하세요. 코드는 DHS 950L과 DHS 1200L에 공통입니다.",tr:"",
-waT:"서비스 요청 (WhatsApp)",waL:"두 칸을 모두 입력한 뒤 WhatsApp에서 서비스 그룹을 선택하세요.",sn:"장비 시리얼 번호",snPh:"예: DH260521-8",pn:"프로그램 번호",cm:"메모 (선택)",cmPh:"장소, 상황 등…",waB:"WhatsApp으로 보내기",waCp:"텍스트 복사",waNeed:"시리얼 번호와 프로그램 번호를 입력하세요.",waCopied:"복사됨",mReq:"서비스 요청",mModel:"모델",mErr:"에러",mSym:"증상",mSol:"조치 (매뉴얼)",mCm:"메모",mLink:"링크",pickS:"시리즈 선택",pickSl:"장비 시리즈를 고른 다음 모델을 선택하세요.",pickM:"모델 선택",pickMl:"회색 모델은 아직 자료가 없습니다.",series:"시리즈",nodata:"자료 준비 중",models:n=>"모델 "+n+"개",open:"코드 보기",navP:"제품",navC:"에러 코드",pickSlP:"시리즈와 모델을 선택하면 제원을 볼 수 있습니다.",tSpecs:"제원",tCodes:"에러 코드",noCodes:"이 모델의 에러 코드는 아직 없습니다.",cpSpec:"제원 복사",cpDone:"복사됨",cmpT:"모델 비교",cmpTo:n=>n+" 기준 모델 비교",cmpL:"이 모델과 비교할 모델을 최대 3개까지 고르세요.",cmpClear:"초기화",wr:"작업 범위도",od:"외형 치수도",full:"크게 보기",srcS:"출처: ",valNote:"값은 제조사 사양서(영문) 표기 그대로입니다.",note950:"같은 문서의 일반 정보 페이지에는 7 m로 표기되어 있습니다.",note120:"이 문서의 외형 치수도는 DHT 110으로 표기되어 있어 표시하지 않습니다.",noWR:"문서에 작업 범위도가 없습니다.",keyF:"주요 제원",
+waT:"서비스 요청 (WhatsApp)",waL:"두 칸을 모두 입력한 뒤 WhatsApp에서 서비스 그룹을 선택하세요.",sn:"장비 시리얼 번호",snPh:"예: DH260521-8",pn:"프로그램 번호",cm:"메모 (선택)",cmPh:"장소, 상황 등…",waB:"WhatsApp으로 보내기",waCp:"텍스트 복사",waNeed:"시리얼 번호와 프로그램 번호를 입력하세요.",waCopied:"복사됨",mReq:"서비스 요청",mModel:"모델",mErr:"에러",mSym:"증상",mSol:"조치 (매뉴얼)",mCm:"메모",mLink:"링크",pickS:"시리즈 선택",pickSl:"장비 시리즈를 고른 다음 모델을 선택하세요.",pickM:"모델 선택",pickMl:"회색 모델은 아직 자료가 없습니다.",series:"시리즈",nodata:"자료 준비 중",models:n=>"모델 "+n+"개",open:"코드 보기",navP:"제품",navC:"에러 코드",navD:"진단",pickSlP:"시리즈와 모델을 선택하면 제원을 볼 수 있습니다.",tSpecs:"제원",tCodes:"에러 코드",noCodes:"이 모델의 에러 코드는 아직 없습니다.",cpSpec:"제원 복사",cpDone:"복사됨",cmpT:"모델 비교",cmpTo:n=>n+" 기준 모델 비교",cmpL:"이 모델과 비교할 모델을 최대 3개까지 고르세요.",cmpClear:"초기화",wr:"작업 범위도",od:"외형 치수도",full:"크게 보기",srcS:"출처: ",valNote:"값은 제조사 사양서(영문) 표기 그대로입니다.",note950:"같은 문서의 일반 정보 페이지에는 7 m로 표기되어 있습니다.",note120:"이 문서의 외형 치수도는 DHT 110으로 표기되어 있어 표시하지 않습니다.",noWR:"문서에 작업 범위도가 없습니다.",keyF:"주요 제원",
 foot:"동해기계항공(주)\n본 정보는 참고용입니다.",foot2:"추가 문의:",
 preT:"사전점검 절차 (매일 실시 권장)",
 pre:["아웃트리거를 최소 확장 상태로 설치합니다.","붐을 우측으로 선회하여 레스트 위치에 놓습니다.","붐 기복 각도를 10°로 맞춥니다.","“Pre-check” 버튼을 누릅니다.","디스플레이의 코드를 확인합니다: 이상 시 에러 코드 표시 및 경보음, 정상 시 “---” 표시, 경보음 없음."],
@@ -670,7 +844,7 @@ function renderDetail(){
   $("#cp").onclick=async e=>{try{await navigator.clipboard.writeText(location.href.split("#")[0]+"#"+x.id);e.target.textContent=t("copied")}catch(err){e.target.textContent="#"+x.id}};
 }
 
-function hashFor(id){return "#"+[ser,mod,id||view].filter(Boolean).join("-").toLowerCase()}
+function hashFor(id){if(view==="diag")return "#diag";return "#"+[ser,mod,id||view].filter(Boolean).join("-").toLowerCase()}
 function setHash(){const hh=hashFor(cur);if(location.hash!==hh)history.replaceState(null,"",hh||location.pathname+location.search)}
 function renderCrumbs(){
   if(!ser){$("#crumbs").innerHTML="";return}
@@ -718,6 +892,8 @@ function render(){document.documentElement.lang=L;
   renderCrumbs();
   const showM=!!(ser&&mod);$("#pick").hidden=showM;$("#mtabs").hidden=true;
   document.querySelectorAll("#topnav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sec===view));
+  const dg=view==="diag";$("#diag").hidden=!dg;
+  if(dg){$("#crumbs").innerHTML="";$("#pick").hidden=true;$("#codes").hidden=true;$("#specs").hidden=true;if(window.DIAG)DIAG.render(L);return}
   $("#codes").hidden=!(showM&&view==="codes");$("#specs").hidden=!(showM&&view==="specs");
   if(!showM){renderPick();return}
   if(view==="specs"){renderSpecs();return}
@@ -736,7 +912,7 @@ $("#pick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.s){ser=b.dataset.s;mod=null}
   if(b.dataset.m){mod=b.dataset.m;const d=SERIES.find(v=>v.k===ser).m.find(m=>m[0]===mod)[1];if(d)setModel(d);cmp=[];cur=null;$("#q").value=""}
   setHash();render();scrollTo({top:0})});
-$("#topnav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.sec===view)return;view=b.dataset.sec;cur=null;
+$("#topnav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.sec===view)return;view=b.dataset.sec;cur=null;if(view==="diag"){ser=null;mod=null}
   if(ser&&mod){const m=SERIES.find(v=>v.k===ser).m.find(v=>v[0]===mod);if(!modOk(ser,m))mod=null}
   setHash();render();scrollTo({top:0})});
 $("#mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;view=b.dataset.v;cur=null;setHash();render()});
@@ -748,7 +924,7 @@ $("#list").addEventListener("click",e=>{const b=e.target.closest(".row");if(b)op
 document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;try{localStorage.setItem("dh-lang",L)}catch(err){}render()});
 function fromHash(){const p=location.hash.slice(1).toUpperCase().split("-").filter(Boolean);
   ser=null;mod=null;cur=null;if(!p.length)return;
-  const V=x=>x==="SPECS"?"specs":x==="CODES"?"codes":null;
+  const V=x=>x==="SPECS"?"specs":x==="CODES"?"codes":x==="DIAG"?"diag":null;
   if(V(p[0])){view=V(p[0]);return}
   if(p[1]&&V(p[1])){const s0=SERIES.find(v=>v.k===p[0]);if(s0){ser=s0.k;view=V(p[1]);return}}
   const s=SERIES.find(v=>v.k===p[0]);
