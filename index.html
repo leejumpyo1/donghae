@@ -536,7 +536,7 @@ const PT={
   delQ:"Delete order {n}? This can't be undone.",cancel:"Cancel",ok:"Delete",allA:"All arrived",allS:"All shipped",
   addT:"+ Add an order by hand",fNo:"Order no. *",fCust:"Customer",fDate:"Order date",fDue:"Ship by",fItems:"Parts — one per line",
   itemsHint:"Line format: part no. ; name ; qty. Example: DH-1234 ; Boom cylinder ; 2",save:"Save order",
-  emptyT:"No orders yet",emptyL:"Send a screenshot or file from the company system in the chat — Claude adds the orders here.",nothing:"Nothing found.",
+  showD:"Show names & specs",hideD:"Hide names & specs",emptyT:"No orders yet",emptyL:"Send a screenshot or file from the company system in the chat — Claude adds the orders here.",nothing:"Nothing found.",
   loading:"Loading…",wrong:"Wrong PIN.",net:"Can't reach the server — check the connection and press Refresh.",notcfg:"Storage is not set up on the server yet.",
   saveErr:"Not saved — check the connection.",needNo:"Enter the order number.",added:"Order added",updated:"Updated"},
  ko:{title:"부품 주문",refresh:"새로고침",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 주문번호, 고객, 부품번호…",
@@ -548,14 +548,14 @@ const PT={
   delQ:"주문 {n}을(를) 삭제할까요? 되돌릴 수 없습니다.",cancel:"취소",ok:"삭제",allA:"전체 입고",allS:"전체 발송",
   addT:"+ 주문 직접 추가",fNo:"주문번호 *",fCust:"고객",fDate:"주문일",fDue:"발송 기한",fItems:"부품 — 한 줄에 하나",
   itemsHint:"형식: 부품번호 ; 품명 ; 수량. 예: DH-1234 ; 붐 실린더 ; 2",save:"주문 저장",
-  emptyT:"아직 주문이 없습니다",emptyL:"회사 시스템의 스크린샷이나 파일을 채팅으로 보내면 Claude가 여기에 입력합니다.",nothing:"검색 결과 없음.",
+  showD:"품목명·규격 보기",hideD:"품목명·규격 숨기기",emptyT:"아직 주문이 없습니다",emptyL:"회사 시스템의 스크린샷이나 파일을 채팅으로 보내면 Claude가 여기에 입력합니다.",nothing:"검색 결과 없음.",
   loading:"불러오는 중…",wrong:"PIN이 틀렸습니다.",net:"서버에 연결할 수 없습니다 — 연결 확인 후 새로고침.",notcfg:"서버 저장소가 아직 설정되지 않았습니다.",
   saveErr:"저장 안 됨 — 연결을 확인하세요.",needNo:"주문번호를 입력하세요.",added:"주문 추가됨",updated:"업데이트됨"}};
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let L="en",t=PT.en,orders={},filter="all",open=new Set(),pin=LS.get("dh-pin")||"",loaded=false,busy=false;
+let L="en",t=PT.en,orders={},filter="all",open=new Set(),pin=LS.get("dh-pin")||"",loaded=false,busy=false,showD=LS.get("dh-po-d")==="1";
 const pending={},timers={},saving={};
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
@@ -570,7 +570,7 @@ const stLabel=s=>({wait:t.stWait,pack:t.stPack,ship:t.stShip,done:t.stDone})[s];
 const bcls=s=>({wait:"wait",pack:"pack",ship:"pack",done:"done"})[s];
 function sorted(){return Object.entries(orders).map(([id,o])=>({id,o})).sort((a,b)=>{const da=stage(a.o)==="done",db=stage(b.o)==="done";if(da!==db)return da?1:-1;
  return String(b.o.date||"").localeCompare(String(a.o.date||""))||String(b.o.no||"").localeCompare(String(a.o.no||""))})}
-function match(o,q){if(!q)return true;q=q.toLowerCase();return [o.no,o.customer,o.note,o.track,...(o.items||[]).flatMap(i=>[i.pn,i.name])].some(v=>String(v||"").toLowerCase().includes(q))}
+function match(o,q){if(!q)return true;q=q.toLowerCase();return [o.no,o.customer,o.note,o.track,...(o.items||[]).flatMap(i=>[i.pn,i.name,i.spec])].some(v=>String(v||"").toLowerCase().includes(q))}
 function prog(o){const it=o.items||[],n=it.length*3||1,c=f=>it.filter(i=>i[f]).length;
  return `<div class="po-prog" aria-hidden="true"><span style="width:${c("s")/n*100}%;background:var(--po-ok)"></span><span style="width:${c("p")/n*100}%;background:var(--po-blue)"></span><span style="width:${c("a")/n*100}%;background:var(--po-amb)"></span></div>`}
 function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
@@ -580,7 +580,7 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
   <span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span></div>
  ${prog(o)}
  <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
- ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}</div>`:""}</td>
+ ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${showD&&i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-pname">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}</div>`:""}</td>
   ${["a","p","s"].map(f=>`<td class="po-tk"><button class="po-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.cA,p:t.cP,s:t.cS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("")}</tr>`).join("")}
  </tbody></table>
  ${op?`<div class="po-of">
@@ -591,7 +591,7 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
  </article>`}
 function renderSum(){const all=Object.values(orders),c={wait:0,pack:0,ship:0,done:0};all.forEach(o=>c[stage(o)]++);
  $("#po-sum").innerHTML=[[t.sAll,all.length],[t.sWait,c.wait],[t.sPack,c.pack+c.ship],[t.sShip,c.done]].map(([l,n])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
- $("#po-chips").innerHTML=[["all",t.fAll],["wait",t.fWait],["pack",t.fPack],["ship",t.fToShip],["done",t.fDone]].map(([k,l])=>`<button class="po-chip" data-pf="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join("")}
+ $("#po-chips").innerHTML=[["all",t.fAll],["wait",t.fWait],["pack",t.fPack],["ship",t.fToShip],["done",t.fDone]].map(([k,l])=>`<button class="po-chip" data-pf="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join("")+`<button class="po-chip" data-pd="1" aria-pressed="${showD}">${esc(showD?t.hideD:t.showD)}</button>`}
 function renderList(){const q=$("#po-q").value.trim(),rows=sorted().filter(({o})=>match(o,q)&&(filter==="all"||stage(o)===filter));
  if(!Object.keys(orders).length){$("#po-list").innerHTML=loaded?`<div class="po-empty"><b>${esc(t.emptyT)}</b>${esc(t.emptyL)}</div>`:"";return}
  $("#po-list").innerHTML=rows.length?rows.map(({id,o})=>card(id,o)).join(""):`<div class="po-empty">${esc(t.nothing)}</div>`}
@@ -617,6 +617,7 @@ const root=document.getElementById("orders");
 root.addEventListener("click",e=>{
  if(e.target.closest("#po-ref")){load();return}
  if(e.target.closest("#po-out")){pin="";LS.del("dh-pin");orders={};loaded=false;draw();return}
+ const pd=e.target.closest("[data-pd]");if(pd){showD=!showD;LS.set("dh-po-d",showD?"1":"0");renderSum();renderList();return}
  const ch=e.target.closest("[data-pf]");if(ch){filter=ch.dataset.pf;renderSum();renderList();return}
  const art=e.target.closest(".po-order");if(!art)return;const id=art.dataset.id,o=orders[id];if(!o)return;
  const bx=e.target.closest(".po-box");

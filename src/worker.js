@@ -28,7 +28,7 @@ async function readAll(env) {
     if (ib && (!st || (ib.rev || 1) > (st.rev || 1))) {
       const base = st || {};
       const merged = { ...base, ...ib, track: base.track || ib.track || "", shipDate: base.shipDate || "", note: base.note || ib.note || "",
-        items: (ib.items || []).map((it, k) => ({ pn: it.pn || "", name: it.name || "", qty: it.qty || "", ...flagsFrom(base, it, k) })) };
+        items: (ib.items || []).map((it, k) => ({ pn: it.pn || "", name: it.name || "", spec: it.spec || "", qty: it.qty || "", ...flagsFrom(base, it, k) })) };
       if (st) await env.ORDERS.put("o:" + id, JSON.stringify(merged));
       out.push({ id, ...merged });
     } else if (st) out.push({ id, ...st });
