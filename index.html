@@ -210,7 +210,7 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 .po-pn{font-weight:700;font-size:15px;word-break:break-all}
 .po-pname{font-size:14px;color:var(--mute)}
 .po-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.po-tag{font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--bg);border:1px solid var(--line)}.po-tag.ref{font-variant-numeric:tabular-nums}.po-tag.ship{background:#2f6fd81a;border-color:#2f6fd855;color:var(--ink)}.po-tag.urg{background:var(--red);border-color:var(--red);color:#fff}.po-spec{font-size:13px;color:var(--mute);font-style:italic}
-.po-loc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}.po-loc>span:first-child{margin-right:2px}.po-lb{width:36px;height:32px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:0}.po-lb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.po-ln{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:14px;background:var(--panel);color:var(--ink);flex:1 1 120px;max-width:220px}.po-lnt{font-size:13px;color:var(--ink);font-weight:600}
+.po-loc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}.po-loc{flex-wrap:nowrap}.po-lb{width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;padding:0;flex:none}.po-lb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.po-lb[data-loc=B]{color:#e08a00}.po-lb[data-loc=D]{color:var(--red)}.po-lb[data-loc=B][aria-pressed=true]{background:#e08a00;border-color:#e08a00;color:#fff}.po-lb[data-loc=D][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.po-ln{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:14px;background:var(--panel);color:var(--ink);flex:1 1 120px;max-width:220px}.po-lnt{font-size:13px;color:var(--ink);font-weight:600}
 .po-dept{font-weight:500;color:var(--mute)}
 .po-qty{font-size:14px;font-weight:600;white-space:nowrap}
 .po-tk{width:64px;text-align:center}
@@ -233,7 +233,7 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 .po-modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:50}
 .po-modal .bx{background:var(--panel);color:var(--ink);border-radius:12px;padding:18px;max-width:380px;width:100%}
 .po-modal p{margin:0 0 14px}.po-modal .acts{display:flex;justify-content:flex-end;gap:8px}
-@media(max-width:560px){.po-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.po-tk{width:50px}.po-items th{font-size:11px}.po-box{width:40px;height:40px}}
+@media(max-width:560px){.po-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.po-tk{width:40px;padding-left:2px!important;padding-right:2px!important}.po-items th{font-size:10px;padding:6px 1px}.po-box{width:34px;height:34px;border-radius:8px}.po-box svg{width:18px;height:18px}.po-items td:first-child{padding-right:6px}.po-ln{flex-basis:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -592,7 +592,7 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
  ${prog(o)}
  <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
  ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}
-  <div class="po-loc"><span>${esc(t.loc)}</span>${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}${op?`<input class="po-ln" data-k="${k}" data-ln="1" value="${esc(i.locN)}" placeholder="${esc(t.locN)}">`:i.locN?`<span class="po-lnt">${esc(i.locN)}</span>`:""}</div></td>
+  <div class="po-loc">${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-label="${esc(t.loc)} ${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}${op?`<input class="po-ln" data-k="${k}" data-ln="1" value="${esc(i.locN)}" placeholder="${esc(t.locN)}">`:i.locN?`<span class="po-lnt">${esc(i.locN)}</span>`:""}</div></td>
   ${["a","p","s"].map(f=>`<td class="po-tk"><button class="po-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.cA,p:t.cP,s:t.cS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("")}</tr>`).join("")}
  </tbody></table>
  ${op?`<div class="po-of">
