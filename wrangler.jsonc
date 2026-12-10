@@ -4,6 +4,8 @@
   "name": "donghae",
   "compatibility_date": "2026-11-01",
   "main": "src/worker.js",
+  // Keep variables set in the Cloudflare dashboard when deploying from GitHub.
+  "keep_vars": true,
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
