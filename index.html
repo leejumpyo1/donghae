@@ -210,7 +210,8 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 .po-pn{font-weight:700;font-size:15px;word-break:break-all}
 .po-pname{font-size:14px;color:var(--mute)}
 .po-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.po-tag{font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--bg);border:1px solid var(--line)}.po-tag.ref{font-variant-numeric:tabular-nums}.po-tag.ship{background:#2f6fd81a;border-color:#2f6fd855;color:var(--ink)}.po-tag.urg{background:var(--red);border-color:var(--red);color:#fff}.po-spec{font-size:13px;color:var(--mute);font-style:italic}
-.po-loc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}.po-loc{flex-wrap:nowrap}.po-lb{width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;padding:0;flex:none}.po-lb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.po-lb[data-loc=B]{color:#e08a00}.po-lb[data-loc=D]{color:var(--red)}.po-lb[data-loc=B][aria-pressed=true]{background:#e08a00;border-color:#e08a00;color:#fff}.po-lb[data-loc=D][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.po-ln{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:14px;background:var(--panel);color:var(--ink);flex:1 1 120px;max-width:220px}.po-lnt{font-size:13px;color:var(--ink);font-weight:600}
+.po-loc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}.po-loc{flex-wrap:wrap}.po-ln{min-width:0;width:100%;flex:1 1 100%!important;max-width:240px!important}.po-lb{width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;padding:0;flex:none}.po-lb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.po-lb[data-loc=B]{color:#e08a00}.po-lb[data-loc=D]{color:var(--red)}.po-lb[data-loc=B][aria-pressed=true]{background:#e08a00;border-color:#e08a00;color:#fff}.po-lb[data-loc=D][aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.po-ln{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:14px;background:var(--panel);color:var(--ink);flex:1 1 120px;max-width:220px}.po-lnt{font-size:13px;color:var(--ink);font-weight:600}
+.po-oh{cursor:pointer}.po-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.po-chev{font-size:16px;color:var(--mute);line-height:1}
 .po-dept{font-weight:500;color:var(--mute)}
 .po-qty{font-size:14px;font-weight:600;white-space:nowrap}
 .po-tk{width:64px;text-align:center}
@@ -586,9 +587,9 @@ function tags(o){const k=L==="ko"?1:0,a=[];
  return a.length?`<div class="po-tags">${a.join("")}</div>`:""}
 function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
  return `<article class="po-order${st==="done"?" done":""}" data-id="${esc(id)}">
- <div class="po-oh"><div class="t"><div class="po-no">${esc(o.no||"—")}</div>
+ <div class="po-oh" data-act="toggle" role="button" tabindex="0" aria-expanded="${op}"><div class="t"><div class="po-no">${esc(o.no||"—")}</div>
   <div class="po-meta">${o.customer?`<span>${esc(o.customer)}</span>`:""}${o.date?`<span>${esc(t.date)}: ${esc(o.date)}</span>`:""}${o.by?`<span>${esc(t.by)}: ${esc(o.by)}</span>`:""}${o.due?`<span>${esc(t.due)}: ${esc(o.due)}</span>`:""}<span>${it.length} ${esc(t.items)}</span>${o.track?`<span>${esc(t.track)}: ${esc(o.track)}</span>`:""}</div>${tags(o)}</div>
-  <span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span></div>
+  <div class="po-side"><span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span><span class="po-chev" aria-hidden="true">${op?"▴":"▾"}</span></div></div>
  ${prog(o)}
  <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
  ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}
@@ -598,8 +599,8 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
  ${op?`<div class="po-of">
   <label class="po-f">${esc(t.track)}<input data-o="track" value="${esc(o.track)}"></label>
   <label class="po-f">${esc(t.shipDate)}<input type="date" data-o="shipDate" value="${esc(o.shipDate)}"></label>
-  <label class="po-f" style="grid-column:1/-1">${esc(t.note)}<textarea data-o="note">${esc(o.note)}</textarea></label></div>`:""}
- <div class="po-oa"><button class="po-btn" data-act="toggle">${esc(op?t.close:t.edit)}</button><button class="po-btn" data-act="allA">${esc(t.allA)}</button><button class="po-btn" data-act="allS">${esc(t.allS)}</button>${op?`<button class="po-btn ghost danger" data-act="del">${esc(t.del)}</button>`:""}</div>
+  <label class="po-f" style="grid-column:1/-1">${esc(t.note)}<textarea data-o="note">${esc(o.note)}</textarea></label>
+  <div style="grid-column:1/-1"><button class="po-btn ghost danger" data-act="del">${esc(t.del)}</button></div></div>`:""}
  </article>`}
 function renderSum(){const all=Object.values(orders),c={wait:0,pack:0,ship:0,done:0};all.forEach(o=>c[stage(o)]++);
  $("#po-sum").innerHTML=[[t.sAll,all.length],[t.sWait,c.wait],[t.sPack,c.pack+c.ship],[t.sShip,c.done]].map(([l,n])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
@@ -649,6 +650,7 @@ root.addEventListener("click",e=>{
   m.addEventListener("click",ev=>{const b=ev.target.closest("[data-x]");if(!b&&ev.target!==m)return;m.remove();if(b&&b.dataset.x==="1")remove(id)});
   document.body.append(m);m.querySelector('[data-x="0"]').focus()}
 });
+root.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("po-oh")){e.preventDefault();e.target.click()}});
 root.addEventListener("input",e=>{if(e.target.id==="po-q"){renderList();return}
  const ln=e.target.closest("[data-ln]");if(ln){const id=ln.closest(".po-order").dataset.id;orders[id].items[+ln.dataset.k].locN=ln.value;save(id);return}
  const el=e.target.closest("[data-o]");if(!el)return;const id=el.closest(".po-order").dataset.id;orders[id][el.dataset.o]=el.value;save(id)});
