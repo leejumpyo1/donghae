@@ -18,7 +18,7 @@ const flagsFrom = (old, it, k) => {
   let j = old.items.findIndex((x, n) => !used.has(n) && x.pn === it.pn);
   if (j < 0 && !it.pn) j = k;
   const o = j >= 0 ? (used.add(j), old.items[j]) : {};
-  return { a: !!o.a, p: !!o.p, s: !!o.s };
+  return { a: !!(o.a || it.a), p: !!(o.p || it.p), s: !!(o.s || it.s) };
 };
 
 async function readAll(env) {

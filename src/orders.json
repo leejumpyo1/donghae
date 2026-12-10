@@ -1,9 +1,9 @@
 {
- "_help": "Parts orders added by Claude from the CS 물품청구 board export. id = voucher; raise rev to push corrections (warehouse ticks are kept). a = arrived (상태 수령완료) at first import.",
+ "_help": "Parts orders added by Claude from the CS 물품청구 board export. id = voucher; raise rev to push corrections (warehouse ticks are kept). a = arrived (상태 수령완료) at first import. Orders dated before 2026-11-11 are marked shipped (user, 2026-12-10). Inbox ticks are only ever added, never removed.",
  "orders": [
   {
    "id": "v20260911-6",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/09/11-6",
    "by": "정민선",
    "date": "2026-09-11",
@@ -16,7 +16,9 @@
      "spec": "5027B0048-3CU1225230-2CEX",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "KD39010200R0-2ND",
@@ -24,7 +26,9 @@
      "spec": "5027B0048-3CU1210240-1Y",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "KD39010200R0-3RD",
@@ -32,7 +36,9 @@
      "spec": "5027B0048-3CU1225200-2HSA",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "KD39010200R0-4TH",
@@ -40,7 +46,9 @@
      "spec": "5027B0048-3CU1210280-1YTA",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "KD39010200R0-5TH",
@@ -48,7 +56,9 @@
      "spec": "5027B0048-3CU1225212-2HCSE",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "KD39010200R0-6TH",
@@ -56,7 +66,9 @@
      "spec": "5027B0048-3CU1225200-2HSA",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "KD39010200R0-7TH",
@@ -64,13 +76,15 @@
      "spec": "5027B0048-3CU1225200-2HSA",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20260916-11",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/09/16-11",
    "by": "전철관",
    "date": "2026-09-16",
@@ -83,13 +97,15 @@
      "spec": "(DHS21AP, 1800, 17AP, 15AP, 930(신형))",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20260917-14",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/09/17-14",
    "by": "이알렉스",
    "date": "2026-09-17",
@@ -102,7 +118,9 @@
      "spec": "SHRE-C10-100W //SH-MXR-1555",
      "qty": "30",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "H82051100R0",
@@ -110,7 +128,9 @@
      "spec": "",
      "qty": "8",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "H83013000R1",
@@ -118,7 +138,9 @@
      "spec": "Y278-24(20소자) / LED : 적색 / 커버 : 황색",
      "qty": "8",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "H89040100R0",
@@ -126,7 +148,9 @@
      "spec": "",
      "qty": "36",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "HC09035200R1",
@@ -134,7 +158,9 @@
      "spec": "PC",
      "qty": "6",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "H82630700R0",
@@ -142,13 +168,15 @@
      "spec": "SUS304, t2",
      "qty": "12",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20260917-15",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/09/17-15",
    "by": "이알렉스",
    "date": "2026-09-17",
@@ -161,7 +189,9 @@
      "spec": "개선형,절연TOOL BOX",
      "qty": "5",
      "dept": "생산지원파트",
-     "a": false
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "H82031400R1",
@@ -169,7 +199,9 @@
      "spec": "C1L2 625240 70K",
      "qty": "2",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "HC09035100R2",
@@ -177,7 +209,9 @@
      "spec": "솔벤",
      "qty": "6",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "HC56030500R1",
@@ -185,13 +219,15 @@
      "spec": "FRP",
      "qty": "3",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261006-9",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/06-9",
    "by": "정민선",
    "date": "2026-10-06",
@@ -204,13 +240,15 @@
      "spec": "Y278-12 / 8소자 / 수출용 / LED : 황색 / 커버 : 황색",
      "qty": "4",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261006-11",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/06-11",
    "by": "정민선",
    "date": "2026-10-06",
@@ -223,13 +261,15 @@
      "spec": "DHTA-1800 / Main Controller",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261007-15",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/07-15",
    "by": "정민선",
    "date": "2026-10-07",
@@ -242,13 +282,15 @@
      "spec": "Y278-12 / 8소자 / 수출용 / LED : 황색 / 커버 : 황색",
      "qty": "4",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261008-4",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/08-4",
    "by": "이알렉스",
    "date": "2026-10-08",
@@ -261,7 +303,9 @@
      "spec": "버켓 충전기 조립",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "74872240",
@@ -269,7 +313,9 @@
      "spec": "BOARD 24용",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "EHA48050103R0",
@@ -277,7 +323,9 @@
      "spec": "DHT-105S 버켓충전기 하네스",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "70240017",
@@ -285,7 +333,9 @@
      "spec": "DHAS 120AP",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "BA866301R0",
@@ -293,7 +343,9 @@
      "spec": "(주)신풍 / DH2 - 12UB 25R 26A",
      "qty": "1",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "60905250",
@@ -301,13 +353,15 @@
      "spec": "EVR250-AB",
      "qty": "1",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261008-5",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/08-5",
    "by": "이알렉스",
    "date": "2026-10-08",
@@ -320,13 +374,15 @@
      "spec": "KEPO2013-LCSA-R2C",
      "qty": "2",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261008-10",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/08-10",
    "by": "이알렉스",
    "date": "2026-10-08",
@@ -339,7 +395,9 @@
      "spec": "E1N3 625240 120K (STROKE 240, FORCE 120)",
      "qty": "4",
      "dept": "CS사업팀",
-     "a": false
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "HD67100000R3",
@@ -347,13 +405,15 @@
      "spec": "",
      "qty": "1",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261014-11",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/14-11",
    "by": "이알렉스",
    "date": "2026-10-14",
@@ -366,7 +426,9 @@
      "spec": "OSBHB-1000",
      "qty": "10",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "74010014",
@@ -374,13 +436,15 @@
      "spec": "SP2831 308 000 001",
      "qty": "4",
      "dept": "CS사업팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261027-15",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/10/27-15",
    "by": "전철관",
    "date": "2026-10-27",
@@ -393,7 +457,9 @@
      "spec": "SS400, 3.2T*688.6*222.8",
      "qty": "1",
      "dept": "생산지원파트",
-     "a": false
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "41316110",
@@ -401,13 +467,15 @@
      "spec": "SUS304 M6*P1.0*L10(SP,평와셔)",
      "qty": "4",
      "dept": "자재팀",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
   {
    "id": "v20261104-8",
-   "rev": 1,
+   "rev": 2,
    "no": "2026/11/04-8",
    "by": "전철관",
    "date": "2026-11-04",
@@ -420,7 +488,9 @@
      "spec": "DH MAST210",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "71008240",
@@ -428,7 +498,9 @@
      "spec": "DH RCV_A CONTROL",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "71050070",
@@ -436,7 +508,9 @@
      "spec": "",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "71008280",
@@ -444,7 +518,9 @@
      "spec": "DH SAMP",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "71000520",
@@ -452,7 +528,9 @@
      "spec": "DH OUT20R-2(12V)",
      "qty": "4",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "71008450",
@@ -460,7 +538,9 @@
      "spec": "",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "B870001R0",
@@ -468,7 +548,9 @@
      "spec": "NMC901",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "B170001R0",
@@ -476,7 +558,9 @@
      "spec": "25*6T-80L(MC901,흑색)",
      "qty": "2",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     },
     {
      "pn": "B520092R1",
@@ -484,7 +568,9 @@
      "spec": "SS400 2T",
      "qty": "1",
      "dept": "전기 파트",
-     "a": true
+     "a": true,
+     "p": true,
+     "s": true
     }
    ]
   },
