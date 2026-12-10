@@ -591,8 +591,7 @@ function card(id,o){const st=stage(o),it=o.items||[],sd=o.date?o.date.slice(5):"
  return `<article class="po-order${st==="done"?" done":""}" data-id="${esc(id)}">
  <div class="po-oh"><div class="t"><div class="po-no">${esc(o.no||"—")}</div>
   <div class="po-meta">${tags(o)}<span>${esc([o.by,it.length+" "+t.items].filter(Boolean).join(" · "))}</span></div></div>
-  <div class="po-side"><span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span>
-   <label class="po-sd"><span>${esc(t.shipDate)}</span><input type="date" data-o="shipDate" value="${esc(o.shipDate)}"></label></div></div>
+  <div class="po-side"><span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span></div></div>
  ${prog(o)}
  <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
  ${it.map((i,k)=>`<tr><td><div class="po-pn"><span class="po-n">${k+1}</span>${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}
