@@ -1,9 +1,16 @@
 {
-  // Cloudflare Worker serving the static guide (index.html, img/, sw.js, manifest)
+  // Cloudflare Worker: serves the static guide (index.html, img/, sw.js, manifest)
+  // and a PIN-protected API for the parts-order checklist (src/worker.js, KV "donghae-orders").
   "name": "donghae",
   "compatibility_date": "2026-11-01",
+  "main": "src/worker.js",
   "assets": {
     "directory": "./",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "ORDERS", "id": "36a7b79a43c24043b1dfbe954e1daa8b" }
+  ]
 }

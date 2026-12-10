@@ -1,6 +1,6 @@
 // Offline cache for the Donghae error code guide.
 // Bump VERSION on every deploy so phones pick up the new page.
-const VERSION = "dh-codes-v32";
+const VERSION = "dh-codes-v33";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -18,6 +18,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // Orders API: always live, never cached.
+  if (new URL(req.url).pathname.startsWith("/api/")) return;
   // Page: network first, so updates arrive when online; cache when offline.
   if (req.mode === "navigate") {
     e.respondWith(
