@@ -11,8 +11,13 @@ function pinOk(req, env) {
   let r = 0; for (let i = 0; i < got.length; i++) r |= got.charCodeAt(i) ^ want.charCodeAt(i);
   return r === 0;
 }
+// Keep the warehouse ticks of an order already in KV; a brand-new order starts from the ticks given in the inbox.
 const flagsFrom = (old, it, k) => {
-  const o = (old.items || []).find((x, j) => x.pn === it.pn && (x.pn || j === k)) || {};
+  if (!old.items) return { a: !!it.a, p: !!it.p, s: !!it.s };
+  const used = old._used || (old._used = new Set());
+  let j = old.items.findIndex((x, n) => !used.has(n) && x.pn === it.pn);
+  if (j < 0 && !it.pn) j = k;
+  const o = j >= 0 ? (used.add(j), old.items[j]) : {};
   return { a: !!o.a, p: !!o.p, s: !!o.s };
 };
 
@@ -28,7 +33,8 @@ async function readAll(env) {
     if (ib && (!st || (ib.rev || 1) > (st.rev || 1))) {
       const base = st || {};
       const merged = { ...base, ...ib, track: base.track || ib.track || "", shipDate: base.shipDate || "", note: base.note || ib.note || "",
-        items: (ib.items || []).map((it, k) => ({ pn: it.pn || "", name: it.name || "", spec: it.spec || "", qty: it.qty || "", ...flagsFrom(base, it, k) })) };
+        items: (ib.items || []).map((it, k) => ({ pn: it.pn || "", name: it.name || "", spec: it.spec || "", qty: it.qty || "", dept: it.dept || "", ...flagsFrom(base, it, k) })) };
+      delete base._used; delete merged._used;
       if (st) await env.ORDERS.put("o:" + id, JSON.stringify(merged));
       out.push({ id, ...merged });
     } else if (st) out.push({ id, ...st });
