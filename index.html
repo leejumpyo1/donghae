@@ -562,7 +562,7 @@ const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4)
 
 async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{"content-type":"application/json","x-pin":pin,...(opt.headers||{})},cache:"no-store"});
  if(r.status===401){const e=new Error("pin");e.code="pin";throw e}
- if(r.status===503){const e=new Error("cfg");e.code="cfg";throw e}
+ if(r.status===503){const e=new Error("cfg");e.code="cfg";try{const j=await r.json();e.detail=" (KV: "+(j.kv?"OK":"—")+", PIN: "+(j.pin?"OK":"—")+(j.vars?", vars: "+j.vars.join(", "):"")+")"}catch(x){}throw e}
  if(!r.ok){const e=new Error("http "+r.status);e.code="net";throw e}
  return r.json()}
 
@@ -605,7 +605,7 @@ async function load(){if(!pin||busy)return;busy=true;status(t.loading);
   for(const id in inc)if(!pending[id]&&!saving[id])orders[id]=inc[id];
   for(const id in orders)if(!inc[id]&&!pending[id]&&!saving[id])delete orders[id];
   loaded=true;status("");
- }catch(e){if(e.code==="pin"){pin="";LS.del("dh-pin");$("#po-pmsg").textContent=t.wrong}else status(e.code==="cfg"?t.notcfg:t.net)}
+ }catch(e){if(e.code==="pin"){pin="";LS.del("dh-pin");$("#po-pmsg").textContent=t.wrong}else status(e.code==="cfg"?t.notcfg+(e.detail||""):t.net)}
  busy=false;draw()}
 function save(id){pending[id]=true;clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),500)}
 async function flush(id){if(saving[id]||!pending[id])return;saving[id]=true;

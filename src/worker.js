@@ -46,7 +46,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
-    if (!env.ORDERS || !env.ORDERS_PIN) return J({ error: "not_configured" }, 503);
+    if (!env.ORDERS || !env.ORDERS_PIN) return J({ error: "not_configured", kv: !!env.ORDERS, pin: !!env.ORDERS_PIN, vars: Object.keys(env).filter(k => k !== "ASSETS") }, 503);
     if (!pinOk(req, env)) { await new Promise(r => setTimeout(r, 400)); return J({ error: "pin" }, 401); }
 
     if (url.pathname === "/api/orders" && req.method === "GET") return J({ orders: await readAll(env) });
