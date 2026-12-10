@@ -243,7 +243,7 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ko">한국어</button></div>
   </div>
 </div>
-<nav class="wrap topnav" id="topnav" aria-label="Sections"><button data-sec="specs" data-i="navP"></button><button data-sec="codes" data-i="navC"></button><button data-sec="diag" data-i="navD"></button><button data-sec="orders" data-i="navO" hidden></button></nav>
+<nav class="wrap topnav" id="topnav" aria-label="Sections"><button data-sec="specs" data-i="navP"></button><button data-sec="codes" data-i="navC"></button><button data-sec="diag" data-i="navD"></button><button data-sec="orders" data-i="navO"></button></nav>
 </header>
 
 <nav class="wrap crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
@@ -1239,7 +1239,6 @@ function render(){document.documentElement.lang=L;
   const showM=!!(ser&&mod);$("#pick").hidden=showM;$("#mtabs").hidden=true;
   document.querySelectorAll("#topnav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sec===view));
   const dg=view==="diag",po=view==="orders";$("#diag").hidden=!dg;$("#orders").hidden=!po;
-  {const ob=document.querySelector('#topnav [data-sec="orders"]');let st=null;try{st=localStorage.getItem("dh-po")}catch(e){}if(ob)ob.hidden=!(po||st==="1")}
   if(dg||po){$("#crumbs").innerHTML="";$("#pick").hidden=true;$("#codes").hidden=true;$("#specs").hidden=true;if(dg&&window.DIAG)DIAG.render(L);if(po&&window.ORD)ORD.render(L);return}
   $("#codes").hidden=!(showM&&view==="codes");$("#specs").hidden=!(showM&&view==="specs");
   if(!showM){renderPick();return}
