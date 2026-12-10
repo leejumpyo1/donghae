@@ -210,6 +210,7 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 .po-pn{font-weight:700;font-size:15px;word-break:break-all}
 .po-pname{font-size:14px;color:var(--mute)}
 .po-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.po-tag{font-size:13px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--bg);border:1px solid var(--line)}.po-tag.ref{font-variant-numeric:tabular-nums}.po-tag.ship{background:#2f6fd81a;border-color:#2f6fd855;color:var(--ink)}.po-tag.urg{background:var(--red);border-color:var(--red);color:#fff}.po-spec{font-size:13px;color:var(--mute);font-style:italic}
+.po-loc{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:12px;color:var(--mute)}.po-loc>span:first-child{margin-right:2px}.po-lb{width:36px;height:32px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:0}.po-lb[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.po-ln{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:14px;background:var(--panel);color:var(--ink);flex:1 1 120px;max-width:220px}.po-lnt{font-size:13px;color:var(--ink);font-weight:600}
 .po-dept{font-weight:500;color:var(--mute)}
 .po-qty{font-size:14px;font-weight:600;white-space:nowrap}
 .po-tk{width:64px;text-align:center}
@@ -538,7 +539,7 @@ const PT={
   delQ:"Delete order {n}? This can't be undone.",cancel:"Cancel",ok:"Delete",allA:"All arrived",allS:"All shipped",
   addT:"+ Add an order by hand",fNo:"Order no. *",fCust:"Customer",fDate:"Order date",fDue:"Ship by",fItems:"Parts — one per line",
   itemsHint:"Line format: part no. ; name ; qty. Example: DH-1234 ; Boom cylinder ; 2",save:"Save order",
-  showD:"Show specs",hideD:"Hide specs",urgent:"Urgent",emptyT:"No orders yet",emptyL:"Send a screenshot or file from the company system in the chat — Claude adds the orders here.",nothing:"Nothing found.",
+  showD:"Show specs",hideD:"Hide specs",loc:"Location",locN:"Shelf / note",urgent:"Urgent",emptyT:"No orders yet",emptyL:"Send a screenshot or file from the company system in the chat — Claude adds the orders here.",nothing:"Nothing found.",
   loading:"Loading…",wrong:"Wrong PIN.",net:"Can't reach the server — check the connection and press Refresh.",notcfg:"Storage is not set up on the server yet.",
   saveErr:"Not saved — check the connection.",needNo:"Enter the order number.",added:"Order added",updated:"Updated"},
  ko:{title:"부품 주문",refresh:"새로고침",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 주문번호, 고객, 부품번호…",
@@ -550,7 +551,7 @@ const PT={
   delQ:"주문 {n}을(를) 삭제할까요? 되돌릴 수 없습니다.",cancel:"취소",ok:"삭제",allA:"전체 입고",allS:"전체 발송",
   addT:"+ 주문 직접 추가",fNo:"주문번호 *",fCust:"고객",fDate:"주문일",fDue:"발송 기한",fItems:"부품 — 한 줄에 하나",
   itemsHint:"형식: 부품번호 ; 품명 ; 수량. 예: DH-1234 ; 붐 실린더 ; 2",save:"주문 저장",
-  showD:"규격 보기",hideD:"규격 숨기기",urgent:"긴급",emptyT:"아직 주문이 없습니다",emptyL:"회사 시스템의 스크린샷이나 파일을 채팅으로 보내면 Claude가 여기에 입력합니다.",nothing:"검색 결과 없음.",
+  showD:"규격 보기",hideD:"규격 숨기기",loc:"위치",locN:"선반 / 메모",urgent:"긴급",emptyT:"아직 주문이 없습니다",emptyL:"회사 시스템의 스크린샷이나 파일을 채팅으로 보내면 Claude가 여기에 입력합니다.",nothing:"검색 결과 없음.",
   loading:"불러오는 중…",wrong:"PIN이 틀렸습니다.",net:"서버에 연결할 수 없습니다 — 연결 확인 후 새로고침.",notcfg:"서버 저장소가 아직 설정되지 않았습니다.",
   saveErr:"저장 안 됨 — 연결을 확인하세요.",needNo:"주문번호를 입력하세요.",added:"주문 추가됨",updated:"업데이트됨"}};
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -572,7 +573,7 @@ const stLabel=s=>({wait:t.stWait,pack:t.stPack,ship:t.stShip,done:t.stDone})[s];
 const bcls=s=>({wait:"wait",pack:"pack",ship:"pack",done:"done"})[s];
 function sorted(){return Object.entries(orders).map(([id,o])=>({id,o})).sort((a,b)=>{const da=stage(a.o)==="done",db=stage(b.o)==="done";if(da!==db)return da?1:-1;
  return String(b.o.date||"").localeCompare(String(a.o.date||""))||String(b.o.no||"").localeCompare(String(a.o.no||""))})}
-function match(o,q){if(!q)return true;q=q.toLowerCase();return [o.no,o.customer,o.note,o.track,o.by,o.ref,o.country&&CTRY[o.country]&&CTRY[o.country].join(" "),...(o.items||[]).flatMap(i=>[i.pn,i.name,i.spec])].some(v=>String(v||"").toLowerCase().includes(q))}
+function match(o,q){if(!q)return true;q=q.toLowerCase();return [o.no,o.customer,o.note,o.track,o.by,o.ref,o.country&&CTRY[o.country]&&CTRY[o.country].join(" "),...(o.items||[]).flatMap(i=>[i.pn,i.name,i.spec,i.locN])].some(v=>String(v||"").toLowerCase().includes(q))}
 function prog(o){const it=o.items||[],n=it.length*3||1,c=f=>it.filter(i=>i[f]).length;
  return `<div class="po-prog" aria-hidden="true"><span style="width:${c("s")/n*100}%;background:var(--po-ok)"></span><span style="width:${c("p")/n*100}%;background:var(--po-blue)"></span><span style="width:${c("a")/n*100}%;background:var(--po-amb)"></span></div>`}
 const CTRY={NZ:["New Zealand","뉴질랜드"],SA:["Saudi Arabia","사우디아라비아"],CN:["China","중국"],ID:["Indonesia","인도네시아"],PH:["Philippines","필리핀"],TH:["Thailand","태국"],AU:["Australia","호주"],NC:["New Caledonia","뉴칼레도니아"]};
@@ -590,7 +591,8 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
   <span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span></div>
  ${prog(o)}
  <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
- ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}</td>
+ ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}
+  <div class="po-loc"><span>${esc(t.loc)}</span>${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}${op?`<input class="po-ln" data-k="${k}" data-ln="1" value="${esc(i.locN)}" placeholder="${esc(t.locN)}">`:i.locN?`<span class="po-lnt">${esc(i.locN)}</span>`:""}</div></td>
   ${["a","p","s"].map(f=>`<td class="po-tk"><button class="po-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.cA,p:t.cP,s:t.cS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("")}</tr>`).join("")}
  </tbody></table>
  ${op?`<div class="po-of">
@@ -630,6 +632,8 @@ root.addEventListener("click",e=>{
  const pd=e.target.closest("[data-pd]");if(pd){showD=!showD;LS.set("dh-po-d",showD?"1":"0");renderSum();renderList();return}
  const ch=e.target.closest("[data-pf]");if(ch){filter=ch.dataset.pf;renderSum();renderList();return}
  const art=e.target.closest(".po-order");if(!art)return;const id=art.dataset.id,o=orders[id];if(!o)return;
+ const lb=e.target.closest(".po-lb");
+ if(lb){const i=o.items[+lb.dataset.k];i.loc=lb.dataset.loc;save(id);art.outerHTML=card(id,o);return}
  const bx=e.target.closest(".po-box");
  if(bx){const i=o.items[+bx.dataset.k],f=bx.dataset.fl;i[f]=!i[f];
   if(i[f]&&f==="s"){i.p=true;i.a=true}else if(i[f]&&f==="p")i.a=true;
@@ -646,6 +650,7 @@ root.addEventListener("click",e=>{
   document.body.append(m);m.querySelector('[data-x="0"]').focus()}
 });
 root.addEventListener("input",e=>{if(e.target.id==="po-q"){renderList();return}
+ const ln=e.target.closest("[data-ln]");if(ln){const id=ln.closest(".po-order").dataset.id;orders[id].items[+ln.dataset.k].locN=ln.value;save(id);return}
  const el=e.target.closest("[data-o]");if(!el)return;const id=el.closest(".po-order").dataset.id;orders[id][el.dataset.o]=el.value;save(id)});
 $("#po-pinf").addEventListener("submit",e=>{e.preventDefault();const v=$("#po-pin").value.trim();if(!v)return;pin=v;LS.set("dh-pin",v);LS.set("dh-po","1");$("#po-pin").value="";$("#po-pmsg").textContent="";
  const nb=document.querySelector('#topnav [data-sec="orders"]');if(nb)nb.hidden=false;draw();load()});

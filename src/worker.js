@@ -13,12 +13,12 @@ function pinOk(req, env) {
 }
 // Keep the warehouse ticks of an order already in KV; a brand-new order starts from the ticks given in the inbox.
 const flagsFrom = (old, it, k) => {
-  if (!old.items) return { a: !!it.a, p: !!it.p, s: !!it.s };
+  if (!old.items) return { a: !!it.a, p: !!it.p, s: !!it.s, loc: it.loc || "", locN: it.locN || "" };
   const used = old._used || (old._used = new Set());
   let j = old.items.findIndex((x, n) => !used.has(n) && x.pn === it.pn);
   if (j < 0 && !it.pn) j = k;
   const o = j >= 0 ? (used.add(j), old.items[j]) : {};
-  return { a: !!(o.a || it.a), p: !!(o.p || it.p), s: !!(o.s || it.s) };
+  return { a: !!(o.a || it.a), p: !!(o.p || it.p), s: !!(o.s || it.s), loc: o.loc || it.loc || "", locN: o.locN || it.locN || "" };
 };
 
 async function readAll(env) {
