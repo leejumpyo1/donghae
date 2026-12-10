@@ -597,10 +597,8 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
   ${["a","p","s"].map(f=>`<td class="po-tk"><button class="po-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.cA,p:t.cP,s:t.cS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("")}</tr>`).join("")}
  </tbody></table>
  ${op?`<div class="po-of">
-  <label class="po-f">${esc(t.track)}<input data-o="track" value="${esc(o.track)}"></label>
   <label class="po-f">${esc(t.shipDate)}<input type="date" data-o="shipDate" value="${esc(o.shipDate)}"></label>
-  <label class="po-f" style="grid-column:1/-1">${esc(t.note)}<textarea data-o="note">${esc(o.note)}</textarea></label>
-  <div style="grid-column:1/-1"><button class="po-btn ghost danger" data-act="del">${esc(t.del)}</button></div></div>`:""}
+</div>`:""}
  </article>`}
 function renderSum(){const all=Object.values(orders),c={wait:0,pack:0,ship:0,done:0};all.forEach(o=>c[stage(o)]++);
  $("#po-sum").innerHTML=[[t.sAll,all.length],[t.sWait,c.wait],[t.sPack,c.pack+c.ship],[t.sShip,c.done]].map(([l,n])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
