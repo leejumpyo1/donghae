@@ -593,7 +593,7 @@ function card(id,o){const st=stage(o),it=o.items||[],op=open.has(id);
  ${prog(o)}
  <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
  ${it.map((i,k)=>`<tr><td><div class="po-pn">${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}
-  <div class="po-loc">${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-label="${esc(t.loc)} ${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}${op?`<input class="po-ln" data-k="${k}" data-ln="1" value="${esc(i.locN)}" placeholder="${esc(t.locN)}">`:i.locN?`<span class="po-lnt">${esc(i.locN)}</span>`:""}</div></td>
+  <div class="po-loc">${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-label="${esc(t.loc)} ${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}</div></td>
   ${["a","p","s"].map(f=>`<td class="po-tk"><button class="po-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.cA,p:t.cP,s:t.cS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("")}</tr>`).join("")}
  </tbody></table>
  ${op?`<div class="po-of">
