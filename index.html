@@ -332,6 +332,11 @@ table.pt.nar{table-layout:fixed;width:100%}
 #orders .po-chip{height:32px;padding:0 11px;font-size:13px;border-radius:16px}
 #orders .pt-views .po-chip{height:32px}
 @media(max-width:699px){#orders .po-chip{height:28px;padding:0 9px;font-size:12px;border-radius:14px}#orders .po-chips{gap:5px}#orders .pt-count{font-size:11px}}
+
+/* Orders — active filter in accent colour; view switch keeps its size */
+#orders .po-chips .po-chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#orders .pt-views .po-chip{height:40px;padding:0 14px;font-size:14px;border-radius:20px}
+@media(max-width:699px){#orders .pt-views .po-chip{height:36px;padding:0 13px;font-size:13px;border-radius:18px}}
 </style>
 </head>
 <body>
