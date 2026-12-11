@@ -165,6 +165,10 @@ body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .
  .pvbar .sp{order:1;flex-basis:100%;height:0;margin:0}
  .pvbar .t{order:2}.pvbar .st{order:3}
 }
+
+.hist .hh{position:relative;padding-right:56px}
+.hist .hx{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#f2f3f5;color:#111;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hist .hx:hover{background:#e6e7ea}
 </style></head>
 <body>
 <div class="top"><h1>Invoice</h1><span class="tag">Donghae Overseas Sales Team</span><button class="me" id="meBtn" title="Change user"></button>
@@ -465,7 +469,7 @@ let hf="all",hq="",hc="",hm="",hs="";
 const mKey=r=>String(r.model||"").toUpperCase().replace(/\s+/g,""),sOf=r=>r.sales!=null?+r.sales:2;
 function openHist(){const m=document.createElement("div");m.className="hist";m.innerHTML=`<div class="bx" role="dialog" aria-modal="true"><div class="hh"><h2>Invoice history</h2>
  <div class="chips">${[["all","All"],["mine","Mine"],["draft","Drafts"],["issued","Issued"]].map(([k,t])=>`<button data-hf="${k}" class="${hf===k?"on":""}">${t}</button>`).join("")}</div>
- <input type="search" id="hq" placeholder="Ref No…" value="${esc(hq)}"><button class="btn sm" data-x>Close</button></div><div class="hf" id="hfs"></div><div class="tb" id="htb"><div class="empty">Loading…</div></div></div>`;
+ <input type="search" id="hq" placeholder="Ref No…" value="${esc(hq)}"><button class="hx" data-x type="button" aria-label="Close" title="Close">×</button></div><div class="hf" id="hfs"></div><div class="tb" id="htb"><div class="empty">Loading…</div></div></div>`;
  document.body.append(m);
  const drawF=()=>{const all=HIST,cs=[...new Set(all.map(r=>r.country))].sort((a,b)=>(COUNTRIES[a]||a).localeCompare(COUNTRIES[b]||b)),ms=new Map();all.forEach(r=>{if(r.model)ms.set(mKey(r),r.model)});
   const ss=SORDER.filter(i=>all.some(r=>sOf(r)===i));
