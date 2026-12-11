@@ -2,6 +2,4436 @@
  "_help": "Parts orders added by Claude from the CS 물품청구 board export. id = voucher; raise rev to push corrections (warehouse ticks are kept). a = arrived (상태 수령완료) at first import. Orders dated before 2026-11-11 are marked shipped (user, 2026-12-10). Inbox ticks are only ever added, never removed.",
  "orders": [
   {
+   "id": "v20260105-1",
+   "rev": 1,
+   "no": "2026/01/05-1",
+   "by": "이알렉스",
+   "date": "2026-01-05",
+   "customer": "중국 A/S 부품 (PI-025105)",
+   "note": "중국 A/S 부품 (PI-025105)",
+   "country": "CN",
+   "ref": "PI-025105",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "30010030",
+     "name": "MOTOR-HYD",
+     "spec": "BGM S 020 SP1 M06 CL160",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA09012300R0",
+     "name": "MOTOR",
+     "spec": "MOTOR B/MR 160SH-06/3 288BAR",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87800200R2",
+     "name": "PIPE",
+     "spec": "OST-2 D6*1.5T",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "27650602",
+     "name": "MALE-ELBOW",
+     "spec": "BLM06-02R ： PT1／4",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA09012200R1",
+     "name": "SHUTTLE VALVE(A63)",
+     "spec": "CSAZ-XXN(1EA),P22",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD67020000R4",
+     "name": "BRACKET WELD",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87600000R0",
+     "name": "SPURGEAR",
+     "spec": "SM45C",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87610000R1",
+     "name": "CAP",
+     "spec": "SS400, D36*15.5L",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD67040000R0",
+     "name": "SPURGEAR",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD67130000R3",
+     "name": "WINCH LIFT CYLD",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD67010000R0",
+     "name": "POST WELD",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC77010400R0",
+     "name": "NIPPLE-REWORK",
+     "spec": "PF1/8(G)*PF1/8(＃4)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "27967001",
+     "name": "SWIVEL ELBOW",
+     "spec": "PF1/8 #4(PF1/8#904유니온*PF1/*4#4)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC77010300R0",
+     "name": "HEXAGONAL BAR",
+     "spec": "SS400 PF1/8(G)*PF3/8(#5) 43L//(양가스켓1/8*3/8(L43))",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28960001",
+     "name": "BONDED-SEAL",
+     "spec": "1／8 [KP-C-01실링와셔] // 가스켓 1/8",
+     "qty": "3",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260105-2",
+   "rev": 1,
+   "no": "2026/01/05-2",
+   "by": "이알렉스",
+   "date": "2026-01-05",
+   "customer": "중국 A/S 부품 (PI-025102)",
+   "note": "중국 A/S 부품 (PI-025102)",
+   "country": "CN",
+   "ref": "PI-025102",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H83040200R1",
+     "name": "WIRE SENSOR",
+     "spec": "DWS-12-R(1.2M,Potential)연결부:고리형",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H86480000R7",
+     "name": "ELEVATOR CYLD",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EH8050110R0",
+     "name": "160AS 버켓센서하네스2",
+     "spec": "160AS 버켓센서하네스2",
+     "qty": "7",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260106-14",
+   "rev": 1,
+   "no": "2026/01/06-14",
+   "by": "이알렉스",
+   "date": "2026-01-06",
+   "customer": "뉴질랜드 A/S 부품 (추가수량)",
+   "note": "뉴질랜드 A/S 부품 (추가수량) \nPO-7182 항공 발송",
+   "country": "NZ",
+   "ref": "PO-7182",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H83010500R6",
+     "name": "BASE ASSY 1",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H83011000R3",
+     "name": "PIN",
+     "spec": "SM45C, D35x123.5L",
+     "qty": "3",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "44000350",
+     "name": "SNAP RING (스냅링)",
+     "spec": "STW 35,축용 C형",
+     "qty": "3",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC73030400R0",
+     "name": "SHIM",
+     "spec": "SUS304, 1.0TxD60",
+     "qty": "3",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260107-14",
+   "rev": 1,
+   "no": "2026/01/07-14",
+   "by": "전철관",
+   "date": "2026-01-07",
+   "customer": "베트남- DHT 160S(Serial No.: DH170626-1) 수리 부품",
+   "note": "베트남- DHT 160S(Serial No.: DH170626-1) 수리 부품",
+   "country": "VN",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "HC79011200R0",
+     "name": "LIFT CYLD HOLDING V/V",
+     "spec": "HC79011201R0(신풍)+30470007(디엠유압)조립품목임.",
+     "qty": "2",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EHA3050105R1",
+     "name": "160S Bucket auxiliary boom sensor Harness",
+     "spec": "J-4 / L-3.47M",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720011",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "DH-JSD-Y",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720010",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "DH-JSD-XY",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260112-1",
+   "rev": 1,
+   "no": "2026/01/12-1",
+   "by": "전철관",
+   "date": "2026-01-12",
+   "customer": "태국- DHT 150S 긴급 항송배송 부품",
+   "note": "태국- DHT 150S 긴급 항송배송 부품",
+   "country": "TH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "H83030600R1",
+     "name": "WIRE SENSOR(와이어센서)",
+     "spec": "DWS-12-L(1.2M,Potential)연결부:고리형",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260115-6",
+   "rev": 1,
+   "no": "2026/01/15-6",
+   "by": "전철관",
+   "date": "2026-01-15",
+   "customer": "방글라데시 -DHS 1200L (DH220609-2) / DH-S1200L-22059-(1718) 긴급배송",
+   "note": "방글라데시 -DHS 1200L (DH220609-2) / DH-S1200L-22059-(1718) 긴급배송",
+   "country": "BD",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "74020024",
+     "name": "WIRE SENSOR( 와이어센서)",
+     "spec": "DWS-30-L(3M,Potential)연결부:고정링형",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "70230005",
+     "name": "유선리모콘-싱글비례제어방식",
+     "spec": "(DHS21AP, 1800, 17AP, 15AP, 930(신형))",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260119-18",
+   "rev": 1,
+   "no": "2026/01/19-18",
+   "by": "이알렉스",
+   "date": "2026-01-19",
+   "customer": "캄보디아 부품 (DHT180S) DHL or FEDEX",
+   "note": "캄보디아 부품 (DHT180S) DHL or FEDEX",
+   "country": "KH",
+   "ref": "",
+   "ship": [
+    "dhl"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "71000670",
+     "name": "PCB-ASSY",
+     "spec": "DHT-PFA06T",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC09031300R3",
+     "name": "STICKER-표시",
+     "spec": "PC",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260129-9",
+   "rev": 1,
+   "no": "2026/01/29-9",
+   "by": "정민선",
+   "date": "2026-01-29",
+   "customer": "뉴질랜드 무상AS부품 / 분출후 즉시 발송",
+   "note": "뉴질랜드 무상AS부품 / 분출후 즉시 발송",
+   "country": "NZ",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H87320000R4",
+     "name": "ROPE ASSY",
+     "spec": "16ST D13*20.5m(H87320100-1EA 사급)",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260210-14",
+   "rev": 1,
+   "no": "2026/02/10-14",
+   "by": "이알렉스",
+   "date": "2026-02-10",
+   "customer": "PO-7253 뉴질랜드 항공",
+   "note": "PO-7253 뉴질랜드 항공",
+   "country": "NZ",
+   "ref": "PO-7253",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66640820",
+     "name": "SWITCH-PROXIMITY",
+     "spec": "M8 : PR08-2DN",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720010",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "DH-JSD-XY",
+     "qty": "3",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "72400070",
+     "name": "WIRE SENSOR (와이어센서)",
+     "spec": "DWSmini-15-L-R18 (고리 18파이)",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "72400110",
+     "name": "WIRE SENSON(와이어센서)",
+     "spec": "DWS-50-R (고리형 18∅, 5M, SWP3P SET)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H83010800R3",
+     "name": "경광등 PROTECTOR",
+     "spec": "",
+     "qty": "8",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87210000R0",
+     "name": "LOAD CELL",
+     "spec": "CSDK94-5T 봉신로드셀",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC09031900R1",
+     "name": "STICKER,CAUTION",
+     "spec": "PC",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC09035200R1",
+     "name": "STICKER, 비상펌프",
+     "spec": "PC",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H84350000R8",
+     "name": "SLIP-RING ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260210-16",
+   "rev": 1,
+   "no": "2026/02/10-16",
+   "by": "이알렉스",
+   "date": "2026-02-10",
+   "customer": "PO-7266 뉴질랜드 (3/10일경 선적)",
+   "note": "PO-7266 뉴질랜드 (3/10일경 선적)",
+   "country": "NZ",
+   "ref": "PO-7266",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "HG44020000R4",
+     "name": "SLIP-RING ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HG7N3010000R0",
+     "name": "FRONT OUTRIGGER ASSY(연장)",
+     "spec": "",
+     "qty": "2",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1N3020000R6",
+     "name": "REAR OUTRIGGER ASSY (연장)",
+     "spec": "",
+     "qty": "2",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260211-18",
+   "rev": 1,
+   "no": "2026/02/11-18",
+   "by": "이알렉스",
+   "date": "2026-02-11",
+   "customer": "PI-026007 스리랑카 DHT-150S (분출 후 바로 항공 발송)",
+   "note": "PI-026007 스리랑카 DHT-150S (분출 후 바로 항공 발송)",
+   "country": "LK",
+   "ref": "PI-026007",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66621240",
+     "name": "SWITCH-PROXIMITY(근접스위치)",
+     "spec": "M12 ： PR12-4DN",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "74010002",
+     "name": "SENSOR-PROXIMITY",
+     "spec": "PR18-5DN",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000260R1",
+     "name": "PCB-ASSY",
+     "spec": "DS-MB-R6C",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000030",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-P2S4-S",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260226-14",
+   "rev": 1,
+   "no": "2026/02/26-14",
+   "by": "정민선",
+   "date": "2026-02-26",
+   "customer": "**긴급** 인도네시아 긴급물품 /  분출직후 특송발송",
+   "note": "**긴급** 인도네시아 긴급물품 /  분출직후 특송발송",
+   "country": "ID",
+   "ref": "",
+   "ship": [
+    "express"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "72210080",
+     "name": "SWITCH-PUSH BUTTON(누름버튼스위치)",
+     "spec": "T22-271PG / DC24V",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260303-3",
+   "rev": 1,
+   "no": "2026/03/03-3",
+   "by": "서비스사업부",
+   "date": "2026-03-03",
+   "customer": "PO-7351 뉴질랜드 항공 (빠른 분출 요망)",
+   "note": "PO-7351 뉴질랜드 항공 (빠른 분출 요망)",
+   "country": "NZ",
+   "ref": "PO-7351",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "31300010",
+     "name": "FILTER-ELEMENT",
+     "spec": "SHRE-C10-100W //SH-MXR-1555",
+     "qty": "15",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87880100R1",
+     "name": "JIB BOOM HEAD",
+     "spec": "아세탈",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66621240",
+     "name": "SWITCH-PROXIMITY(근접스위치)",
+     "spec": "M12 ： PR12-4DN",
+     "qty": "3",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260304-11",
+   "rev": 1,
+   "no": "2026/03/04-11",
+   "by": "정민선",
+   "date": "2026-03-04",
+   "customer": "뉴질랜드 AS부품 PO-7349 장비적입 / 3월 20일경 출고",
+   "note": "뉴질랜드 AS부품 PO-7349 장비적입 / 3월 20일경 출고",
+   "country": "NZ",
+   "ref": "PO-7349",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "31300010",
+     "name": "FILTER-ELEMENT",
+     "spec": "SHRE-C10-100W //SH-MXR-1555",
+     "qty": "30",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87320000R4",
+     "name": "ROPE ASSY",
+     "spec": "16ST D13*20.5m(H87320100-1EA 사급)",
+     "qty": "5",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87880100R1",
+     "name": "JIB BOOM HEAD",
+     "spec": "아세탈",
+     "qty": "6",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260304-12",
+   "rev": 1,
+   "no": "2026/03/04-12",
+   "by": "전철관",
+   "date": "2026-03-04",
+   "customer": "필리핀 항공 배송",
+   "note": "필리핀 항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "30050107",
+     "name": "PUMP-HYD",
+     "spec": "SAP20-11cc 좌회전 KEY type",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "BC251300R4",
+     "name": "JACK CYL ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000020",
+     "name": "PCB ASSY",
+     "spec": "DS-INF7(버켓통신보드)",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HB931006R1",
+     "name": "3연 HOSE",
+     "spec": "N3130-06-TRI*3360L (#1M16*#1M16)",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HB832206R2",
+     "name": "HOSE ROLLER",
+     "spec": "NMC801",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EHC4-S11Ex2R0",
+     "name": "Vehicle Lower wiring Harness (for 2021)",
+     "spec": "S11Ex2 / J-19 / L-9.32M / 5톤 Chassis",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260310-15",
+   "rev": 1,
+   "no": "2026/03/10-15",
+   "by": "이알렉스",
+   "date": "2026-03-10",
+   "customer": "PI-026014 중국 (긴급)",
+   "note": "PI-026014 중국 (긴급)",
+   "country": "CN",
+   "ref": "PI-026014",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "HA09011900R3",
+     "name": "위치기복형 HOLDING VALVE",
+     "spec": "V1-CBBD+V2-CBBA,M6-Φ1.2",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC77010400R0",
+     "name": "NIPPLE-REWORK",
+     "spec": "PF1/8(G)*PF1/8(＃4)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "27967001",
+     "name": "SWIVEL ELBOW",
+     "spec": "PF1/8 #4(PF1/8#904유니온*PF1/*4#4)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28960001",
+     "name": "BONDED-SEAL",
+     "spec": "1／8 [KP-C-01실링와셔] // 가스켓 1/8",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "40108050M",
+     "name": "BOLT-H／T (육각볼트)",
+     "spec": "M8*P1.25*L50(경도 10.9T),매그니",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "43000008",
+     "name": "WASHER-PLAIN (평와셔)",
+     "spec": "DIA 8,(경도 4.6T) 봉/500EA",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "42608000",
+     "name": "NUT-NYLON(나이론너트)",
+     "spec": "M 8*P1.25 (경도 4.6T)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260310-16",
+   "rev": 1,
+   "no": "2026/03/10-16",
+   "by": "이알렉스",
+   "date": "2026-03-10",
+   "customer": "PI-026015 중국 (긴급)",
+   "note": "PI-026015 중국 (긴급)",
+   "country": "CN",
+   "ref": "PI-026015",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "66720010",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "DH-JSD-XY",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "74010028",
+     "name": "LOAD CELL",
+     "spec": "OSBHB-1000",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H83030600R1",
+     "name": "WIRE SENSOR(와이어센서)",
+     "spec": "DWS-12-L(1.2M,Potential)연결부:고리형",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260312-6",
+   "rev": 1,
+   "no": "2026/03/12-6",
+   "by": "이알렉스",
+   "date": "2026-03-12",
+   "customer": "러시아 굴절식 DHTA-1800S (긴급)",
+   "note": "러시아 굴절식 DHTA-1800S (긴급)",
+   "country": "RU",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "71000010",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-AutoRF-R2",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260317-1",
+   "rev": 1,
+   "no": "2026/03/17-1",
+   "by": "정민선",
+   "date": "2026-03-17",
+   "customer": "뉴질랜드 AS부품 / D동 창고에서 직접 인수후 장비 적입",
+   "note": "뉴질랜드 AS부품 / D동 창고에서 직접 인수후 장비 적입",
+   "country": "NZ",
+   "ref": "",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H84210000R3",
+     "name": "ROTARY JOINT ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260318-16",
+   "rev": 1,
+   "no": "2026/03/18-16",
+   "by": "이알렉스",
+   "date": "2026-03-18",
+   "customer": "뉴질랜드 PO-7387",
+   "note": "뉴질랜드 PO-7387",
+   "country": "NZ",
+   "ref": "PO-7387",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260320-10",
+   "rev": 1,
+   "no": "2026/03/20-10",
+   "by": "이알렉스",
+   "date": "2026-03-20",
+   "customer": "중국 PI-026016 (긴급)",
+   "note": "중국 PI-026016 (긴급)",
+   "country": "CN",
+   "ref": "PI-026016",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "74020025",
+     "name": "WIRE SENSOR( 와이어센서)",
+     "spec": "DWSMINI-30-R(아날로그 출력,3M,Potential)연결부:고정링형",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260326-19",
+   "rev": 1,
+   "no": "2026/03/26-19",
+   "by": "전철관",
+   "date": "2026-03-26",
+   "customer": "필리핀 - DHS 1200L(DH20220504-7)장비 수리 부품 (규격- 1200L_21-2-P/0451C7 / CH 6",
+   "note": "필리핀 - DHS 1200L(DH20220504-7)장비 수리 부품 (규격- 1200L_21-2-P/0451C7 / CH 6",
+   "country": "PH",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "71000260R1",
+     "name": "PCB-ASSY",
+     "spec": "DS-MB-R6C",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000010",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-AutoRF-R2",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000050",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-SSR6",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000030",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-P2S4-S",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60600014",
+     "name": "RF MODULE",
+     "spec": "RAS3007A",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260330-6",
+   "rev": 1,
+   "no": "2026/03/30-6",
+   "by": "정민선",
+   "date": "2026-03-30",
+   "customer": "뉴질랜드 긴급부품 / 분출후 항공발송",
+   "note": "뉴질랜드 긴급부품 / 분출후 항공발송",
+   "country": "NZ",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260330-8",
+   "rev": 1,
+   "no": "2026/03/30-8",
+   "by": "이알렉스",
+   "date": "2026-03-30",
+   "customer": "WONDER 21 장비 수리 부품 (오늘 처리)",
+   "note": "WONDER 21 장비 수리 부품 (오늘 처리)",
+   "country": "",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "30350005",
+     "name": "VALVE-SOLENOID",
+     "spec": "EDH 04／43 08-00-00",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260330-10",
+   "rev": 1,
+   "no": "2026/03/30-10",
+   "by": "전철관",
+   "date": "2026-03-30",
+   "customer": "필리핀- 긴급 항공 배송 - DHS 280AP(Serial Number: DH171027-4) 수리 부품",
+   "note": "필리핀- 긴급 항공 배송 - DHS 280AP(Serial Number: DH171027-4) 수리 부품",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "71000310",
+     "name": "DS-INF5",
+     "spec": "버켓통신보드",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310014R1",
+     "name": "HIBOX",
+     "spec": "DS-PCG-0816-S //80*160*55",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "31810002R1",
+     "name": "PRESSURE TRANSDUCER",
+     "spec": "MBS1250-3413-C2PT04",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "74010002",
+     "name": "SENSOR-PROXIMITY",
+     "spec": "PR18-5DN",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H651305R3",
+     "name": "BLOCK-CHECK",
+     "spec": "LCD-OSK-23028 //Φ60-76L(AL2024)",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "B031908R6",
+     "name": "SPOOL-DOUBLE",
+     "spec": "SM45C",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "30450004",
+     "name": "VALVE-CHECK",
+     "spec": "RC04／2.5-00",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H132001R1",
+     "name": "SHEEVE(1),EXT",
+     "spec": "SM45C D127*23.5L",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "46026307",
+     "name": "BEARING-BALL",
+     "spec": "6307 ZZ",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "44000350",
+     "name": "SNAP RING (스냅링)",
+     "spec": "STW 35,축용 C형",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H132004R2",
+     "name": "SHEEVE(2),EXT",
+     "spec": "SM45C D119*17.5L",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "46026206",
+     "name": "BEARING-BALL",
+     "spec": "6206ZZ",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "44000300M",
+     "name": "SNAP RING (스냅링)",
+     "spec": "STW 30,축용 C형/3가블랙도금",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H136002R3",
+     "name": "ROLLER",
+     "spec": "SM45C D104.8*17.5L",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "46026205",
+     "name": "BEARING-BALL",
+     "spec": "6205 ZZ",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "44000250M",
+     "name": "SNAP RING (스냅링)",
+     "spec": "STW 25,축용 C형,3가블랙도금",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "39320002",
+     "name": "REEL-ELECTRIC CABLE",
+     "spec": "ECB-424-4-R(5.5KW용)",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "39320005",
+     "name": "REEL-ELECTRIC CABLE",
+     "spec": "ECB-124-4-R(CRECB01028 CABLE REEL)",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260331-2",
+   "rev": 1,
+   "no": "2026/03/31-2",
+   "by": "정민선",
+   "date": "2026-03-31",
+   "customer": "뉴질랜드 DHT150AS 누락 / 긴급 분출 요망 / 즉시 항공 발송",
+   "note": "뉴질랜드 DHT150AS 누락 / 긴급 분출 요망 / 즉시 항공 발송",
+   "country": "NZ",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "98052005",
+     "name": "OVM 공구 SET",
+     "spec": "",
+     "qty": "6",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260401-1",
+   "rev": 1,
+   "no": "2026/04/01-1",
+   "by": "전철관",
+   "date": "2026-04-01",
+   "customer": "베트남- DHT 160S (DH161210-3) 긴급 항공배송 부품",
+   "note": "베트남- DHT 160S (DH161210-3) 긴급 항공배송 부품",
+   "country": "VN",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "71000410",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DHT-HV-CON-ESD2",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EHA3050105R1",
+     "name": "160S Bucket auxiliary boom sensor Harness",
+     "spec": "J-4 / L-3.47M",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260402-22",
+   "rev": 1,
+   "no": "2026/04/02-22",
+   "by": "이알렉스",
+   "date": "2026-04-02",
+   "customer": "뉴질랜드 (PO-7423) 항공 발송",
+   "note": "뉴질랜드 (PO-7423) 항공 발송",
+   "country": "NZ",
+   "ref": "PO-7423",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "74010033",
+     "name": "ROTARY SENSOR(로타리센서)",
+     "spec": "SRS280/310/D/68/A KD14044 [Penny+Giles]",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA5A9030800R0",
+     "name": "STICKER, CAUTION",
+     "spec": "솔벤",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC09034600R1",
+     "name": "STICKER,CAUTION",
+     "spec": "pc",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1N9032500R0",
+     "name": "STICKER, 토글 S.W 누수주의",
+     "spec": "P.C",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1N9032600R0",
+     "name": "STICKER, 배터리 방전주의",
+     "spec": "솔벤",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1NA9030200R1",
+     "name": "STICKER-작업범위도",
+     "spec": "평판인쇄",
+     "qty": "5",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD1VA9030300R0",
+     "name": "STICKER, 틸팅방법",
+     "spec": "",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "SH84210000R0",
+     "name": "활선차 ROTARY JOINT SEAL KIT",
+     "spec": "H84210000 ROTARY JOINT SEAL KIT",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "UE19033700R1",
+     "name": "STICKER-수평계",
+     "spec": "",
+     "qty": "6",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260406-14",
+   "rev": 1,
+   "no": "2026/04/06-14",
+   "by": "정민선",
+   "date": "2026-04-06",
+   "customer": "사우디 DHTA1800S용 워런티부품 / 즉시 항공발송",
+   "note": "사우디 DHTA1800S용 워런티부품 / 즉시 항공발송",
+   "country": "SA",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "31460005",
+     "name": "FILTER-RETURN",
+     "spec": "ZAF072513, AE10+인디게이터(CL-20)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260408-8",
+   "rev": 1,
+   "no": "2026/04/08-8",
+   "by": "이알렉스",
+   "date": "2026-04-08",
+   "customer": "뉴질랜드 (PO-7423/7425) 항공 발송",
+   "note": "뉴질랜드 (PO-7423/7425) 항공 발송",
+   "country": "NZ",
+   "ref": "PO-7423",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66621240",
+     "name": "SWITCH-PROXIMITY(근접스위치)",
+     "spec": "M12 ： PR12-4DN",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260408-9",
+   "rev": 1,
+   "no": "2026/04/08-9",
+   "by": "정민선",
+   "date": "2026-04-08",
+   "customer": "인도네시아 긴급부품 / 분출후 즉시 항공발송",
+   "note": "인도네시아 긴급부품 / 분출후 즉시 항공발송",
+   "country": "ID",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "30010038",
+     "name": "MOTOR-HYD",
+     "spec": "BG 160 E 2A CL250 R08 N XXXX 000 XX SVH 01, HIGH PRESURE SEAL",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260408-10",
+   "rev": 1,
+   "no": "2026/04/08-10",
+   "by": "정민선",
+   "date": "2026-04-08",
+   "customer": "인도네시아 부품 / 분출후 항공발송",
+   "note": "인도네시아 부품 / 분출후 항공발송",
+   "country": "ID",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H89020600R0",
+     "name": "JACK BASE",
+     "spec": "P.E",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260409-1",
+   "rev": 1,
+   "no": "2026/04/09-1",
+   "by": "이알렉스",
+   "date": "2026-04-09",
+   "customer": "뉴질랜드 (PO-7423/7425) 항공 발송",
+   "note": "뉴질랜드 (PO-7423/7425) 항공 발송",
+   "country": "NZ",
+   "ref": "PO-7423",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "5",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260410-3",
+   "rev": 1,
+   "no": "2026/04/10-3",
+   "by": "이알렉스",
+   "date": "2026-04-10",
+   "customer": "뉴질랜드 (무상)",
+   "note": "뉴질랜드 (무상)",
+   "country": "NZ",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "5",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260413-17",
+   "rev": 1,
+   "no": "2026/04/13-17",
+   "by": "이알렉스",
+   "date": "2026-04-13",
+   "customer": "아르메니아 부품 (유상)",
+   "note": "아르메니아 부품 (유상)",
+   "country": "AM",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "71050040",
+     "name": "CPU-433RX",
+     "spec": "",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71008150",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DH MAST210",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71008240",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DH RCV_A CONTROL",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71008060",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DH ADD_ATRC",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71008280",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DH SAMP",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000520",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DH OUT20R-2(12V)",
+     "qty": "4",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310001",
+     "name": "HIBOX",
+     "spec": "DS-PT-2020-S(중판제외)",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310007",
+     "name": "HIBOX",
+     "spec": "DS-PT-012-W(중판제외)",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "B870001R0",
+     "name": "MC-PLATE1",
+     "spec": "NMC901",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "B170001R0",
+     "name": "HOUSING-기판",
+     "spec": "25*6T-80L(MC901,흑색)",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "B520092R1",
+     "name": "CONTROL BOX CENTER PLATE",
+     "spec": "SS400 2T",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "A30S901R2",
+     "name": "영문LABEL- 수신기 박스",
+     "spec": "PC",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60074022",
+     "name": "PC 180 STRAIGHT CONNECT",
+     "spec": "PNC-M22B(단종TNC-M22B) ： M25*1.5 BLACK",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "70230006",
+     "name": "유선리모콘-싱글비례제어방식",
+     "spec": "(DHS 433시리즈, DHS930(구형), DHS 870(구형))",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260414-6",
+   "rev": 1,
+   "no": "2026/04/14-6",
+   "by": "이알렉스",
+   "date": "2026-04-14",
+   "customer": "몽골 부품 (긴급 부품)",
+   "note": "몽골 부품 (긴급 부품)",
+   "country": "MN",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "31810002R1",
+     "name": "PRESSURE TRANSDUCER",
+     "spec": "MBS1250-3413-C2PT04",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260414-15",
+   "rev": 1,
+   "no": "2026/04/14-15",
+   "by": "전철관",
+   "date": "2026-04-14",
+   "customer": "필리핀 DHS 1800 (DH240823-3) 보증",
+   "note": "필리핀 DHS 1800 (DH240823-3) 보증",
+   "country": "PH",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "30050114",
+     "name": "PUMP-HYD",
+     "spec": "SAP20-20cc 좌회전 KEY type",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260414-18",
+   "rev": 1,
+   "no": "2026/04/14-18",
+   "by": "이알렉스",
+   "date": "2026-04-14",
+   "customer": "뉴질랜드 (PO-7449) 장비 적입 (6월중순)",
+   "note": "뉴질랜드 (PO-7449) 장비 적입 (6월중순)",
+   "country": "NZ",
+   "ref": "PO-7449",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "98052005",
+     "name": "OVM 공구 SET",
+     "spec": "",
+     "qty": "3",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H85540000R8",
+     "name": "FRP COVER(RH)",
+     "spec": "",
+     "qty": "3",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H86500000R1",
+     "name": "BUCKET, 내피",
+     "spec": "P.E",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87480000R4",
+     "name": "FRP WINCH COVER 1",
+     "spec": "FRP",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA56090800R4",
+     "name": "CONTROL BOX COVER",
+     "spec": "FRP 3T",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260422-6",
+   "rev": 1,
+   "no": "2026/04/22-6",
+   "by": "이알렉스",
+   "date": "2026-04-22",
+   "customer": "사우디 부품 유상 (장비적입, 5월 중순)",
+   "note": "사우디 부품 유상 (장비적입, 5월 중순)",
+   "country": "SA",
+   "ref": "",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "HE72030400R0Z",
+     "name": "RUBBER TUBE",
+     "spec": "RUBBER",
+     "qty": "14",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260427-12",
+   "rev": 1,
+   "no": "2026/04/27-12",
+   "by": "전철관",
+   "date": "2026-04-27",
+   "customer": "필리핀 - DHAS120AP/  DH230330-5 항공 배송",
+   "note": "필리핀 - DHAS120AP/  DH230330-5 항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "60110007",
+     "name": "FUSE-HOLDER(휴즈홀더)",
+     "spec": "KF-32L(휴즈홀더)",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000010",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-AutoRF-R2",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000260R1",
+     "name": "PCB-ASSY",
+     "spec": "DS-MB-R6C",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "31150018",
+     "name": "COIL (ZEB012)",
+     "spec": "BOBINA COMANDO D41 Q30 12 VDC - 30201102G용",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260429-1",
+   "rev": 1,
+   "no": "2026/04/29-1",
+   "by": "전철관",
+   "date": "2026-04-29",
+   "customer": "베트남 DHT 160S(DH161210-3) 부품 긴급항공 배송",
+   "note": "베트남 DHT 160S(DH161210-3) 부품 긴급항공 배송",
+   "country": "VN",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "H82560000R1",
+     "name": "WIRE REEL(접지릴)",
+     "spec": "WR-815-1WP 코릴(Z302-8000)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260429-2",
+   "rev": 1,
+   "no": "2026/04/29-2",
+   "by": "이알렉스",
+   "date": "2026-04-29",
+   "customer": "뉴질랜드 A/S 부품 (PO-7475)",
+   "note": "뉴질랜드 A/S 부품 (PO-7475)",
+   "country": "NZ",
+   "ref": "PO-7475",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "71000380",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DHT-LCSA-U2C",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87800200R2",
+     "name": "PIPE",
+     "spec": "OST-2 D6*1.5T",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC77010100R0",
+     "name": "PIPE",
+     "spec": "OST D10x1.5T",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260506-9",
+   "rev": 1,
+   "no": "2026/05/06-9",
+   "by": "이알렉스",
+   "date": "2026-05-06",
+   "customer": "러시아 1800S 굴절 A/S (긴급)",
+   "note": "러시아 1800S 굴절 A/S (긴급)",
+   "country": "RU",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "KD39010400R0",
+     "name": "D/OVERCENTER VALVE",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260506-15",
+   "rev": 1,
+   "no": "2026/05/06-15",
+   "by": "이알렉스",
+   "date": "2026-05-06",
+   "customer": "인도네시아 A/S 부품 (PO-2605-0252)",
+   "note": "인도네시아 A/S 부품 (PO-2605-0252)",
+   "country": "ID",
+   "ref": "PO-2605-0252",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "30010038",
+     "name": "MOTOR-HYD",
+     "spec": "BG 160 E 2A CL250 R08 N XXXX 000 XX SVH 01, HIGH PRESURE SEAL",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260508-11",
+   "rev": 1,
+   "no": "2026/05/08-11",
+   "by": "이알렉스",
+   "date": "2026-05-08",
+   "customer": "사우디 부품 유상 (5월 20일 장비 출고 예정, 날짜 맞춰서 분출 요망)",
+   "note": "사우디 부품 유상 (5월 20일 장비 출고 예정, 날짜 맞춰서 분출 요망)",
+   "country": "SA",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "HE72030400R0Z",
+     "name": "RUBBER TUBE",
+     "spec": "RUBBER",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260508-12",
+   "rev": 1,
+   "no": "2026/05/08-12",
+   "by": "이알렉스",
+   "date": "2026-05-08",
+   "customer": "사우디 부품 유상 (5월 20일 장비 출고 예정, 날짜 맞춰서 분출 요망)",
+   "note": "사우디 부품 유상 (5월 20일 장비 출고 예정, 날짜 맞춰서 분출 요망)",
+   "country": "SA",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "HG02240000R0",
+     "name": "EARTH REEL",
+     "spec": "",
+     "qty": "25",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260508-13",
+   "rev": 1,
+   "no": "2026/05/08-13",
+   "by": "이알렉스",
+   "date": "2026-05-08",
+   "customer": "카자흐스탄 DHS15AP 유상 부품",
+   "note": "카자흐스탄 DHS15AP 유상 부품",
+   "country": "KZ",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "74010003",
+     "name": "ULTRASONIC SENSOR",
+     "spec": "STMA-506NC-030",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66300008",
+     "name": "SWITCH-LIMIT",
+     "spec": "KH-8005-C",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260514-11",
+   "rev": 1,
+   "no": "2026/05/14-11",
+   "by": "정민선",
+   "date": "2026-05-14",
+   "customer": "사우디아라비아 DHTA1800S 무상부품 / 분출 후 즉시 특송 발송 *긴급",
+   "note": "사우디아라비아 DHTA1800S 무상부품 / 분출 후 즉시 특송 발송 *긴급",
+   "country": "SA",
+   "ref": "",
+   "ship": [
+    "express"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "KD92020300R0",
+     "name": "회전 실린더",
+     "spec": "THRSD30-90-G*DH (TPC 코드)",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260514-14",
+   "rev": 1,
+   "no": "2026/05/14-14",
+   "by": "정민선",
+   "date": "2026-05-14",
+   "customer": "사우디아라비아 DHTA1800S 무상부품 / 즉시 특송발송 * 긴급",
+   "note": "사우디아라비아 DHTA1800S 무상부품 / 즉시 특송발송 * 긴급",
+   "country": "SA",
+   "ref": "",
+   "ship": [
+    "express"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "30010030",
+     "name": "MOTOR-HYD",
+     "spec": "BGM S 020 SP1 M06 CL160",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260520-5",
+   "rev": 1,
+   "no": "2026/05/20-5",
+   "by": "전철관",
+   "date": "2026-05-20",
+   "customer": "말레이시아 - DHS 1800 긴급 항공 배송",
+   "note": "말레이시아 - DHS 1800 긴급 항공 배송",
+   "country": "MY",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "37010127",
+     "name": "GAUGE-OIL LEVEL",
+     "spec": "유면계127：LVA20TAM12PO1",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310004R1",
+     "name": "HIBOX",
+     "spec": "DS-PCG-0818(80*180*70)[1BOX=65EA]",
+     "qty": "2",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310003",
+     "name": "HIBOX",
+     "spec": "DS-PG-0818-1 80*180*85(중판제외)",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260520-9",
+   "rev": 1,
+   "no": "2026/05/20-9",
+   "by": "전철관",
+   "date": "2026-05-20",
+   "customer": "필리핀 - DHS 1200L (Serial NO. DH180122-1) 장비 부품 긴급 항공 배송",
+   "note": "필리핀 - DHS 1200L (Serial NO. DH180122-1) 장비 부품 긴급 항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "46005540",
+     "name": "DU DRY BEARING",
+     "spec": "DU BUSH (5540)",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28205565",
+     "name": "ROD-SEAL",
+     "spec": "ISI 55*65*6",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28405563",
+     "name": "DUST-SEAL",
+     "spec": "SDR-55 ： 55*63*6.5*5",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28100310",
+     "name": "O-RING",
+     "spec": "P31",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182330",
+     "name": "O-RING",
+     "spec": "AN-233",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182350",
+     "name": "O-RING",
+     "spec": "AN-235",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28251794",
+     "name": "COMPACT PISTON SEAL",
+     "spec": "KDSB 80*60*22.4",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28505565",
+     "name": "BACK UP-RING",
+     "spec": "BRW 55*65*3",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260526-6",
+   "rev": 1,
+   "no": "2026/05/26-6",
+   "by": "전철관",
+   "date": "2026-05-26",
+   "customer": "필리핀 - DHAS 120AP용 긴급 항공 배송 부품",
+   "note": "필리핀 - DHAS 120AP용 긴급 항공 배송 부품",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "30350006",
+     "name": "VALVE-SOLENOID",
+     "spec": "EDH 04／43 09-00-00-00",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71260010",
+     "name": "RELAY",
+     "spec": "EVR400A-AS",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EW-W534MAP-02R0",
+     "name": "Bucket emergency switch assy",
+     "spec": "KEX-G811R-B40 / EBA7-K13 / 실리콘 튜브",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260601-8",
+   "rev": 1,
+   "no": "2026/06/01-8",
+   "by": "이알렉스",
+   "date": "2026-06-01",
+   "customer": "뉴질랜드 PO-7486",
+   "note": "뉴질랜드 PO-7486",
+   "country": "NZ",
+   "ref": "PO-7486",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "72040260",
+     "name": "Device Ass`y",
+     "spec": "Bucket CAN & Charger Device",
+     "qty": "3",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1NA9030000R9",
+     "name": "DECAL ASSY",
+     "spec": "",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HG79030300R0",
+     "name": "LABEL - 지반확인",
+     "spec": "반사시트",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260609-9",
+   "rev": 1,
+   "no": "2026/06/09-9",
+   "by": "정민선",
+   "date": "2026-06-09",
+   "customer": "사우디 DHTA1800S용 서비스부품 / 즉시 특송발송",
+   "note": "사우디 DHTA1800S용 서비스부품 / 즉시 특송발송",
+   "country": "SA",
+   "ref": "",
+   "ship": [
+    "express"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66611853",
+     "name": "SWITCH-PROXIMITY(근접스위치)",
+     "spec": "PR18-5DN",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260610-11",
+   "rev": 1,
+   "no": "2026/06/10-11",
+   "by": "정민선",
+   "date": "2026-06-10",
+   "customer": "사우디아라비아 DHTA1800S용 근접센서 / 즉시 특송발송",
+   "note": "사우디아라비아 DHTA1800S용 근접센서 / 즉시 특송발송",
+   "country": "SA",
+   "ref": "",
+   "ship": [
+    "express"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "EDHT-L022",
+     "name": "Front Outrigger Proximity Sensor",
+     "spec": "L022 / J-1 / L-1M",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EDHT-L023",
+     "name": "Rear Outigger Proximity Sensor",
+     "spec": "L023 / J-1 / L-1M",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260611-9",
+   "rev": 1,
+   "no": "2026/06/11-9",
+   "by": "이알렉스",
+   "date": "2026-06-11",
+   "customer": "DHS15AP (카자흐스탄)",
+   "note": "DHS15AP (카자흐스탄)\n15AP-008-RUS-D140306(534)",
+   "country": "KZ",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "70230005",
+     "name": "유선리모콘-싱글비례제어방식",
+     "spec": "(DHS21AP, 1800, 17AP, 15AP, 930(신형))",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260611-18",
+   "rev": 1,
+   "no": "2026/06/11-18",
+   "by": "전철관",
+   "date": "2026-06-11",
+   "customer": "필리핀 DHS 1200L (DH1801221-1) - 프로그램 정보 1200L7-05K-ARN 171129(1447) 긴급항공 배송",
+   "note": "필리핀 DHS 1200L (DH1801221-1) - 프로그램 정보 1200L7-05K-ARN 171129(1447) 긴급항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "71000020",
+     "name": "PCB ASSY",
+     "spec": "DS-INF7(버켓통신보드)",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260617-8",
+   "rev": 1,
+   "no": "2026/06/17-8",
+   "by": "이알렉스",
+   "date": "2026-06-17",
+   "customer": "뉴질랜드 (PO-7620)",
+   "note": "뉴질랜드 (PO-7620)\n장비 적입",
+   "country": "NZ",
+   "ref": "PO-7620",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "31300010",
+     "name": "FILTER-ELEMENT",
+     "spec": "SHRE-C10-100W //SH-MXR-1555",
+     "qty": "20",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "41908020",
+     "name": "수지머리 BOLT",
+     "spec": "M8*20L ￥59",
+     "qty": "100",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66380024",
+     "name": "LIMITS SWICH",
+     "spec": "D4C-1224",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000370R1",
+     "name": "PCB-ASSY",
+     "spec": "KEPO2013-LCSA-R2C",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "72040090",
+     "name": "Device Ass’y",
+     "spec": "CAN To Fiber Optic Device",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H82051300R0",
+     "name": "FLAG HINGES L/H",
+     "spec": "B-1519N-3 (L,R 겸용)",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H82430000R2",
+     "name": "GAS DAMPERS",
+     "spec": "B1L2M3195030G 10K",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H85023300R1",
+     "name": "ROLLER",
+     "spec": "D80",
+     "qty": "8",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H85030900R0",
+     "name": "SHIM",
+     "spec": "SUS304 0.5T",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA09010300R1",
+     "name": "DUAL PCV AS",
+     "spec": "D25-0142",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA25040300R3",
+     "name": "HOSE",
+     "spec": "N3000-04-NC*9970 (5*5)",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD5N9030100R0",
+     "name": "STICKER-작업범위도",
+     "spec": "PC",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260617-9",
+   "rev": 1,
+   "no": "2026/06/17-9",
+   "by": "이알렉스",
+   "date": "2026-06-17",
+   "customer": "뉴질랜드 (PO-7619)",
+   "note": "뉴질랜드 (PO-7619)\n분출 후 항공 발송",
+   "country": "NZ",
+   "ref": "PO-7619",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H83012300R2",
+     "name": "BRACKET, SPRING",
+     "spec": "t3.5",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1NA9030000R9",
+     "name": "DECAL ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1N9030000R9",
+     "name": "DECAL ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H85520000R2",
+     "name": "BRACKET",
+     "spec": "",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260625-13",
+   "rev": 1,
+   "no": "2026/06/25-13",
+   "by": "정민선",
+   "date": "2026-06-25",
+   "customer": "스리랑카 DHS1800용 / 목재상자 포장후 출고 예정",
+   "note": "스리랑카 DHS1800용 / 목재상자 포장후 출고 예정",
+   "country": "LK",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "A220210R2",
+     "name": "SWING BEARING ASSY",
+     "spec": "",
+     "qty": "1",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260626-9",
+   "rev": 1,
+   "no": "2026/06/26-9",
+   "by": "전철관",
+   "date": "2026-06-26",
+   "customer": "필리핀 DHS 870 - DH140-0200906 (2009/06/12) 장비 수리 부품 긴급항공 배송",
+   "note": "필리핀 DHS 870 - DH140-0200906 (2009/06/12) 장비 수리 부품 긴급항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "28402533",
+     "name": "DUST-SEAL",
+     "spec": "SDR-25 ： 25*33*6*4.5",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28202533",
+     "name": "ROD-SEAL",
+     "spec": "ISI 25*33*5",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28100500",
+     "name": "O-RING",
+     "spec": "P50",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28100440",
+     "name": "O-RING",
+     "spec": "P44",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28100160",
+     "name": "O-RING",
+     "spec": "P16",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28251792",
+     "name": "COMPACT PISTON SEAL",
+     "spec": "TPM 50*34*18.4",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28404048",
+     "name": "DUST-SEAL",
+     "spec": "SDR-40 ： 40*48*6.5*5",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182350",
+     "name": "O-RING",
+     "spec": "AN-235",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28204050",
+     "name": "ROD-SEAL",
+     "spec": "ISI 40*50*6",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182330",
+     "name": "O-RING",
+     "spec": "AN-233",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28624006",
+     "name": "WEAR-RING",
+     "spec": "로드용 40*45*20",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28251797",
+     "name": "COMPACT PISTON SEAL",
+     "spec": "L43 50*34*20.5",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28100310",
+     "name": "O-RING",
+     "spec": "P31",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310003",
+     "name": "HIBOX",
+     "spec": "DS-PG-0818-1 80*180*85(중판제외)",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260630-10",
+   "rev": 1,
+   "no": "2026/06/30-10",
+   "by": "이알렉스",
+   "date": "2026-06-30",
+   "customer": "인도네시아 A/S 부품 (항공 발송)",
+   "note": "인도네시아 A/S 부품 (항공 발송)",
+   "country": "ID",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "64400007",
+     "name": "PUSH BUTTON SWITCH",
+     "spec": "KC-A1BB13(24V)",
+     "qty": "20",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "74872241",
+     "name": "하부충전기",
+     "spec": "(24A용),25V 저전압차단기능 포함",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260701-10",
+   "rev": 1,
+   "no": "2026/07/01-10",
+   "by": "이알렉스",
+   "date": "2026-07-01",
+   "customer": "뉴질랜드 PO-7667 (항공 발송)",
+   "note": "뉴질랜드 PO-7667 (항공 발송)",
+   "country": "NZ",
+   "ref": "PO-7667",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H83012300R2",
+     "name": "BRACKET, SPRING",
+     "spec": "t3.5",
+     "qty": "6",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H85280000R3",
+     "name": "PAD",
+     "spec": "",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H89010200R2",
+     "name": "DIRECTIONAL SPOOL V/V",
+     "spec": "6960 5464-00.HW, SWS 2 A 5",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA25070000R0",
+     "name": "WIRE-ROPE ASSY",
+     "spec": "D12(7401310락크(턴,볼트)12*9180)",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260701-11",
+   "rev": 1,
+   "no": "2026/07/01-11",
+   "by": "이알렉스",
+   "date": "2026-07-01",
+   "customer": "뉴질랜드 PO-7668 (장비 적입)",
+   "note": "뉴질랜드 PO-7668 (장비 적입)",
+   "country": "NZ",
+   "ref": "PO-7668",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "72040270",
+     "name": "Device Ass`y",
+     "spec": "Engine Control Device (24V)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H85550000R7",
+     "name": "FRP COVER(LH)",
+     "spec": "FRP",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H86470000R0",
+     "name": "BUSH",
+     "spec": "D45*D35*36L",
+     "qty": "6",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H89034500R2",
+     "name": "STICKER-인양능력",
+     "spec": "평판인쇄",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H89035700R1",
+     "name": "STICKER, 윤활유",
+     "spec": "",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA36100300R6",
+     "name": "INNER COVER (D)",
+     "spec": "FRP",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC1N9032000R0",
+     "name": "LABEL-지반확인",
+     "spec": "PC",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000380",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DHT-LCSA-U2C",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260703-17",
+   "rev": 1,
+   "no": "2026/07/03-17",
+   "by": "이알렉스",
+   "date": "2026-07-03",
+   "customer": "중국 PI-026053 (항공 발송)",
+   "note": "중국 PI-026053 (항공 발송)",
+   "country": "CN",
+   "ref": "PI-026053",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "31810002R1",
+     "name": "PRESSURE TRANSDUCER",
+     "spec": "MBS1250-3413-C2PT04",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260707-8",
+   "rev": 1,
+   "no": "2026/07/07-8",
+   "by": "이알렉스",
+   "date": "2026-07-07",
+   "customer": "베트남 PI-026057 (B동에서 장비 적입 및 출고)",
+   "note": "베트남 PI-026057 (B동에서 장비 적입 및 출고)",
+   "country": "VN",
+   "ref": "PI-026057",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H86500000R2",
+     "name": "BUCKET, 내피",
+     "spec": "P.E",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H87320000R4",
+     "name": "ROPE ASSY",
+     "spec": "16ST D13*20.5m(H87320100-1EA 사급)",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260707-14",
+   "rev": 1,
+   "no": "2026/07/07-14",
+   "by": "이알렉스",
+   "date": "2026-07-07",
+   "customer": "!!! 인도네시아 긴급 부품 !!!",
+   "note": "!!! 인도네시아 긴급 부품 !!!\n빠른 분출 요망",
+   "country": "ID",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "EW-W150AS-01",
+     "name": "RPM 가속 센서 박스 ASSY",
+     "spec": "Export / 24V / ISUZU NMR 81",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260715-5",
+   "rev": 1,
+   "no": "2026/07/15-5",
+   "by": "전철관",
+   "date": "2026-07-15",
+   "customer": "베트남 DHT 160S 부품 (B동에서 장비 적입 및 출고)",
+   "note": "베트남 DHT 160S 부품 (B동에서 장비 적입 및 출고)",
+   "country": "VN",
+   "ref": "",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H86500000R1",
+     "name": "BUCKET, 내피",
+     "spec": "P.E",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HA36120000R3",
+     "name": "BUCKET, 외피",
+     "spec": "FRP",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260716-4",
+   "rev": 1,
+   "no": "2026/07/16-4",
+   "by": "이알렉스",
+   "date": "2026-07-16",
+   "customer": "코스타리카 DHS930 (DH130306-1)",
+   "note": "코스타리카 DHS930 (DH130306-1)\nF/W: 930-011 130215 (359)\n휴가 전 준비 및 발송 요망",
+   "country": "CR",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "70230005",
+     "name": "유선리모콘-싱글비례제어방식",
+     "spec": "(DHS21AP, 1800, 17AP, 15AP, 930(신형))",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "70170501R0",
+     "name": "Wired Remote Control Cable Assy",
+     "spec": "L-1.70M / 일반 MS Type 5P",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260720-23",
+   "rev": 1,
+   "no": "2026/07/20-23",
+   "by": "이알렉스",
+   "date": "2026-07-20",
+   "customer": "코스타리카 A/S 부품",
+   "note": "코스타리카 A/S 부품\n이번주내 발송 예정",
+   "country": "CR",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "30201703",
+     "name": "LEVER SET (HV50)",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260722-10",
+   "rev": 1,
+   "no": "2026/07/22-10",
+   "by": "이알렉스",
+   "date": "2026-07-22",
+   "customer": "뉴질랜드 PO-7730",
+   "note": "뉴질랜드 PO-7730\n다음 장비 적입",
+   "country": "NZ",
+   "ref": "PO-7730",
+   "ship": [
+    "equip"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "HG73010200R0",
+     "name": "INNER TUBE WELD",
+     "spec": "",
+     "qty": "6",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HG73010300R0",
+     "name": "FRONT JACK CYLD ASSY",
+     "spec": "",
+     "qty": "6",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260722-11",
+   "rev": 1,
+   "no": "2026/07/22-11",
+   "by": "정민선",
+   "date": "2026-07-22",
+   "customer": "필리핀 DHAS120AP 장비 누락분 / 9월 초 장비와 선적예정",
+   "note": "필리핀 DHAS120AP 장비 누락분 / 9월 초 장비와 선적예정",
+   "country": "PH",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "23300002",
+     "name": "JACK BASE",
+     "spec": "50T 360*360mm 고무가방형/유압식기중기 차량용받침판",
+     "qty": "8",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260811-17",
+   "rev": 1,
+   "no": "2026/08/11-17",
+   "by": "이알렉스",
+   "date": "2026-08-11",
+   "customer": "뉴질랜드 긴급 부품",
+   "note": "뉴질랜드 긴급 부품",
+   "country": "NZ",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "5",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260811-18",
+   "rev": 1,
+   "no": "2026/08/11-18",
+   "by": "이알렉스",
+   "date": "2026-08-11",
+   "customer": "뉴질랜드 부품 (PO-7751)",
+   "note": "뉴질랜드 부품 (PO-7751)",
+   "country": "NZ",
+   "ref": "PO-7751",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "10",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "97040002",
+     "name": "조이스틱커버(흑색)",
+     "spec": "",
+     "qty": "15",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD69010200R1",
+     "name": "DIRECTIONAL SPOOL V/V",
+     "spec": "6963 1260-74.HW, PSL 3 G 1/D 315-2",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HD5N9020100R0",
+     "name": "COVER,타포린",
+     "spec": "",
+     "qty": "3",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260812-12",
+   "rev": 1,
+   "no": "2026/08/12-12",
+   "by": "이알렉스",
+   "date": "2026-08-12",
+   "customer": "중국 부품 (PI-026071)",
+   "note": "중국 부품 (PI-026071)",
+   "country": "CN",
+   "ref": "PI-026071",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "74010014",
+     "name": "SENSOR-ROTARY(로타리센서)",
+     "spec": "SP2831 308 000 001",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H83040200R1",
+     "name": "WIRE SENSOR",
+     "spec": "DWS-12-R(1.2M,Potential)연결부:고리형",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H83030600R1",
+     "name": "WIRE SENSOR(와이어센서)",
+     "spec": "DWS-12-L(1.2M,Potential)연결부:고리형",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "74010028",
+     "name": "LOAD CELL",
+     "spec": "OSBHB-1000",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66720012",
+     "name": "JOYSTICK(조이스틱)",
+     "spec": "MS-55000S002 //3Axis with 1Button,square,Guided",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "97040002",
+     "name": "조이스틱커버(흑색)",
+     "spec": "",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260812-13",
+   "rev": 1,
+   "no": "2026/08/12-13",
+   "by": "이알렉스",
+   "date": "2026-08-12",
+   "customer": "인도네시아 부품 (PI-026068)",
+   "note": "인도네시아 부품 (PI-026068)",
+   "country": "ID",
+   "ref": "PI-026068",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H83013000R1",
+     "name": "원형경광등(MARKER LAMP)",
+     "spec": "Y278-24(20소자) / LED : 적색 / 커버 : 황색",
+     "qty": "5",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "31601005R1Z",
+     "name": "HIGH PRESSURE FILTER(고압필터)",
+     "spec": "HF749-20.074-AS-FG006-LC-B60-GE-B-XD-G-F3 [HHP59890]",
+     "qty": "50",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "31420102",
+     "name": "FILTER-SUCTION",
+     "spec": "SH-MX-1555-100W (100MESH) / 인디게이터제외",
+     "qty": "50",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000410",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DHT-HV-CON-ESD2",
+     "qty": "5",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H83030600R1",
+     "name": "WIRE SENSOR(와이어센서)",
+     "spec": "DWS-12-L(1.2M,Potential)연결부:고리형",
+     "qty": "5",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260812-16",
+   "rev": 1,
+   "no": "2026/08/12-16",
+   "by": "전철관",
+   "date": "2026-08-12",
+   "customer": "필리핀 - DHAS 120AP (SN: DH260605-2) 장비 부품",
+   "note": "필리핀 - DHAS 120AP (SN: DH260605-2) 장비 부품",
+   "country": "PH",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "UA035003R2",
+     "name": "COVER 1",
+     "spec": "SUS304",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260814-12",
+   "rev": 1,
+   "no": "2026/08/14-12",
+   "by": "전철관",
+   "date": "2026-08-14",
+   "customer": "필리핀 - DHAS 120AP (DH260605-2) 신규 납품 장비용 무상 부품 긴급 배송",
+   "note": "필리핀 - DHAS 120AP (DH260605-2) 신규 납품 장비용 무상 부품 긴급 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "74010015",
+     "name": "SENSOR(산업용 기울기 센서)",
+     "spec": "DH-MSENS-TS9090(+/-90,mV(붐 각도용))",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182490",
+     "name": "O-RING",
+     "spec": "AN-249",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260814-15",
+   "rev": 1,
+   "no": "2026/08/14-15",
+   "by": "이알렉스",
+   "date": "2026-08-14",
+   "customer": "뉴질랜드 (PO-7824)",
+   "note": "뉴질랜드 (PO-7824)\n항공 발송",
+   "country": "NZ",
+   "ref": "PO-7824",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "50041002",
+     "name": "F.R.P 보조공구함",
+     "spec": "개선형,절연TOOL BOX",
+     "qty": "3",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EHG7-K12",
+     "name": "Bucket Battery Harness",
+     "spec": "K12 / J-2 / L-250",
+     "qty": "8",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000260R1",
+     "name": "PCB-ASSY",
+     "spec": "DS-MB-R6C",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260818-17",
+   "rev": 1,
+   "no": "2026/08/18-17",
+   "by": "이알렉스",
+   "date": "2026-08-18",
+   "customer": "스리랑카 부품",
+   "note": "스리랑카 부품",
+   "country": "LK",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H85860000R0",
+     "name": "WIRE SENSOR(와이어센서)",
+     "spec": "DWS-5M-R (DWS-50-R ,5M,Potential)연결부:고리형",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260818-24",
+   "rev": 1,
+   "no": "2026/08/18-24",
+   "by": "전철관",
+   "date": "2026-08-18",
+   "customer": "필리핀- DHS 950L (DH150423-2) 서비스 부품 항공 배송",
+   "note": "필리핀- DHS 950L (DH150423-2) 서비스 부품 항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "64000005",
+     "name": "SOLENOID PTO(RHN 밸브어셈블리-솔레노이드)",
+     "spec": "DC12V DMV9100/(OK850 43260A)/대덕 18-12V/V 진공",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "66810322R1",
+     "name": "MEMBRANE",
+     "spec": "DH-P15J EMG LEG 맴브레인 스위치 동박후렉시블, 돔삽입형",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "70170512",
+     "name": "CABLE ASSY",
+     "spec": "리모콘케이블 5P-12M)",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260821-10",
+   "rev": 1,
+   "no": "2026/08/21-10",
+   "by": "전철관",
+   "date": "2026-08-21",
+   "customer": "캄보디아 - DHAS 140AP(DH210104-1) 프로그램 - 140AP19V1  수리 부품",
+   "note": "캄보디아 - DHAS 140AP(DH210104-1) 프로그램 - 140AP19V1  수리 부품",
+   "country": "KH",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "71000540R2",
+     "name": "PCB-ASSY",
+     "spec": "DS-INF7-R3",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260825-8",
+   "rev": 1,
+   "no": "2026/08/25-8",
+   "by": "이알렉스",
+   "date": "2026-08-25",
+   "customer": "뉴질랜드 부품 (PO-7835)",
+   "note": "뉴질랜드 부품 (PO-7835)\n**긴급**",
+   "country": "NZ",
+   "ref": "PO-7835",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "71000010",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-AutoRF-R2",
+     "qty": "3",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000030",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-P2S4-S",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000140",
+     "name": "PCB 조립체 ASSY",
+     "spec": "DS-POST-R3",
+     "qty": "1",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "71000370",
+     "name": "PCB 조립체 ASSY",
+     "spec": "KEPO2013-LCSA-C",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260827-14",
+   "rev": 1,
+   "no": "2026/08/27-14",
+   "by": "이알렉스",
+   "date": "2026-08-27",
+   "customer": "인도네시아 부품 (PO-2607-0259)",
+   "note": "인도네시아 부품 (PO-2607-0259)",
+   "country": "ID",
+   "ref": "PO-2607-0259",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "H86500000R2",
+     "name": "BUCKET, 내피",
+     "spec": "P.E",
+     "qty": "6",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "H89020600R0",
+     "name": "JACK BASE",
+     "spec": "P.E",
+     "qty": "4",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "31250550",
+     "name": "DRIVE-SHAFT",
+     "spec": "L 550 19-KD550KIA(플랜지:사각)",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260828-6",
+   "rev": 1,
+   "no": "2026/08/28-6",
+   "by": "전철관",
+   "date": "2026-08-28",
+   "customer": "필리핀- DHS 870 (S/N:DH140-0200906) 수리 부품 항공 배송",
+   "note": "필리핀- DHS 870 (S/N:DH140-0200906) 수리 부품 항공 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [
+    "air"
+   ],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "60310001",
+     "name": "HIBOX",
+     "spec": "DS-PT-2020-S(중판제외)",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "60310007",
+     "name": "HIBOX",
+     "spec": "DS-PT-012-W(중판제외)",
+     "qty": "1",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "A20S902R1",
+     "name": "LABEL-수신기 박스",
+     "spec": "",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "EW-W433L-04R0",
+     "name": "Main Power Switch Box Assemble",
+     "spec": "WB-C5S-MPS1T(VG)2F / PCG",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260901-16",
+   "rev": 1,
+   "no": "2026/09/01-16",
+   "by": "이알렉스",
+   "date": "2026-09-01",
+   "customer": "스리랑카 부품 (PI-026045)",
+   "note": "스리랑카 부품 (PI-026045)\n!~긴급~!~!~긴급~!\nDHS1200L 유선리모컨 12m \nDH180420-11",
+   "country": "LK",
+   "ref": "PI-026045",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "70230005",
+     "name": "유선리모콘-싱글비례제어방식",
+     "spec": "(DHS21AP, 1800, 17AP, 15AP, 930(신형))",
+     "qty": "2",
+     "dept": "전기 파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260902-11",
+   "rev": 1,
+   "no": "2026/09/02-11",
+   "by": "이알렉스",
+   "date": "2026-09-02",
+   "customer": "인도네시아 추가 부품",
+   "note": "인도네시아 추가 부품",
+   "country": "ID",
+   "ref": "",
+   "ship": [],
+   "urgent": false,
+   "items": [
+    {
+     "pn": "31250550",
+     "name": "DRIVE-SHAFT",
+     "spec": "L 550 19-KD550KIA(플랜지:사각)",
+     "qty": "1",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260903-7",
+   "rev": 1,
+   "no": "2026/09/03-7",
+   "by": "이알렉스",
+   "date": "2026-09-03",
+   "customer": "***긴급*** 당일 발송 예정",
+   "note": "***긴급*** 당일 발송 예정\n뉴질랜드 부품",
+   "country": "NZ",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "81630006",
+     "name": "GAUGE-CIRCULAR LEVEL",
+     "spec": "",
+     "qty": "4",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260904-4",
+   "rev": 1,
+   "no": "2026/09/04-4",
+   "by": "전철관",
+   "date": "2026-09-04",
+   "customer": "필리핀 - DHS 15AP (SN:DH170626-3) 수리부품 긴급 배송",
+   "note": "필리핀 - DHS 15AP (SN:DH170626-3) 수리부품 긴급 배송",
+   "country": "PH",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "31810002R1",
+     "name": "PRESSURE TRANSDUCER",
+     "spec": "MBS1250-3413-C2PT04",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "46004540",
+     "name": "DU DRY BEARING",
+     "spec": "DU BUSH (4540)",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28251793",
+     "name": "COMPACT PISTON SEAL",
+     "spec": "TPM 63*47*18.4",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28204555",
+     "name": "ROD-SEAL",
+     "spec": "ISI 45*55*6",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28404553",
+     "name": "DUST-SEAL",
+     "spec": "SDR-45 ： 45*53*6.5*5",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182290",
+     "name": "O-RING",
+     "spec": "AN-229",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28182270",
+     "name": "O-RING",
+     "spec": "AN-227",
+     "qty": "2",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "28100220",
+     "name": "O-RING",
+     "spec": "P22",
+     "qty": "2",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
+   "id": "v20260909-7",
+   "rev": 1,
+   "no": "2026/09/09-7",
+   "by": "정민선",
+   "date": "2026-09-09",
+   "customer": "사우디아라비아 DHTA1800S 10대분 긴급 워런티부품",
+   "note": "사우디아라비아 DHTA1800S 10대분 긴급 워런티부품",
+   "country": "SA",
+   "ref": "",
+   "ship": [],
+   "urgent": true,
+   "items": [
+    {
+     "pn": "KD36090230R0",
+     "name": "BUSHING",
+     "spec": "OST-2 D10",
+     "qty": "90",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "KD36090231R0",
+     "name": "SPACER PIN",
+     "spec": "S45C D14*L17.8",
+     "qty": "40",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "KD36090234R0",
+     "name": "극저두 힌지핀",
+     "spec": "CLBK6-20 (MISUMI)",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "46084006",
+     "name": "ROD END",
+     "spec": "NOS-6T",
+     "qty": "40",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "46084106",
+     "name": "ROD END",
+     "spec": "NHS-6T (JFT-6)",
+     "qty": "30",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "41540630",
+     "name": "BOLT-SOCKET",
+     "spec": "SUS304,M6*P1.0-30",
+     "qty": "20",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "41540635",
+     "name": "BOLT-SOCKET(서스렌치볼트)",
+     "spec": "SUS304,M6*P1.0-L35",
+     "qty": "10",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "41540640",
+     "name": "BOLT-SOCKET(서스렌치볼트)",
+     "spec": "SUS304,M6*P1.0-L40",
+     "qty": "30",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "42606100",
+     "name": "NUT-NYLON",
+     "spec": "sus304-M6*P1.0*",
+     "qty": "70",
+     "dept": "자재팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "HC77010300R0",
+     "name": "HEXAGONAL BAR",
+     "spec": "SS400 PF1/8(G)*PF3/8(#5) 43L//(양가스켓1/8*3/8(L43))",
+     "qty": "10",
+     "dept": "CS사업팀",
+     "a": true,
+     "p": true,
+     "s": true
+    },
+    {
+     "pn": "KD37030000R1",
+     "name": "WINCH FIXED ASSY",
+     "spec": "",
+     "qty": "10",
+     "dept": "생산지원파트",
+     "a": true,
+     "p": true,
+     "s": true
+    }
+   ]
+  },
+  {
    "id": "v20260911-6",
    "rev": 3,
    "no": "2026/09/11-6",
