@@ -367,7 +367,16 @@ async function makePdf(name){await libs();if(document.fonts)await document.fonts
   const cv=await html2canvas(box,{scale:SC,backgroundColor:null,logging:false});
   const wm=S.doc.wm?await imgOf(WM):null;
   const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4",compress:true});
+  /* slightly too long for one page (e.g. only the signature block would spill over) → shrink a little to keep one page */
+  const FIT=total>PH&&total<=PH*1.18;
   let y=0,page=0;
+  if(FIT){const k=PH/total,pc=document.createElement("canvas");pc.width=cv.width;pc.height=Math.round(PH*SC);const g=pc.getContext("2d");
+   g.fillStyle="#fff";g.fillRect(0,0,pc.width,pc.height);
+   if(wm){const w=120*pxmm*SC,h=w*wm.height/wm.width;g.globalAlpha=.07;g.drawImage(wm,(93*pxmm*SC)-w/2,(138.5*pxmm*SC)-h/2,w,h);g.globalAlpha=1}
+   g.drawImage(cv,0,0,cv.width,cv.height,(cv.width-cv.width*k)/2,0,cv.width*k,pc.height);
+   pdf.addImage(pc.toDataURL("image/jpeg",.92),"JPEG",12,10,186,271);
+   pdf.setDrawColor(0);pdf.setLineWidth(.25);pdf.line(12,283,198,283);pdf.setFont("times","normal");pdf.setFontSize(8.5);pdf.setTextColor(0);
+   pdf.text("DHQEP-05-100-19",12,287);pdf.text("DONGHAE",53,287);pdf.text("A4 (210X297)mm",86,287);y=total}
   while(y<total-1){let end=Math.max(...cuts.filter(c=>c>y+20&&c<=y+PH&&ok(c)));if(!isFinite(end))end=Math.min(y+PH,total);
    const pc=document.createElement("canvas");pc.width=cv.width;pc.height=Math.round(PH*SC);const g=pc.getContext("2d");
    g.fillStyle="#fff";g.fillRect(0,0,pc.width,pc.height);
