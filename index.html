@@ -238,6 +238,42 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
 .po-modal .bx{background:var(--panel);color:var(--ink);border-radius:12px;padding:18px;max-width:380px;width:100%}
 .po-modal p{margin:0 0 14px}.po-modal .acts{display:flex;justify-content:flex-end;gap:8px}
 @media(max-width:560px){.po-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.po-tk{width:40px;padding-left:2px!important;padding-right:2px!important}.po-items th{font-size:10px;padding:6px 1px}.po-box{width:34px;height:34px;border-radius:8px}.po-box svg{width:18px;height:18px}.po-items td:first-child{padding-right:6px}.po-ln{flex-basis:100%;max-width:none}}
+/* Orders tab — spreadsheet table (PC) / compact table (phone) */
+#orders .pt-count{margin-left:auto;font-size:12px;color:var(--mute);align-self:center;white-space:nowrap}
+.pt-scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+table.pt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;color:var(--ink)}
+.pt th,.pt td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:middle;text-align:left}
+.pt th{background:var(--bg);font-weight:700;font-size:12px;white-space:nowrap}
+.pt th.c,.pt td.c{text-align:center}.pt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pt tr.day td{background:#1d2329;color:#fff;font-weight:700;padding:7px 10px;border-color:#1d2329}
+.pt tr.day td span{font-weight:500;color:#c9d1d9;margin-left:8px}
+.pt td.v{font-weight:700;white-space:nowrap;vertical-align:top;background:var(--panel)}
+.pt .by{font-weight:500;color:var(--mute);font-size:12px}
+.pt-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;max-width:180px}
+.pt-tags .po-tag{font-size:11px;padding:0 5px;border-radius:4px;color:var(--ink);background:var(--bg);border:1px solid var(--line);line-height:1.6}
+.pt-tags .po-tag.ship{background:#2f6fd81f;border-color:#2f6fd855}.pt-tags .po-tag.urg{background:var(--red);border-color:var(--red);color:#fff}
+.pt-wa{margin-top:6px;font-size:12px;font-weight:600;color:#c77700}.pt-wa b{font-size:15px}.pt-wa.ok{color:#2f6fd8}
+.pt-st{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#fff;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.pt-st.wait{background:#c77700}.pt-st.pack{background:#2f6fd8}.pt-st.done{background:#178a40}
+.pt tr.first td{border-top:2px solid #6b7280}
+.pt tbody.alt td:not(.v){background:light-dark(#fafbfc,#22262b)}
+.pt tr.done td{color:var(--mute)}
+.pt .pn{font-weight:700;white-space:nowrap;font-family:Inter,"Noto Sans KR",sans-serif}
+.pt td.nc{color:var(--mute);width:34px}
+.pt td.tk,.pt th.tk{width:46px;padding:4px}
+.pt-box{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);background:var(--panel);display:inline-grid;place-items:center;padding:0;cursor:pointer}
+.pt-box svg{width:18px;height:18px;opacity:0}
+.pt-box[aria-pressed=true]{background:#178a40;border-color:#178a40}.pt-box[aria-pressed=true] svg{opacity:1}
+.pt-loc{display:inline-flex;gap:2px}.pt-loc.v{flex-direction:column;gap:3px;flex:none}
+.pt-loc .po-lb{width:24px;height:22px;font-size:11px;border-radius:4px}
+.pt-spec{font-size:12px;color:var(--mute);font-style:italic}
+.pt tr.vh td{background:light-dark(#e9edf1,#2a3036)!important;border-top:2px solid #6b7280;padding:7px 8px}
+.pt .vrow{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-weight:700}
+.pt .vrow .pt-tags{max-width:none}.pt .vrow .pt-st{margin:0;flex:none}.pt .vrow .pt-wa{margin-top:4px}
+.pt-no{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);font-size:11px;margin-right:6px;padding:0 4px;vertical-align:1px}
+.pt .cell{display:flex;align-items:center;gap:6px}.pt .cell .txt{flex:1}
+.pt .nm{font-size:13px;margin-top:1px}.pt .dp{font-size:11px;color:var(--mute);margin-top:2px}
+@media(max-width:699px){.pt-scroll{overflow-x:visible}.pt th,.pt td{padding:6px}.pt td.tk,.pt th.tk{width:42px;padding:3px}.pt-box{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -289,7 +325,6 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
  </div>
  <div id="po-app" hidden>
   <input class="po-search" id="po-q" type="search" autocomplete="off">
-  <div class="po-sum" id="po-sum"></div>
   <div class="po-chips" id="po-chips"></div>
   <p class="po-msg" id="po-status" role="status"></p>
   <div id="po-list"></div>
@@ -299,7 +334,6 @@ footer.wrap{margin-top:24px;padding-top:24px;padding-bottom:calc(72px + env(safe
      <label class="po-f"><span data-pt="fNo"></span><input name="no"></label>
      <label class="po-f"><span data-pt="fCust"></span><input name="customer"></label>
      <label class="po-f"><span data-pt="fDate"></span><input name="date" type="date"></label>
-     <label class="po-f"><span data-pt="fDue"></span><input name="due" type="date"></label>
     </div>
     <label class="po-f"><span data-pt="fItems"></span><textarea name="items" rows="4"></textarea></label>
     <p class="po-hint" data-pt="itemsHint"></p>
@@ -532,83 +566,82 @@ build();window.DIAG={render:l=>{if(l!==L||!done){done=true;lang(l)}}};let done=f
 </script>
 <script>
 {
-/* Orders tab — parts-order checklist. Data via the Worker API (/api/orders), PIN kept on this device. */
+/* Orders tab — parts-order checklist as a spreadsheet-style table. Data via the Worker API (/api/orders), PIN kept on this device. */
 const PT={
- en:{title:"Parts orders",refresh:"Refresh",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: order no., customer, part no…",
-  sAll:"Orders",sWait:"Waiting for parts",sPack:"To pack / ship",sShip:"Shipped",
-  fAll:"All",fWait:"Waiting for parts",fPack:"Ready to pack",fToShip:"Ready to ship",fDone:"Shipped",
-  colPart:"Part",cA:"Arrived",cP:"Packed",cS:"Shipped",stWait:"Waiting for parts",stPack:"Pack",stShip:"Ship",stDone:"Shipped",
-  cust:"Customer",by:"By",date:"Date",due:"Due",items:"items",pcs:"pcs",
-  track:"Tracking / waybill no.",shipDate:"Ship date",note:"Note",edit:"Details",close:"Close",del:"Delete order",
-  delQ:"Delete order {n}? This can't be undone.",cancel:"Cancel",ok:"Delete",allA:"All arrived",allS:"All shipped",
-  addT:"+ Add an order by hand",fNo:"Order no. *",fCust:"Customer",fDate:"Order date",fDue:"Ship by",fItems:"Parts — one per line",
+ en:{title:"Parts orders",refresh:"Refresh",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: voucher, part no., name, PO…",
+  fOpen:"In progress",fWait:"Waiting for parts",fPack:"Pack / ship",fDone:"Shipped",fAll:"All",showD:"Show specs",hideD:"Hide specs",
+  hV:"Voucher",hNo:"No",hPn:"Part no.",hName:"Part name",hPnName:"Part no. / name",hQty:"Qty",hDept:"Dept.",hLoc:"Loc.",hA:"Arrived",hP:"Packed",hS:"Shipped",
+  items:"items",one:"1 voucher",many:n=>n+" vouchers — several on one day",waitN:"Waiting",waitOf:"",shipN:"All arrived · to ship",
+  stWait:"Waiting for parts",stPack:"Pack / ship",stDone:"Shipped",urgent:"Urgent",vouchers:"vouchers",
+  addT:"+ Add an order by hand",fNo:"Voucher no. *",fCust:"Note",fDate:"Date",fDue:"Ship by",fItems:"Parts — one per line",
   itemsHint:"Line format: part no. ; name ; qty. Example: DH-1234 ; Boom cylinder ; 2",save:"Save order",
-  showD:"Show specs",hideD:"Hide specs",loc:"Location",locN:"Shelf / note",urgent:"Urgent",emptyT:"No orders yet",emptyL:"Send a screenshot or file from the company system in the chat — Claude adds the orders here.",nothing:"Nothing found.",
+  emptyT:"No orders yet",emptyL:"Send the 물품청구 export in the chat — Claude adds the orders here.",nothing:"Nothing found.",
   loading:"Loading…",wrong:"Wrong PIN.",net:"Can't reach the server — check the connection and press Refresh.",notcfg:"Storage is not set up on the server yet.",
-  saveErr:"Not saved — check the connection.",needNo:"Enter the order number.",added:"Order added",updated:"Updated"},
- ko:{title:"부품 주문",refresh:"새로고침",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 주문번호, 고객, 부품번호…",
-  sAll:"주문",sWait:"입고 대기",sPack:"포장·발송 대기",sShip:"발송 완료",
-  fAll:"전체",fWait:"입고 대기",fPack:"포장 대기",fToShip:"발송 대기",fDone:"발송 완료",
-  colPart:"부품",cA:"입고",cP:"포장",cS:"발송",stWait:"입고 대기",stPack:"포장",stShip:"발송",stDone:"발송 완료",
-  cust:"고객",by:"작성자",date:"날짜",due:"기한",items:"품목",pcs:"개",
-  track:"송장번호",shipDate:"발송일",note:"메모",edit:"상세",close:"접기",del:"주문 삭제",
-  delQ:"주문 {n}을(를) 삭제할까요? 되돌릴 수 없습니다.",cancel:"취소",ok:"삭제",allA:"전체 입고",allS:"전체 발송",
-  addT:"+ 주문 직접 추가",fNo:"주문번호 *",fCust:"고객",fDate:"주문일",fDue:"발송 기한",fItems:"부품 — 한 줄에 하나",
-  itemsHint:"형식: 부품번호 ; 품명 ; 수량. 예: DH-1234 ; 붐 실린더 ; 2",save:"주문 저장",
-  showD:"규격 보기",hideD:"규격 숨기기",loc:"위치",locN:"선반 / 메모",urgent:"긴급",emptyT:"아직 주문이 없습니다",emptyL:"회사 시스템의 스크린샷이나 파일을 채팅으로 보내면 Claude가 여기에 입력합니다.",nothing:"검색 결과 없음.",
+  saveErr:"Not saved — check the connection.",needNo:"Enter the voucher number.",added:"Order added",
+  wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},
+ ko:{title:"부품 주문",refresh:"새로고침",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 전표, 품목코드, 품목명, PO…",
+  fOpen:"진행 중",fWait:"입고 대기",fPack:"포장·발송",fDone:"발송 완료",fAll:"전체",showD:"규격 보기",hideD:"규격 숨기기",
+  hV:"전표일자-번호",hNo:"No",hPn:"품목코드",hName:"품목명",hPnName:"품목코드 / 품목명",hQty:"수량",hDept:"담당 부서",hLoc:"위치",hA:"입고",hP:"포장",hS:"발송",
+  items:"품목",one:"1건",many:n=>n+"건 — 같은 날 여러 전표",waitN:"입고 대기",waitOf:"",shipN:"입고 완료 · 발송 대기",
+  stWait:"입고 대기",stPack:"포장·발송",stDone:"발송 완료",urgent:"긴급",vouchers:"전표",
+  addT:"+ 주문 직접 추가",fNo:"전표 번호 *",fCust:"메모",fDate:"날짜",fDue:"발송 기한",fItems:"부품 — 한 줄에 하나",
+  itemsHint:"형식: 품목코드 ; 품목명 ; 수량. 예: DH-1234 ; 붐 실린더 ; 2",save:"주문 저장",
+  emptyT:"아직 주문이 없습니다",emptyL:"물품청구 엑셀을 채팅으로 보내면 Claude가 여기에 입력합니다.",nothing:"검색 결과 없음.",
   loading:"불러오는 중…",wrong:"PIN이 틀렸습니다.",net:"서버에 연결할 수 없습니다 — 연결 확인 후 새로고침.",notcfg:"서버 저장소가 아직 설정되지 않았습니다.",
-  saveErr:"저장 안 됨 — 연결을 확인하세요.",needNo:"주문번호를 입력하세요.",added:"주문 추가됨",updated:"업데이트됨"}};
-const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  saveErr:"저장 안 됨 — 연결을 확인하세요.",needNo:"전표 번호를 입력하세요.",added:"주문 추가됨",
+  wd:["일","월","화","수","목","금","토"]}};
+const CTRY={NZ:["New Zealand","뉴질랜드"],SA:["Saudi Arabia","사우디"],CN:["China","중국"],ID:["Indonesia","인도네시아"],PH:["Philippines","필리핀"],TH:["Thailand","태국"],AU:["Australia","호주"],NC:["New Caledonia","뉴칼레도니아"]};
+const SHIP={equip:["Loaded with equipment","장비 적입"],express:["Express","특송"],air:["Air","항공"],dhl:["DHL","DHL"]};
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
-let L="en",t=PT.en,orders={},filter="all",open=new Set(),pin=LS.get("dh-pin")||"",loaded=false,busy=false,showD=LS.get("dh-po-d")==="1";
+let L="en",t=PT.en,orders={},filter="open",pin=LS.get("dh-pin")||"",loaded=false,busy=false,showD=LS.get("dh-po-d")==="1",NARROW=innerWidth<700;
 const pending={},timers={},saving={};
-const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 
 async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{"content-type":"application/json","x-pin":pin,...(opt.headers||{})},cache:"no-store"});
  if(r.status===401){const e=new Error("pin");e.code="pin";throw e}
- if(r.status===503){const e=new Error("cfg");e.code="cfg";try{const j=await r.json();e.detail=" (KV: "+(j.kv?"OK":"—")+", PIN: "+(j.pin?"OK":"—")+(j.vars?", vars: "+j.vars.join(", "):"")+")"}catch(x){}throw e}
+ if(r.status===503){const e=new Error("cfg");e.code="cfg";throw e}
  if(!r.ok){const e=new Error("http "+r.status);e.code="net";throw e}
  return r.json()}
 
-function stage(o){const it=o.items||[];if(!it.length)return"wait";if(it.every(i=>i.s))return"done";if(it.some(i=>!i.a))return"wait";if(it.some(i=>!i.p))return"pack";return"ship"}
-const stLabel=s=>({wait:t.stWait,pack:t.stPack,ship:t.stShip,done:t.stDone})[s];
-const bcls=s=>({wait:"wait",pack:"pack",ship:"pack",done:"done"})[s];
-function sorted(){return Object.entries(orders).map(([id,o])=>({id,o})).sort((a,b)=>{const da=stage(a.o)==="done",db=stage(b.o)==="done";if(da!==db)return da?1:-1;
- return String(b.o.date||"").localeCompare(String(a.o.date||""))||String(b.o.no||"").localeCompare(String(a.o.no||""))})}
-function match(o,q){if(!q)return true;q=q.toLowerCase();return [o.no,o.customer,o.note,o.track,o.by,o.ref,o.country&&CTRY[o.country]&&CTRY[o.country].join(" "),...(o.items||[]).flatMap(i=>[i.pn,i.name,i.spec,i.locN])].some(v=>String(v||"").toLowerCase().includes(q))}
-function prog(o){const it=o.items||[],n=it.length*3||1,c=f=>it.filter(i=>i[f]).length;
- return `<div class="po-prog" aria-hidden="true"><span style="width:${c("s")/n*100}%;background:var(--po-ok)"></span><span style="width:${c("p")/n*100}%;background:var(--po-blue)"></span><span style="width:${c("a")/n*100}%;background:var(--po-amb)"></span></div>`}
-const CTRY={NZ:["New Zealand","뉴질랜드"],SA:["Saudi Arabia","사우디아라비아"],CN:["China","중국"],ID:["Indonesia","인도네시아"],PH:["Philippines","필리핀"],TH:["Thailand","태국"],AU:["Australia","호주"],NC:["New Caledonia","뉴칼레도니아"]};
-const SHIP={equip:["Loaded with equipment","장비 적입"],express:["Express courier","특송"],air:["Air","항공 배송"],dhl:["DHL","DHL"]};
+function stage(o){const it=o.items||[];if(!it.length)return"wait";if(it.every(i=>i.s))return"done";if(it.some(i=>!i.a))return"wait";return"pack"}
+const stLabel=s=>({wait:t.stWait,pack:t.stPack,done:t.stDone})[s];
+function match(o,q){if(!q)return true;q=q.toLowerCase();return [o.no,o.customer,o.note,o.by,o.ref,o.country&&CTRY[o.country]&&CTRY[o.country].join(" "),...(o.items||[]).flatMap(i=>[i.pn,i.name,i.spec])].some(v=>String(v||"").toLowerCase().includes(q))}
 function tags(o){const k=L==="ko"?1:0,a=[];
  if(o.urgent)a.push(`<span class="po-tag urg">${esc(t.urgent)}</span>`);
  if(o.country)a.push(`<span class="po-tag">${esc(CTRY[o.country]?CTRY[o.country][k]:o.country)}</span>`);
- if(o.ref)a.push(`<span class="po-tag ref">${esc(o.ref)}</span>`);
+ if(o.ref)a.push(`<span class="po-tag">${esc(o.ref)}</span>`);
  (o.ship||[]).forEach(x=>a.push(`<span class="po-tag ship">${esc(SHIP[x]?SHIP[x][k]:x)}</span>`));
  return a.join("")}
-function card(id,o){const st=stage(o),it=o.items||[],sd=o.date?o.date.slice(5):"";
- return `<article class="po-order${st==="done"?" done":""}" data-id="${esc(id)}">
- <div class="po-oh"><div class="t"><div class="po-no">${esc(o.no||"—")}</div>
-  <div class="po-meta">${tags(o)}<span>${esc([o.by,it.length+" "+t.items].filter(Boolean).join(" · "))}</span></div></div>
-  <div class="po-side"><span class="po-badge ${bcls(st)}">${esc(stLabel(st))}</span></div></div>
- ${prog(o)}
- <table class="po-items"><thead><tr><th>${esc(t.colPart)}</th><th class="po-tk">${esc(t.cA)}</th><th class="po-tk">${esc(t.cP)}</th><th class="po-tk">${esc(t.cS)}</th></tr></thead><tbody>
- ${it.map((i,k)=>`<tr><td><div class="po-pn"><span class="po-n">${k+1}</span>${esc(i.pn||"—")}</div>${i.name?`<div class="po-pname">${esc(i.name)}</div>`:""}${showD&&i.spec?`<div class="po-spec">${esc(i.spec)}</div>`:""}${i.qty?`<div class="po-qty">× ${esc(i.qty)} ${esc(t.pcs)}${i.dept?` <span class="po-dept">· ${esc(i.dept)}</span>`:""}</div>`:""}
-  <div class="po-loc">${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-label="${esc(t.loc)} ${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}</div></td>
-  ${["a","p","s"].map(f=>`<td class="po-tk"><button class="po-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.cA,p:t.cP,s:t.cS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("")}</tr>`).join("")}
- </tbody></table>
+function counter(o){const it=o.items||[],wa=it.filter(i=>!i.a).length,wp=it.filter(i=>i.a&&!i.s).length;
+ return wa?`<div class="pt-wa">${esc(t.waitN)} <b>${wa}</b> / ${it.length}</div>`:wp?`<div class="pt-wa ok">${esc(t.shipN)} <b>${wp}</b></div>`:""}
+const locB=(i,k)=>`<span class="pt-loc${NARROW?" v":""}">${["B","C","D"].map(x=>`<button class="po-lb" data-k="${k}" data-loc="${x}" aria-pressed="${(i.loc||"C")===x}">${x}</button>`).join("")}</span>`;
+const ticks=(i,k)=>["a","p","s"].map(f=>`<td class="c tk"><button class="pt-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.hA,p:t.hP,s:t.hS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("");
+const spec=i=>showD&&i.spec?`<div class="pt-spec">${esc(i.spec)}</div>`:"";
 
- </article>`}
-function renderSum(){const all=Object.values(orders),c={wait:0,pack:0,ship:0,done:0};all.forEach(o=>c[stage(o)]++);
- $("#po-sum").innerHTML=[[t.sAll,all.length],[t.sWait,c.wait],[t.sPack,c.pack+c.ship],[t.sShip,c.done]].map(([l,n])=>`<div><b>${n}</b><span>${esc(l)}</span></div>`).join("");
- $("#po-chips").innerHTML=[["all",t.fAll],["wait",t.fWait],["pack",t.fPack],["ship",t.fToShip],["done",t.fDone]].map(([k,l])=>`<button class="po-chip" data-pf="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join("")+`<button class="po-chip" data-pd="1" aria-pressed="${showD}">${esc(showD?t.hideD:t.showD)}</button>`}
-function renderList(){const q=$("#po-q").value.trim(),rows=sorted().filter(({o})=>match(o,q)&&(filter==="all"||stage(o)===filter));
+function head(){return NARROW?`<tr><th>${esc(t.hPnName)}</th><th class="c">${esc(t.hQty)}</th><th class="c tk">${esc(t.hA)}</th><th class="c tk">${esc(t.hP)}</th><th class="c tk">${esc(t.hS)}</th></tr>`
+ :`<tr><th>${esc(t.hV)}</th><th class="c">${esc(t.hNo)}</th><th>${esc(t.hPn)}</th><th>${esc(t.hName)}</th><th class="c">${esc(t.hQty)}</th><th>${esc(t.hDept)}</th><th class="c">${esc(t.hLoc)}</th><th class="c tk">${esc(t.hA)}</th><th class="c tk">${esc(t.hP)}</th><th class="c tk">${esc(t.hS)}</th></tr>`}
+function block(id,o,alt){const it=o.items||[],s=stage(o),badge=`<span class="pt-st ${s}">${esc(stLabel(s))}</span>`;
+ if(NARROW)return `<tbody class="${alt?"alt":""}" data-id="${esc(id)}"><tr class="vh"><td colspan="5"><div class="vrow"><div>${esc(o.no)} <span class="by">${esc(o.by||"")} · ${it.length} ${esc(t.items)}</span><div class="pt-tags">${tags(o)}</div>${counter(o)}</div>${badge}</div></td></tr>`
+  +it.map((i,k)=>`<tr class="${i.s?"done":""}"><td><div class="cell"><div class="txt"><div class="pn"><span class="pt-no">${k+1}</span>${esc(i.pn||"—")}</div><div class="nm">${esc(i.name)}</div>${spec(i)}<div class="dp">${esc(i.dept||"")}</div></div>${locB(i,k)}</div></td><td class="n">${esc(i.qty)}</td>${ticks(i,k)}</tr>`).join("")+`</tbody>`;
+ return `<tbody class="${alt?"alt":""}" data-id="${esc(id)}">`+it.map((i,k)=>`<tr class="${k===0?"first":""}${i.s?" done":""}">${k===0?`<td class="v" rowspan="${it.length}">${esc(o.no)}<div class="by">${esc(o.by||"")} · ${it.length} ${esc(t.items)}</div><div class="pt-tags">${tags(o)}</div>${counter(o)}${badge}</td>`:""}<td class="c nc">${k+1}</td><td><span class="pn">${esc(i.pn||"—")}</span></td><td>${esc(i.name)}${spec(i)}</td><td class="n">${esc(i.qty)}</td><td>${esc(i.dept||"")}</td><td class="c">${locB(i,k)}</td>${ticks(i,k)}</tr>`).join("")+`</tbody>`}
+
+function chips(){$("#po-chips").innerHTML=[["open",t.fOpen],["wait",t.fWait],["pack",t.fPack],["done",t.fDone],["all",t.fAll]].map(([k,l])=>`<button class="po-chip" data-pf="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join("")
+ +`<button class="po-chip" data-pd="1" aria-pressed="${showD}">${esc(showD?t.hideD:t.showD)}</button><span class="pt-count">${Object.keys(orders).length} ${esc(t.vouchers)}</span>`}
+function renderList(){NARROW=innerWidth<700;const q=$("#po-q").value.trim();
  if(!Object.keys(orders).length){$("#po-list").innerHTML=loaded?`<div class="po-empty"><b>${esc(t.emptyT)}</b>${esc(t.emptyL)}</div>`:"";return}
- $("#po-list").innerHTML=rows.length?rows.map(({id,o})=>card(id,o)).join(""):`<div class="po-empty">${esc(t.nothing)}</div>`}
+ const rows=Object.entries(orders).filter(([id,o])=>match(o,q)&&(filter==="all"||(filter==="open"?stage(o)!=="done":stage(o)===filter)))
+  .sort((a,b)=>String(b[1].date||"").localeCompare(String(a[1].date||""))||String(b[1].no||"").localeCompare(String(a[1].no||""),undefined,{numeric:true}));
+ if(!rows.length){$("#po-list").innerHTML=`<div class="po-empty">${esc(t.nothing)}</div>`;return}
+ const days=[];rows.forEach(r=>{const d=r[1].date||"—";const last=days[days.length-1];if(last&&last.d===d)last.r.push(r);else days.push({d,r:[r]})});
+ const cols=NARROW?5:10;let h="";
+ days.forEach(({d,r})=>{const n=r.reduce((s,[,o])=>s+(o.items||[]).length,0),dt=new Date(d+"T00:00"),wd=isNaN(dt)?"":` (${t.wd[dt.getDay()]})`;
+  h+=`<tbody><tr class="day"><td colspan="${cols}">${esc(d.replace(/-/g,"/"))}${wd}<span>${esc(r.length===1?t.one:t.many(r.length))} · ${n} ${esc(t.items)}</span></td></tr></tbody>`;
+  r.forEach(([id,o],i)=>h+=block(id,o,i%2))});
+ $("#po-list").innerHTML=`<div class="pt-scroll"><table class="pt"><thead>${head()}</thead>${h}</table></div>`}
 function texts(){document.querySelectorAll("#orders [data-pt]").forEach(e=>e.textContent=t[e.dataset.pt]);$("#po-q").placeholder=t.q}
-function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;if(!locked){renderSum();renderList()}}
+function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;if(!locked){chips();renderList()}}
 const status=m=>{$("#po-status").textContent=m||""};
 
 async function load(){if(!pin||busy)return;busy=true;status(t.loading);
@@ -616,53 +649,40 @@ async function load(){if(!pin||busy)return;busy=true;status(t.loading);
   for(const id in inc)if(!pending[id]&&!saving[id])orders[id]=inc[id];
   for(const id in orders)if(!inc[id]&&!pending[id]&&!saving[id])delete orders[id];
   loaded=true;status("");
- }catch(e){if(e.code==="pin"){pin="";LS.del("dh-pin");$("#po-pmsg").textContent=t.wrong}else status(e.code==="cfg"?t.notcfg+(e.detail||""):t.net)}
+ }catch(e){if(e.code==="pin"){pin="";LS.del("dh-pin");$("#po-pmsg").textContent=t.wrong}else status(e.code==="cfg"?t.notcfg:t.net)}
  busy=false;draw()}
 function save(id){pending[id]=true;clearTimeout(timers[id]);timers[id]=setTimeout(()=>flush(id),500)}
 async function flush(id){if(saving[id]||!pending[id])return;saving[id]=true;
  try{while(pending[id]){pending[id]=false;const o=orders[id];if(!o)break;await api("/api/orders/"+encodeURIComponent(id),{method:"PUT",body:JSON.stringify(o)})}status("")}
  catch(e){pending[id]=true;status(e.code==="pin"?t.wrong:t.saveErr)}
  saving[id]=false}
-async function remove(id){delete orders[id];open.delete(id);draw();try{await api("/api/orders/"+encodeURIComponent(id),{method:"DELETE"})}catch(e){status(t.saveErr)}}
 
 const root=document.getElementById("orders");
 root.addEventListener("click",e=>{
  if(e.target.closest("#po-ref")){load();return}
  if(e.target.closest("#po-out")){pin="";LS.del("dh-pin");orders={};loaded=false;draw();return}
- const pd=e.target.closest("[data-pd]");if(pd){showD=!showD;LS.set("dh-po-d",showD?"1":"0");renderSum();renderList();return}
- const ch=e.target.closest("[data-pf]");if(ch){filter=ch.dataset.pf;renderSum();renderList();return}
- const art=e.target.closest(".po-order");if(!art)return;const id=art.dataset.id,o=orders[id];if(!o)return;
- const lb=e.target.closest(".po-lb");
- if(lb){const i=o.items[+lb.dataset.k];i.loc=lb.dataset.loc;save(id);art.outerHTML=card(id,o);return}
- const bx=e.target.closest(".po-box");
+ const pd=e.target.closest("[data-pd]");if(pd){showD=!showD;LS.set("dh-po-d",showD?"1":"0");chips();renderList();return}
+ const ch=e.target.closest("[data-pf]");if(ch){filter=ch.dataset.pf;chips();renderList();return}
+ const tb=e.target.closest("tbody[data-id]");if(!tb)return;const id=tb.dataset.id,o=orders[id];if(!o)return;
+ const lb=e.target.closest(".po-lb");if(lb){o.items[+lb.dataset.k].loc=lb.dataset.loc;save(id);renderList();return}
+ const bx=e.target.closest(".pt-box");
  if(bx){const i=o.items[+bx.dataset.k],f=bx.dataset.fl;i[f]=!i[f];
   if(i[f]&&f==="s"){i.p=true;i.a=true}else if(i[f]&&f==="p")i.a=true;
   if(!i[f]&&f==="a"){i.p=false;i.s=false}else if(!i[f]&&f==="p")i.s=false;
-  if(stage(o)==="done"&&!o.shipDate)o.shipDate=today();
-  save(id);renderSum();art.outerHTML=card(id,o);return}
- const act=e.target.closest("[data-act]");if(!act)return;const a=act.dataset.act;
- if(a==="toggle"){open.has(id)?open.delete(id):open.add(id);art.outerHTML=card(id,o);return}
- if(a==="allA"){o.items.forEach(i=>i.a=true);save(id);renderSum();art.outerHTML=card(id,o);return}
- if(a==="allS"){o.items.forEach(i=>{i.a=i.p=i.s=true});if(!o.shipDate)o.shipDate=today();save(id);renderSum();art.outerHTML=card(id,o);return}
- if(a==="del"){const m=document.createElement("div");m.className="po-modal";
-  m.innerHTML=`<div class="bx" role="dialog" aria-modal="true"><p>${esc(t.delQ.replace("{n}",o.no||""))}</p><div class="acts"><button class="po-btn" data-x="0">${esc(t.cancel)}</button><button class="po-btn pri" data-x="1">${esc(t.ok)}</button></div></div>`;
-  m.addEventListener("click",ev=>{const b=ev.target.closest("[data-x]");if(!b&&ev.target!==m)return;m.remove();if(b&&b.dataset.x==="1")remove(id)});
-  document.body.append(m);m.querySelector('[data-x="0"]').focus()}
+  save(id);chips();renderList()}
 });
-root.addEventListener("input",e=>{if(e.target.id==="po-q"){renderList();return}
- const ln=e.target.closest("[data-ln]");if(ln){const id=ln.closest(".po-order").dataset.id;orders[id].items[+ln.dataset.k].locN=ln.value;save(id);return}
- const el=e.target.closest("[data-o]");if(!el)return;const id=el.closest(".po-order").dataset.id;orders[id][el.dataset.o]=el.value;save(id)});
-$("#po-pinf").addEventListener("submit",e=>{e.preventDefault();const v=$("#po-pin").value.trim();if(!v)return;pin=v;LS.set("dh-pin",v);LS.set("dh-po","1");$("#po-pin").value="";$("#po-pmsg").textContent="";
- const nb=document.querySelector('#topnav [data-sec="orders"]');if(nb)nb.hidden=false;draw();load()});
+root.addEventListener("input",e=>{if(e.target.id==="po-q")renderList()});
+addEventListener("resize",()=>{const n=innerWidth<700;if(n!==NARROW&&pin&&!root.hidden)renderList()});
+$("#po-pinf").addEventListener("submit",e=>{e.preventDefault();const v=$("#po-pin").value.trim();if(!v)return;pin=v;LS.set("dh-pin",v);$("#po-pin").value="";$("#po-pmsg").textContent="";draw();load()});
 $("#po-addf").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),no=String(f.get("no")||"").trim();if(!no){status(t.needNo);return}
  const items=String(f.get("items")||"").split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const p=s.split(/\s*[;\t]\s*/);return{pn:p[0]||"",name:p[1]||"",qty:p[2]||"",a:false,p:false,s:false}});
  const id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- orders[id]={no,customer:String(f.get("customer")||"").trim(),date:f.get("date")||"",due:f.get("due")||"",items,track:"",shipDate:"",note:"",rev:1};
- save(id);e.target.reset();$("#po-add").open=false;open.add(id);filter="all";draw();status(t.added)});
+ const d=new Date(),today=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ orders[id]={no,customer:String(f.get("customer")||"").trim(),date:f.get("date")||today,items,rev:1};
+ save(id);e.target.reset();$("#po-add").open=false;filter="all";draw();status(t.added)});
 let first=true;
 window.ORD={render(l){L=l==="ko"?"ko":"en";t=PT[L];draw();if(first||!loaded){first=false;load()}}};
 }
-
 </script>
 <script>
 {
