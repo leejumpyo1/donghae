@@ -274,6 +274,44 @@ table.pt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;col
 .pt .cell{display:flex;align-items:center;gap:6px}.pt .cell .txt{flex:1}
 .pt .nm{font-size:13px;margin-top:1px}.pt .dp{font-size:11px;color:var(--mute);margin-top:2px}
 @media(max-width:699px){.pt-scroll{overflow-x:visible}.pt th,.pt td{padding:6px}.pt td.tk,.pt th.tk{width:42px;padding:3px}.pt-box{width:32px;height:32px}}
+
+/* Orders — statistics + print */
+.po-hb{display:flex;gap:8px}
+.pt-views{display:flex;gap:6px;margin:-4px 0 14px}
+.st-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.st-kpi div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.st-kpi b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}.st-kpi span{font-size:13px;color:var(--mute)}
+.st-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.st-card h3{margin:0 0 8px;font-size:16px}
+.st-note{margin:0 0 8px;font-size:12px;color:var(--mute)}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.st-grid .st-card{margin:0}
+.st-scroll{overflow-x:auto}
+table.st-t{width:100%;border-collapse:collapse;font-size:13px}
+.st-t th{font-size:12px;color:var(--mute);text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
+.st-t td{padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.st-t td.lab{white-space:nowrap;width:1%;padding-right:12px}.st-t td.bw{width:45%}.st-t .r{text-align:right;font-variant-numeric:tabular-nums}
+.st-t td.nc{color:var(--mute);width:24px}.st-t td.pn{font-weight:700;white-space:nowrap}
+.st-bar{display:flex;align-items:center;gap:6px}.st-bar span{display:block;height:12px;border-radius:3px;background:#2f6fd8}.st-bar span.red{background:var(--red)}.st-bar b{font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.st-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.st-grid{grid-template-columns:minmax(0,1fr)}.pt-print{display:none}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{background:#fff!important}
+ body *{visibility:hidden}
+ #orders,#orders *{visibility:visible}
+ #orders{position:absolute;left:0;top:0;width:100%;padding:0!important}
+ #orders .po-hb,#orders .pt-views,#orders .po-search,#orders .po-chips,#orders #po-status,#orders .po-add,#orders .po-hint,#orders .st-note{display:none!important}
+ #orders h1{font-size:18px!important;margin-bottom:6px}
+ .pt-scroll{border:0;overflow:visible}
+ table.pt{font-size:10.5px}.pt th,.pt td{padding:3px 5px;border-color:#999!important}
+ .pt tr.day td{background:#ddd!important;color:#000!important;border-color:#999!important}.pt tr.day td span{color:#333!important}
+ .pt tbody{break-inside:avoid}
+ .pt tbody:has(tr.day){break-after:avoid;break-inside:avoid}
+ .pt-box{width:18px;height:18px;border:1.5px solid #555;border-radius:3px}.pt-box svg{width:12px;height:12px}
+ .pt-box[aria-pressed=true]{background:#fff!important;border-color:#000}.pt-box[aria-pressed=true] svg{opacity:1}.pt-box[aria-pressed=true] svg path{stroke:#000}
+ .pt-loc .po-lb{display:none}.pt-loc .po-lb[aria-pressed=true]{display:inline-block;width:auto;height:auto;padding:0 3px;border:0;background:none!important;color:#000!important}
+ .pt-st,.pt-tags .po-tag,.st-bar span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pt tr.done td{color:#555}
+}
 </style>
 </head>
 <body>
@@ -319,15 +357,17 @@ table.pt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;col
  <section class="card" style="margin-top:20px"><h2 data-t="safeT" style="font-size:22px;margin:0 0 8px"></h2><div class="scroll" id="safe"></div></section>
 </section>
 <section class="wrap orders" id="orders" hidden>
- <div class="po-head"><h1 data-pt="title"></h1><button class="po-btn" id="po-ref" data-pt="refresh"></button></div>
+ <div class="po-head"><h1 data-pt="title"></h1><div class="po-hb"><button class="po-btn pt-print" id="po-print" data-pt="print"></button><button class="po-btn" id="po-ref" data-pt="refresh"></button></div></div>
+ <div class="pt-views" id="po-views" hidden><button class="po-chip" data-view="table" data-pt="vTable"></button><button class="po-chip" data-view="stats" data-pt="vStats"></button></div>
  <div id="po-lock" hidden>
   <form class="po-lock" id="po-pinf" novalidate><label for="po-pin" data-pt="pinL"></label><div class="po-row"><input id="po-pin" type="password" inputmode="numeric" autocomplete="current-password"><button class="po-btn pri" type="submit" data-pt="enter"></button></div><p class="po-msg" id="po-pmsg" role="status"></p></form>
  </div>
  <div id="po-app" hidden>
-  <input class="po-search" id="po-q" type="search" autocomplete="off">
+  <div id="po-tablev"><input class="po-search" id="po-q" type="search" autocomplete="off">
   <div class="po-chips" id="po-chips"></div>
   <p class="po-msg" id="po-status" role="status"></p>
-  <div id="po-list"></div>
+  <div id="po-list"></div></div>
+  <div id="po-stats" hidden></div>
   <details class="po-add" id="po-add"><summary data-pt="addT"></summary>
    <form class="po-body" id="po-addf" novalidate>
     <div class="po-g">
@@ -568,7 +608,7 @@ build();window.DIAG={render:l=>{if(l!==L||!done){done=true;lang(l)}}};let done=f
 {
 /* Orders tab — parts-order checklist as a spreadsheet-style table. Data via the Worker API (/api/orders), PIN kept on this device. */
 const PT={
- en:{title:"Parts orders",refresh:"Refresh",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: voucher, part no., name, PO…",
+ en:{title:"Parts orders",refresh:"Refresh",print:"Print",vTable:"Table",vStats:"Statistics",stTitle:"Statistics",stPeriod:"Period",stAll:"All time",st3:"Last 3 months",st6:"Last 6 months",st12:"Last 12 months",sVou:"Vouchers",sLines:"Part lines",sQty:"Pieces",sParts:"Different parts",topParts:"Most ordered parts",topNote:"Ranked by how many vouchers asked for the part; pieces = total quantity.",cVou:"Vouchers",cQty:"Pcs",byCountry:"By country",byMonth:"Vouchers per month",byDept:"By department (where to pick up)",byBy:"By requester",noCountry:"Not stated",printNote:"Printed",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: voucher, part no., name, PO…",
   fOpen:"In progress",fWait:"Waiting for parts",fPack:"Pack / ship",fDone:"Shipped",fAll:"All",showD:"Show specs",hideD:"Hide specs",
   hV:"Voucher",hNo:"No",hPn:"Part no.",hName:"Part name",hPnName:"Part no. / name",hQty:"Qty",hDept:"Dept.",hLoc:"Loc.",hA:"Arrived",hP:"Packed",hS:"Shipped",
   items:"items",one:"1 voucher",many:n=>n+" vouchers — several on one day",waitN:"Waiting",waitOf:"",shipN:"All arrived · to ship",
@@ -579,7 +619,7 @@ const PT={
   loading:"Loading…",wrong:"Wrong PIN.",net:"Can't reach the server — check the connection and press Refresh.",notcfg:"Storage is not set up on the server yet.",
   saveErr:"Not saved — check the connection.",needNo:"Enter the voucher number.",added:"Order added",
   wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},
- ko:{title:"부품 주문",refresh:"새로고침",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 전표, 품목코드, 품목명, PO…",
+ ko:{title:"부품 주문",refresh:"새로고침",print:"인쇄",vTable:"표",vStats:"통계",stTitle:"통계",stPeriod:"기간",stAll:"전체 기간",st3:"최근 3개월",st6:"최근 6개월",st12:"최근 12개월",sVou:"전표",sLines:"품목 건수",sQty:"수량 합계",sParts:"품목 종류",topParts:"자주 청구된 부품",topNote:"청구된 전표 수 기준 순위, 수량 = 총 신청수량.",cVou:"전표",cQty:"수량",byCountry:"국가별",byMonth:"월별 전표",byDept:"담당 부서별",byBy:"작성자별",noCountry:"미기재",printNote:"인쇄",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 전표, 품목코드, 품목명, PO…",
   fOpen:"진행 중",fWait:"입고 대기",fPack:"포장·발송",fDone:"발송 완료",fAll:"전체",showD:"규격 보기",hideD:"규격 숨기기",
   hV:"전표일자-번호",hNo:"No",hPn:"품목코드",hName:"품목명",hPnName:"품목코드 / 품목명",hQty:"수량",hDept:"담당 부서",hLoc:"위치",hA:"입고",hP:"포장",hS:"발송",
   items:"품목",one:"1건",many:n=>n+"건 — 같은 날 여러 전표",waitN:"입고 대기",waitOf:"",shipN:"입고 완료 · 발송 대기",
@@ -629,7 +669,8 @@ function block(id,o,alt){const it=o.items||[],s=stage(o),badge=`<span class="pt-
 
 function chips(){$("#po-chips").innerHTML=[["open",t.fOpen],["wait",t.fWait],["pack",t.fPack],["done",t.fDone],["all",t.fAll]].map(([k,l])=>`<button class="po-chip" data-pf="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join("")
  +`<button class="po-chip" data-pd="1" aria-pressed="${showD}">${esc(showD?t.hideD:t.showD)}</button><span class="pt-count">${Object.keys(orders).length} ${esc(t.vouchers)}</span>`}
-function renderList(){NARROW=innerWidth<700;const q=$("#po-q").value.trim();
+let printing=false;addEventListener("beforeprint",()=>printing=true);addEventListener("afterprint",()=>printing=false);
+function renderList(){NARROW=printing?false:innerWidth<700;const q=$("#po-q").value.trim();
  if(!Object.keys(orders).length){$("#po-list").innerHTML=loaded?`<div class="po-empty"><b>${esc(t.emptyT)}</b>${esc(t.emptyL)}</div>`:"";return}
  const rows=Object.entries(orders).filter(([id,o])=>match(o,q)&&(filter==="all"||(filter==="open"?stage(o)!=="done":stage(o)===filter)))
   .sort((a,b)=>String(b[1].date||"").localeCompare(String(a[1].date||""))||String(b[1].no||"").localeCompare(String(a[1].no||""),undefined,{numeric:true}));
@@ -641,7 +682,7 @@ function renderList(){NARROW=innerWidth<700;const q=$("#po-q").value.trim();
   r.forEach(([id,o],i)=>h+=block(id,o,i%2))});
  $("#po-list").innerHTML=`<div class="pt-scroll"><table class="pt"><thead>${head()}</thead>${h}</table></div>`}
 function texts(){document.querySelectorAll("#orders [data-pt]").forEach(e=>e.textContent=t[e.dataset.pt]);$("#po-q").placeholder=t.q}
-function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;if(!locked){chips();renderList()}}
+function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;$("#po-views").hidden=locked;$("#po-print").hidden=locked;if(!locked){chips();if(typeof setView==="function")setView(view);else renderList()}}
 const status=m=>{$("#po-status").textContent=m||""};
 
 async function load(){if(!pin||busy)return;busy=true;status(t.loading);
@@ -680,6 +721,38 @@ $("#po-addf").addEventListener("submit",e=>{e.preventDefault();const f=new FormD
  const d=new Date(),today=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
  orders[id]={no,customer:String(f.get("customer")||"").trim(),date:f.get("date")||today,items,rev:1};
  save(id);e.target.reset();$("#po-add").open=false;filter="all";draw();status(t.added)});
+/* ---- statistics ---- */
+let view=LS.get("dh-po-v")||"table",period=LS.get("dh-po-p")||"all";
+function inPeriod(o){if(period==="all")return true;const m=+period,d=new Date();d.setMonth(d.getMonth()-m);return String(o.date||"")>=d.toISOString().slice(0,10)}
+function bars(rows,cols,max){return `<table class="st-t"><tbody>${rows.map(r=>`<tr>${cols.map((c,i)=>`<td class="${c.cls||""}">${c.f(r,i)}</td>`).join("")}</tr>`).join("")}</tbody></table>`}
+const bar=(v,max,cls="")=>`<div class="st-bar"><span class="${cls}" style="width:${max?Math.max(2,v/max*100):0}%"></span><b>${v}</b></div>`;
+function renderStats(){
+ const os=Object.values(orders).filter(inPeriod),k=L==="ko"?1:0;
+ const lines=os.flatMap(o=>(o.items||[]).map(i=>({...i,o})));
+ const qn=v=>{const n=parseFloat(v);return isNaN(n)?0:n};
+ const parts={};lines.forEach(l=>{const p=parts[l.pn]||(parts[l.pn]={pn:l.pn,names:{},v:new Set(),q:0});p.names[l.name]=(p.names[l.name]||0)+1;p.v.add(l.o);p.q+=qn(l.qty)});
+ const top=Object.values(parts).map(p=>({pn:p.pn,name:Object.entries(p.names).sort((a,b)=>b[1]-a[1])[0][0],v:p.v.size,q:p.q})).sort((a,b)=>b.v-a.v||b.q-a.q).slice(0,15);
+ const cnt=(arr,key)=>{const m={};arr.forEach(x=>{const kk=key(x);m[kk]=(m[kk]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+ const byC=cnt(os,o=>o.country||"—"),byM=cnt(os,o=>String(o.date||"").slice(0,7)).sort((a,b)=>a[0].localeCompare(b[0])),byD=cnt(lines,l=>l.dept||"—"),byB=cnt(os,o=>o.by||"—");
+ const dates=os.map(o=>o.date).filter(Boolean).sort();
+ const card=(title,body)=>`<section class="st-card"><h3>${esc(title)}</h3>${body}</section>`;
+ const kv=(rows,label)=>{const max=Math.max(...rows.map(r=>r[1]),1);return bars(rows,[{cls:"lab",f:r=>esc(label(r[0]))},{cls:"bw",f:r=>bar(r[1],max)}])};
+ $("#po-stats").innerHTML=`<div class="po-chips">${[["all",t.stAll],["3",t.st3],["6",t.st6],["12",t.st12]].map(([v,l])=>`<button class="po-chip" data-per="${v}" aria-pressed="${v===period}">${esc(l)}</button>`).join("")}<span class="pt-count">${dates.length?esc(dates[0].replace(/-/g,"/")+" – "+dates[dates.length-1].replace(/-/g,"/")):""}</span></div>
+ <div class="st-kpi">${[[t.sVou,os.length],[t.sLines,lines.length],[t.sQty,lines.reduce((s,l)=>s+qn(l.qty),0)],[t.sParts,Object.keys(parts).length]].map(([l,v])=>`<div><b>${v}</b><span>${esc(l)}</span></div>`).join("")}</div>
+ ${card(t.topParts,`<p class="st-note">${esc(t.topNote)}</p><div class="st-scroll"><table class="st-t top"><thead><tr><th>#</th><th>${esc(t.hPn)}</th><th>${esc(t.hName)}</th><th>${esc(t.cVou)}</th><th class="r">${esc(t.cQty)}</th></tr></thead><tbody>${top.map((p,i)=>`<tr><td class="nc">${i+1}</td><td class="pn">${esc(p.pn)}</td><td>${esc(p.name)}</td><td class="bw">${bar(p.v,top[0]?top[0].v:1,"red")}</td><td class="r">${p.q}</td></tr>`).join("")}</tbody></table></div>`)}
+ <div class="st-grid">
+ ${card(t.byCountry,kv(byC,c=>c==="—"?t.noCountry:(CTRY[c]?CTRY[c][k]:c)))}
+ ${card(t.byMonth,kv(byM,m=>m.replace("-","/")))}
+ ${card(t.byDept,kv(byD,d=>d))}
+ ${card(t.byBy,kv(byB,b=>b))}
+ </div>`}
+function setView(v){view=v;LS.set("dh-po-v",v);document.querySelectorAll("#po-views [data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===v));
+ $("#po-tablev").hidden=v!=="table";$("#po-stats").hidden=v!=="stats";$("#po-add").hidden=v!=="table";if(v==="stats")renderStats();else renderList()}
+root.addEventListener("click",e=>{const vb=e.target.closest("[data-view]");if(vb){setView(vb.dataset.view);return}
+ const pb=e.target.closest("[data-per]");if(pb){period=pb.dataset.per;LS.set("dh-po-p",period);renderStats();return}
+ if(e.target.closest("#po-print")){if(view==="table"){NARROW=false;renderList()}window.print()}});
+addEventListener("beforeprint",()=>{if(!root.hidden&&view==="table"){NARROW=false;renderList()}});
+addEventListener("afterprint",()=>{if(!root.hidden&&view==="table")renderList()});
 let first=true;
 window.ORD={render(l){L=l==="ko"?"ko":"en";t=PT[L];draw();if(first||!loaded){first=false;load()}}};
 }
