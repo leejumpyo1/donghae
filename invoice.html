@@ -146,6 +146,14 @@ body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .
 }
 
 .f input::placeholder{color:#b8bcc4}
+
+/* fields line up: one-line labels, equal heights (date included), bottoms aligned */
+.row,.row3{align-items:end}
+.f>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f input,.f select{height:42px;line-height:normal}
+.f input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left;padding-right:10px}
+.f input[type=date]::-webkit-date-and-time-value{text-align:left}
+@media(max-width:900px){.f input,.f select{height:46px}.row3{grid-template-columns:1fr 1fr}.row3>.f:nth-child(3){grid-column:1/-1}}
 </style></head>
 <body>
 <div class="top"><h1>Invoice</h1><span class="tag">Donghae Overseas Sales Team</span><button class="me" id="meBtn" title="Change user"></button>
