@@ -133,6 +133,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #111;outline-offset:-1
 .lockv .err{min-height:18px;color:#c0392b;font-size:13px;text-align:center}
 body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .top .tag{display:none}
 @media print{.lockv{display:none!important}}
+.pdfbox{position:fixed;left:-10000px;top:0;width:186mm;background:transparent}.pdfbox .sg td{border-top:1px solid #000!important}
 </style></head>
 <body>
 <div class="top"><h1>Invoice</h1><span class="tag">Donghae Overseas Sales Team</span><button class="me" id="meBtn" title="Change user"></button>
@@ -142,7 +143,7 @@ body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .
  <section class="pv"><div class="pvbar"><span class="t">Preview</span><span class="st" id="saveSt"></span><span class="sp"></span><button class="btn" id="newInv">New</button><button class="btn" id="histBtn">History</button><button class="btn dark" id="saveBtn">Save draft</button><button class="btn pri" id="pdf">Download PDF</button></div>
   <div class="wrap" id="wrap"><div class="sheet" id="sheet"><div class="doc" id="doc"></div></div></div></section>
 </div>
-<p class="note">“Download PDF” opens the print dialog: choose “Save as PDF”, paper size A4.</p>
+<p class="note">“Download PDF” saves the invoice as a PDF file (A4).</p>
 <script>
 let SIGN="",ORIG=""; /* loaded from the server after the PIN */
 const WM="data:image/png;base64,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";
@@ -335,7 +336,40 @@ $("#wiz").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!
 $("#mode").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.mode=b.dataset.m;S.step=0;
  document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));renderWiz();renderDoc()});
 async function doPrint(){if(!String(S.doc.no).replace(/\D/g,"")){S.step=STEPS[S.mode].length-1;renderWiz();const f=document.querySelector('[data-k="doc.no"]');f.style.borderColor="#e0261b";f.focus();return}
- if(!await saveInv("issued"))return;const old=document.title;document.title=refNo().replace(/\//g,"_")+(S.mode==="eq"?"_"+S.eq.model.replace(/\s/g,""):"_parts");window.print();setTimeout(()=>document.title=old,500)}
+ const btns=[$("#pdf"),$("#pdf2")].filter(Boolean),txt=btns.map(b=>b.textContent);btns.forEach(b=>{b.disabled=true;b.textContent="Creating PDF…"});
+ try{if(!await saveInv("issued"))return;await makePdf(refNo().replace(/\//g,"_")+(S.mode==="eq"?"_"+S.eq.model.replace(/\s/g,""):"_parts")+".pdf")}
+ catch(e){alertBar("Could not create the PDF — check the connection and try again.")}
+ finally{btns.forEach((b,k)=>{b.disabled=false;b.textContent=txt[k]})}}
+function alertBar(t){const el=$("#saveSt");if(el){el.textContent="⚠ "+t;el.style.color="#c0392b"}}
+/* ---------- real PDF file: the document is drawn to a canvas and cut into A4 pages at row boundaries ---------- */
+let PDFLIB=null;
+const loadScript=src=>new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=src;sc.onload=res;sc.onerror=rej;document.head.append(sc)});
+const libs=()=>PDFLIB||(PDFLIB=Promise.all([loadScript("/vendor/html2canvas.min.js"),loadScript("/vendor/jspdf.umd.min.js")]).catch(e=>{PDFLIB=null;throw e}));
+const imgOf=src=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=src});
+async function makePdf(name){await libs();if(document.fonts)await document.fonts.ready;
+ const box=document.createElement("div");box.className="doc pdfbox";box.innerHTML=docHTML();box.querySelectorAll(".wm,.ft").forEach(x=>x.remove());document.body.append(box);
+ try{await Promise.all([...box.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+  const W=box.offsetWidth,pxmm=W/186,top0=box.getBoundingClientRect().top,total=box.scrollHeight,PH=271*pxmm,SC=2.5;
+  const R=e=>{const r=e.getBoundingClientRect();return{t:r.top-top0,b:r.bottom-top0}};
+  const keep=[...box.querySelectorAll(".origw img")].map(R); /* never cut through the ORIGINAL stamp */
+  const cuts=[...box.querySelectorAll("tr,.rem>div,table")].map(e=>R(e).b);box.querySelectorAll("table.sg,.ith").forEach(e=>cuts.push(R(e).t));cuts.push(total);
+  const ok=c=>!keep.some(k=>c>k.t-2&&c<k.b+2);
+  const cv=await html2canvas(box,{scale:SC,backgroundColor:null,logging:false});
+  const wm=S.doc.wm?await imgOf(WM):null;
+  const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4",compress:true});
+  let y=0,page=0;
+  while(y<total-1){let end=Math.max(...cuts.filter(c=>c>y+20&&c<=y+PH&&ok(c)));if(!isFinite(end))end=Math.min(y+PH,total);
+   const pc=document.createElement("canvas");pc.width=cv.width;pc.height=Math.round(PH*SC);const g=pc.getContext("2d");
+   g.fillStyle="#fff";g.fillRect(0,0,pc.width,pc.height);
+   if(wm){const w=120*pxmm*SC,h=w*wm.height/wm.width;g.globalAlpha=.07;g.drawImage(wm,(93*pxmm*SC)-w/2,(138.5*pxmm*SC)-h/2,w,h);g.globalAlpha=1}
+   const sh=Math.round((end-y)*SC);g.drawImage(cv,0,Math.round(y*SC),cv.width,sh,0,0,cv.width,sh);
+   if(page)pdf.addPage();pdf.addImage(pc.toDataURL("image/jpeg",.92),"JPEG",12,10,186,271);
+   pdf.setDrawColor(0);pdf.setLineWidth(.25);pdf.line(12,283,198,283);pdf.setFont("times","normal");pdf.setFontSize(8.5);pdf.setTextColor(0);
+   pdf.text("DHQEP-05-100-19",12,287);pdf.text("DONGHAE",53,287);pdf.text("A4 (210X297)mm",86,287);
+   y=end;page++}
+  pdf.setProperties({title:refNo(),author:"DONGHAE MACHINERY & AVIATION CO., LTD"});
+  pdf.save(name)}
+ finally{box.remove()}}
 $("#pdf").addEventListener("click",doPrint);
 addEventListener("resize",fit);
 renderWiz();renderDoc();
