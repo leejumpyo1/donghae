@@ -317,9 +317,9 @@ table.st-t{width:100%;border-collapse:collapse;font-size:13px}
 table.pt.nar{table-layout:fixed;width:100%}
 .pt.nar th,.pt.nar td{padding:5px 4px}
 .pt.nar td.tk,.pt.nar th.tk{width:auto;padding:4px 2px}
-.pt.nar th{font-size:10px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
-.pt.nar .pt-box{width:30px;height:30px;border-radius:7px;max-width:100%}
-.pt.nar .pt-box svg{width:16px;height:16px}
+.pt.nar th{font-size:10px;white-space:nowrap;line-height:1.2;padding-left:2px;padding-right:2px}
+.pt.nar .pt-box{width:26px;height:26px;border-radius:6px;border-width:1.5px;max-width:100%}
+.pt.nar .pt-box svg{width:14px;height:14px}
 .pt.nar .cell{gap:4px}.pt.nar .cell .txt{min-width:0}
 .pt.nar .pn{white-space:normal;overflow-wrap:anywhere;font-size:13px}
 .pt.nar .nm{font-size:12px;overflow-wrap:anywhere}
@@ -625,7 +625,7 @@ build();window.DIAG={render:l=>{if(l!==L||!done){done=true;lang(l)}}};let done=f
 const PT={
  en:{title:"Parts orders",refresh:"Refresh",print:"Print",vTable:"Table",vStats:"Statistics",stTitle:"Statistics",stPeriod:"Period",stAll:"All time",st3:"Last 3 months",st6:"Last 6 months",st12:"Last 12 months",sVou:"Vouchers",sLines:"Part lines",sQty:"Pieces",sParts:"Different parts",topParts:"Most ordered parts",topNote:"Ranked by how many vouchers asked for the part; pieces = total quantity.",cVou:"Vouchers",cQty:"Pcs",byCountry:"By country",byMonth:"Vouchers per month",byDept:"By department (where to pick up)",byBy:"By requester",noCountry:"Not stated",printNote:"Printed",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: voucher, part no., name, PO…",
   fOpen:"In progress",fWait:"Waiting for parts",fPack:"Pack / ship",fDone:"Shipped",fAll:"All",showD:"Show specs",hideD:"Hide specs",
-  hV:"Voucher",hNo:"No",hPn:"Part no.",hName:"Part name",hPnName:"Part no. / name",hQty:"Qty",hDept:"Dept.",hLoc:"Loc.",hA:"Arrived",hP:"Packed",hS:"Shipped",
+  hV:"Voucher",hNo:"No",hPn:"Part no.",hName:"Part name",hPnName:"Part no. / name",hQty:"Qty",hDept:"Dept.",hLoc:"Loc.",hA:"Arrived",hP:"Packed",hS:"Shipped",hAs:"Arr",hPs:"Pack",hSs:"Ship",
   items:"items",one:"1 voucher",many:n=>n+" vouchers — several on one day",waitN:"Waiting",waitOf:"",shipN:"All arrived · to ship",
   stWait:"Waiting for parts",stPack:"Pack / ship",stDone:"Shipped",urgent:"Urgent",vouchers:"vouchers",
   addT:"+ Add an order by hand",fNo:"Voucher no. *",fCust:"Note",fDate:"Date",fDue:"Ship by",fItems:"Parts — one per line",
@@ -636,7 +636,7 @@ const PT={
   wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},
  ko:{title:"부품 주문",refresh:"새로고침",print:"인쇄",vTable:"표",vStats:"통계",stTitle:"통계",stPeriod:"기간",stAll:"전체 기간",st3:"최근 3개월",st6:"최근 6개월",st12:"최근 12개월",sVou:"전표",sLines:"품목 건수",sQty:"수량 합계",sParts:"품목 종류",topParts:"자주 청구된 부품",topNote:"청구된 전표 수 기준 순위, 수량 = 총 신청수량.",cVou:"전표",cQty:"수량",byCountry:"국가별",byMonth:"월별 전표",byDept:"담당 부서별",byBy:"작성자별",noCountry:"미기재",printNote:"인쇄",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 전표, 품목코드, 품목명, PO…",
   fOpen:"진행 중",fWait:"입고 대기",fPack:"포장·발송",fDone:"발송 완료",fAll:"전체",showD:"규격 보기",hideD:"규격 숨기기",
-  hV:"전표일자-번호",hNo:"No",hPn:"품목코드",hName:"품목명",hPnName:"품목코드 / 품목명",hQty:"수량",hDept:"담당 부서",hLoc:"위치",hA:"입고",hP:"포장",hS:"발송",
+  hV:"전표일자-번호",hNo:"No",hPn:"품목코드",hName:"품목명",hPnName:"품목코드 / 품목명",hQty:"수량",hDept:"담당 부서",hLoc:"위치",hA:"입고",hP:"포장",hS:"발송",hAs:"입고",hPs:"포장",hSs:"발송",
   items:"품목",one:"1건",many:n=>n+"건 — 같은 날 여러 전표",waitN:"입고 대기",waitOf:"",shipN:"입고 완료 · 발송 대기",
   stWait:"입고 대기",stPack:"포장·발송",stDone:"발송 완료",urgent:"긴급",vouchers:"전표",
   addT:"+ 주문 직접 추가",fNo:"전표 번호 *",fCust:"메모",fDate:"날짜",fDue:"발송 기한",fItems:"부품 — 한 줄에 하나",
@@ -675,12 +675,12 @@ const locB=(i,k)=>`<span class="pt-loc${NARROW?" v":""}">${["B","C","D"].map(x=>
 const ticks=(i,k)=>["a","p","s"].map(f=>`<td class="c tk"><button class="pt-box" data-k="${k}" data-fl="${f}" aria-pressed="${!!i[f]}" aria-label="${esc(({a:t.hA,p:t.hP,s:t.hS})[f]+" "+(i.pn||""))}">${CHECK}</button></td>`).join("");
 const spec=i=>showD&&i.spec?`<div class="pt-spec">${esc(i.spec)}</div>`:"";
 
-function head(){return NARROW?`<tr><th>${esc(t.hPnName)}</th><th class="c">${esc(t.hQty)}</th><th class="c tk">${esc(t.hA)}</th><th class="c tk">${esc(t.hP)}</th><th class="c tk">${esc(t.hS)}</th></tr>`
+function head(){return NARROW?`<tr><th>${esc(t.hPnName)}</th><th class="c">${esc(t.hQty)}</th><th class="c tk">${esc(t.hAs)}</th><th class="c tk">${esc(t.hPs)}</th><th class="c tk">${esc(t.hSs)}</th></tr>`
  :`<tr><th>${esc(t.hV)}</th><th class="c">${esc(t.hNo)}</th><th>${esc(t.hPn)}</th><th>${esc(t.hName)}</th><th class="c">${esc(t.hQty)}</th><th>${esc(t.hDept)}</th><th class="c">${esc(t.hLoc)}</th><th class="c tk">${esc(t.hA)}</th><th class="c tk">${esc(t.hP)}</th><th class="c tk">${esc(t.hS)}</th></tr>`}
 function block(id,o,alt){const it=o.items||[],s=stage(o),badge=`<span class="pt-st ${s}">${esc(stLabel(s))}</span>`;
- if(NARROW)return `<tbody class="${alt?"alt":""}" data-id="${esc(id)}"><tr class="vh"><td colspan="5"><div class="vrow"><div>${esc(o.no)} <span class="by">${esc(o.by||"")} · ${it.length} ${esc(t.items)}</span><div class="pt-tags">${tags(o)}</div>${counter(o)}</div>${badge}</div></td></tr>`
+ if(NARROW)return `<tbody class="${alt?"alt":""}" data-id="${esc(id)}"><tr class="vh"><td colspan="5"><div class="vrow"><div>${esc(o.no)} <span class="by">${esc(o.by||"")}</span><div class="pt-tags">${tags(o)}</div>${counter(o)}</div>${badge}</div></td></tr>`
   +it.map((i,k)=>`<tr class="${i.s?"done":""}"><td><div class="cell"><div class="txt"><div class="pn"><span class="pt-no">${k+1}</span>${esc(i.pn||"—")}</div><div class="nm">${esc(i.name)}</div>${spec(i)}<div class="dp">${esc(i.dept||"")}</div></div>${locB(i,k)}</div></td><td class="n">${esc(i.qty)}</td>${ticks(i,k)}</tr>`).join("")+`</tbody>`;
- return `<tbody class="${alt?"alt":""}" data-id="${esc(id)}">`+it.map((i,k)=>`<tr class="${k===0?"first":""}${i.s?" done":""}">${k===0?`<td class="v" rowspan="${it.length}">${esc(o.no)}<div class="by">${esc(o.by||"")} · ${it.length} ${esc(t.items)}</div><div class="pt-tags">${tags(o)}</div>${counter(o)}${badge}</td>`:""}<td class="c nc">${k+1}</td><td><span class="pn">${esc(i.pn||"—")}</span></td><td>${esc(i.name)}${spec(i)}</td><td class="n">${esc(i.qty)}</td><td>${esc(i.dept||"")}</td><td class="c">${locB(i,k)}</td>${ticks(i,k)}</tr>`).join("")+`</tbody>`}
+ return `<tbody class="${alt?"alt":""}" data-id="${esc(id)}">`+it.map((i,k)=>`<tr class="${k===0?"first":""}${i.s?" done":""}">${k===0?`<td class="v" rowspan="${it.length}">${esc(o.no)}<div class="by">${esc(o.by||"")}</div><div class="pt-tags">${tags(o)}</div>${counter(o)}${badge}</td>`:""}<td class="c nc">${k+1}</td><td><span class="pn">${esc(i.pn||"—")}</span></td><td>${esc(i.name)}${spec(i)}</td><td class="n">${esc(i.qty)}</td><td>${esc(i.dept||"")}</td><td class="c">${locB(i,k)}</td>${ticks(i,k)}</tr>`).join("")+`</tbody>`}
 
 function chips(){$("#po-chips").innerHTML=[["open",t.fOpen],["wait",t.fWait],["pack",t.fPack],["done",t.fDone],["all",t.fAll]].map(([k,l])=>`<button class="po-chip" data-pf="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join("")
  +`<button class="po-chip" data-pd="1" aria-pressed="${showD}">${esc(showD?t.hideD:t.showD)}</button><span class="pt-count">${Object.keys(orders).length} ${esc(t.vouchers)}</span>`}
@@ -695,7 +695,7 @@ function renderList(){NARROW=printing?false:innerWidth<700;const q=$("#po-q").va
  days.forEach(({d,r})=>{const n=r.reduce((s,[,o])=>s+(o.items||[]).length,0),dt=new Date(d+"T00:00"),wd=isNaN(dt)?"":` (${t.wd[dt.getDay()]})`;
   h+=`<tbody><tr class="day"><td colspan="${cols}">${esc(d.replace(/-/g,"/"))}${wd}<span>${esc(r.length===1?t.one:t.many(r.length))} · ${n} ${esc(t.items)}</span></td></tr></tbody>`;
   r.forEach(([id,o],i)=>h+=block(id,o,i%2))});
- const cg=NARROW?`<colgroup><col><col style="width:28px"><col style="width:38px"><col style="width:38px"><col style="width:38px"></colgroup>`:"";
+ const cg=NARROW?`<colgroup><col><col style="width:30px"><col style="width:34px"><col style="width:34px"><col style="width:34px"></colgroup>`:"";
  $("#po-list").innerHTML=`<div class="pt-scroll"><table class="pt${NARROW?" nar":""}">${cg}<thead>${head()}</thead>${h}</table></div>`}
 function texts(){document.querySelectorAll("#orders [data-pt]").forEach(e=>e.textContent=t[e.dataset.pt]);$("#po-q").placeholder=t.q}
 function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;$("#po-views").hidden=locked;$("#po-print").hidden=locked;if(!locked){chips();if(typeof setView==="function")setView(view);else renderList()}}
