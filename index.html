@@ -312,6 +312,21 @@ table.st-t{width:100%;border-collapse:collapse;font-size:13px}
  .pt-st,.pt-tags .po-tag,.st-bar span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .pt tr.done td{color:#555}
 }
+
+/* Orders — phone table fits the screen at any font size */
+table.pt.nar{table-layout:fixed;width:100%}
+.pt.nar th,.pt.nar td{padding:5px 4px}
+.pt.nar td.tk,.pt.nar th.tk{width:auto;padding:4px 2px}
+.pt.nar th{font-size:10px;white-space:normal;line-height:1.2;overflow-wrap:anywhere}
+.pt.nar .pt-box{width:30px;height:30px;border-radius:7px;max-width:100%}
+.pt.nar .pt-box svg{width:16px;height:16px}
+.pt.nar .cell{gap:4px}.pt.nar .cell .txt{min-width:0}
+.pt.nar .pn{white-space:normal;overflow-wrap:anywhere;font-size:13px}
+.pt.nar .nm{font-size:12px;overflow-wrap:anywhere}
+.pt.nar td.n{font-size:13px;padding-right:4px}
+.pt.nar .pt-loc .po-lb{width:22px;height:20px;font-size:10px}
+.pt.nar tr.day td{font-size:12px}.pt.nar .vrow{font-size:13px}.pt.nar .vrow .pt-st{font-size:10px;padding:2px 5px}
+@media(max-width:699px){#orders{overflow-x:hidden}.pt-scroll{overflow-x:hidden}}
 </style>
 </head>
 <body>
@@ -680,7 +695,8 @@ function renderList(){NARROW=printing?false:innerWidth<700;const q=$("#po-q").va
  days.forEach(({d,r})=>{const n=r.reduce((s,[,o])=>s+(o.items||[]).length,0),dt=new Date(d+"T00:00"),wd=isNaN(dt)?"":` (${t.wd[dt.getDay()]})`;
   h+=`<tbody><tr class="day"><td colspan="${cols}">${esc(d.replace(/-/g,"/"))}${wd}<span>${esc(r.length===1?t.one:t.many(r.length))} · ${n} ${esc(t.items)}</span></td></tr></tbody>`;
   r.forEach(([id,o],i)=>h+=block(id,o,i%2))});
- $("#po-list").innerHTML=`<div class="pt-scroll"><table class="pt"><thead>${head()}</thead>${h}</table></div>`}
+ const cg=NARROW?`<colgroup><col><col style="width:28px"><col style="width:38px"><col style="width:38px"><col style="width:38px"></colgroup>`:"";
+ $("#po-list").innerHTML=`<div class="pt-scroll"><table class="pt${NARROW?" nar":""}">${cg}<thead>${head()}</thead>${h}</table></div>`}
 function texts(){document.querySelectorAll("#orders [data-pt]").forEach(e=>e.textContent=t[e.dataset.pt]);$("#po-q").placeholder=t.q}
 function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;$("#po-views").hidden=locked;$("#po-print").hidden=locked;if(!locked){chips();if(typeof setView==="function")setView(view);else renderList()}}
 const status=m=>{$("#po-status").textContent=m||""};
