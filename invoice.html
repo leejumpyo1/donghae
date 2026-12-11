@@ -154,6 +154,10 @@ body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .
 .f input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;text-align:left;padding-right:10px}
 .f input[type=date]::-webkit-date-and-time-value{text-align:left}
 @media(max-width:900px){.f input,.f select{height:46px}.row3{grid-template-columns:1fr 1fr}.row3>.f:nth-child(3){grid-column:1/-1}}
+
+#pdf3{display:none}
+@media(max-width:900px){#pdf3{display:block;width:100%;margin-top:14px;padding:14px;font-size:16px}#pdf{display:none}.pv{scroll-margin-top:8px}}
+@media print{#pdf3{display:none!important}}
 </style></head>
 <body>
 <div class="top"><h1>Invoice</h1><span class="tag">Donghae Overseas Sales Team</span><button class="me" id="meBtn" title="Change user"></button>
@@ -161,7 +165,7 @@ body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .
 <div class="app">
  <section class="wiz" id="wiz"></section>
  <section class="pv"><div class="pvbar"><span class="t">Preview</span><span class="st" id="saveSt"></span><span class="sp"></span><button class="btn" id="newInv">New</button><button class="btn" id="histBtn">History</button><button class="btn dark" id="saveBtn">Save draft</button><button class="btn pri" id="pdf">Download PDF</button></div>
-  <div class="wrap" id="wrap"><div class="sheet" id="sheet"><div class="doc" id="doc"></div></div></div></section>
+  <div class="wrap" id="wrap"><div class="sheet" id="sheet"><div class="doc" id="doc"></div></div></div><button class="btn pri" id="pdf3" type="button">Download PDF</button></section>
 </div>
 <p class="note">“Download PDF” saves the invoice as a PDF file (A4).</p>
 <script>
@@ -189,6 +193,7 @@ const CHASSIS={
 const PT_REM=["Parts will be shipped by {carrier}.","This quotation is for maintenance use only, not for resale.","Full (100%) payment is required no later than 7 days before shipment.","Please provide the serial number and QR code of the equipment."];
 const CARR={"DHL or FEDEX":"DHL or FedEx","DHL":"DHL","FEDEX":"FedEx","EMS":"EMS"},carr=c=>CARR[c]||c;
 const title=t=>String(t||"").toLowerCase().replace(/\b([a-z])/g,m=>m.toUpperCase());
+const NARROW=()=>matchMedia("(max-width:900px)").matches;
 const iso=d=>d.toISOString().slice(0,10),addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
 const S={mode:"eq",step:0,
  doc:{font:"serif",no:"",rev:0,date:iso(new Date()),sales:2,sign:true,orig:true,wm:true},
@@ -325,7 +330,7 @@ function finalStep(){return`<h2>Number & issue</h2><div class="row">${inp("doc.n
  ${cb("doc.sign","Signature & company seal")}${cb("doc.orig","ORIGINAL stamp")}${cb("doc.wm","Watermark (logo in background)")}${lastNo()?`<p class="hint">Last used number: <b>${esc(lastNo())}</b>${!String(S.doc.no).replace(/\D/g,"")&&nextNo()?` <button class="btn sm" id="useNext" type="button">Use ${nextNo()}</button>`:""}</p>`:""}<p class="hint">Ref No: <b id="refb">${esc(refNo())}</b> — the prefix and year are added automatically; enter the last 3 digits from your log.</p>
  <div class="sum"><span>Total</span><span>${fmt(S.mode==="eq"?eqTotal():ptTotal())} USD</span></div>
  <p class="hint">Check the preview and press “Download PDF”.</p>
- <button class="btn dark" id="pdf2" style="width:100%">Download PDF</button>`}
+ <button class="btn dark" id="pdf2" style="width:100%">${NARROW()?"Check PDF":"Download PDF"}</button>`}
 /* ---------- render + events ---------- */
 function renderWiz(){const st=STEPS[S.mode];S.step=Math.min(S.step,st.length-1);
  $("#wiz").innerHTML=`<div class="steps">${st.map(([n],i)=>`<button data-step="${i}" class="${i===S.step?"on":i<S.step?"done":""}">${i+1}. ${n}</button>`).join("")}</div>${st[S.step][1]()}
@@ -354,11 +359,11 @@ $("#wiz").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!
  else if(b.dataset.del!=null){S.pt.items.splice(+b.dataset.del,1);renderWiz();renderDoc()}
  else if(b.id==="custSave"){const c=S.cust;if(!c.name.trim())return;const id=c.id||("c"+Date.now().toString(36));const rec={...c,id};const next=CUST.filter(x=>x.id!==id).concat(rec);
   b.disabled=true;api("/api/inv/cust",{method:"PUT",body:JSON.stringify({cust:next})}).then(r=>{CUST=r.cust;S.cust=rec;b.textContent="Saved ✓";setTimeout(renderWiz,900)}).catch(()=>{b.disabled=false;b.textContent="Not saved — retry"})}
- else if(b.id==="pdf2")doPrint()});
+ else if(b.id==="pdf2"){if(NARROW())$(".pv").scrollIntoView({behavior:"smooth",block:"start"});else doPrint()}});
 $("#mode").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;S.mode=b.dataset.m;S.step=0;
  document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x===b));renderWiz();renderDoc()});
 async function doPrint(){if(!String(S.doc.no).replace(/\D/g,"")){S.step=STEPS[S.mode].length-1;renderWiz();const f=document.querySelector('[data-k="doc.no"]');f.style.borderColor="#e0261b";f.focus();return}
- const btns=[$("#pdf"),$("#pdf2")].filter(Boolean),txt=btns.map(b=>b.textContent);btns.forEach(b=>{b.disabled=true;b.textContent="Creating PDF…"});
+ const btns=[$("#pdf"),$("#pdf2"),$("#pdf3")].filter(Boolean),txt=btns.map(b=>b.textContent);btns.forEach(b=>{b.disabled=true;b.textContent="Creating PDF…"});
  try{if(!await saveInv("issued"))return;await makePdf(refNo().replace(/\//g,"_")+(S.mode==="eq"?"_"+S.eq.model.replace(/\s/g,""):"_parts")+".pdf")}
  catch(e){alertBar("Could not create the PDF — check the connection and try again.")}
  finally{btns.forEach((b,k)=>{b.disabled=false;b.textContent=txt[k]})}}
@@ -401,7 +406,7 @@ async function makePdf(name){await libs();if(document.fonts)await document.fonts
   pdf.setProperties({title:refNo(),author:"DONGHAE MACHINERY & AVIATION CO., LTD"});
   pdf.save(name)}
  finally{box.remove()}}
-$("#pdf").addEventListener("click",doPrint);
+$("#pdf").addEventListener("click",doPrint);$("#pdf3").addEventListener("click",doPrint);
 addEventListener("resize",fit);
 renderWiz();renderDoc();
 
