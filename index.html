@@ -141,7 +141,7 @@ ol.steps,ul.ck{margin:0;padding-left:22px}ol.steps li,ul.ck li{margin:4px 0}
 @media(max-width:600px){.ct{font-size:13px}.ct th,.ct td{min-width:124px;padding:7px 8px}.ct tbody th{min-width:92px;max-width:92px}}
 @media(max-width:860px){.sp-grid{grid-template-columns:minmax(0,1fr)}.sp-figs{position:static}}
 @media(max-width:600px){.st tr{display:grid}.st th{width:auto;border-bottom:0;padding-bottom:0;background:none;font-size:13px}.st td{padding-top:2px}.tile b{font-size:20px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-header .topnav{display:flex;justify-content:flex-start;gap:4px;padding-block:0;overflow-x:auto;scrollbar-width:none}
+header .topnav{display:flex;flex-wrap:nowrap!important;justify-content:flex-start;gap:4px;padding-block:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 header .topnav::-webkit-scrollbar{display:none}
 .topnav button{flex:none}
 .topnav button{height:46px;padding:0 16px;border:0;background:none;color:#ffffffb3;font-weight:600;font-size:16px;cursor:pointer;border-bottom:3px solid transparent}
@@ -356,6 +356,7 @@ label.pt-up[hidden]{display:none}
 .invoice[hidden]{display:none}
 #invf{display:block;width:100%;height:calc(100vh - var(--invtop,150px));height:calc(100dvh - var(--invtop,150px));border:0;background:#f2f3f5}
 body.inv-on footer,body.inv-on .foot,body.inv-on #crumbs{display:none}
+@media(max-width:700px){.topnav button{padding:0 12px;font-size:15px}}
 .invoice{margin:0!important}
 </style>
 </head>
@@ -1422,6 +1423,7 @@ function render(){document.documentElement.lang=L;
   renderCrumbs();
   const showM=!!(ser&&mod);$("#pick").hidden=showM;$("#mtabs").hidden=true;
   document.querySelectorAll("#topnav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sec===view));
+  {const ab=document.querySelector(`#topnav button[data-sec="${view}"]`);if(ab&&ab.scrollIntoView)ab.scrollIntoView({block:"nearest",inline:"nearest"})}
   const dg=view==="diag",po=view==="orders",iv=view==="invoice";$("#diag").hidden=!dg;$("#orders").hidden=!po;$("#invoice").hidden=!iv;
   if(iv){const f=$("#invf");if(!f.src)f.src=f.dataset.src;requestAnimationFrame(sizeInv)}
   document.body.classList.toggle("inv-on",iv);

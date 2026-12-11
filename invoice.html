@@ -134,6 +134,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid #111;outline-offset:-1
 body.embed .top{padding:10px 16px}body.embed .top h1{font-size:16px}body.embed .top .tag{display:none}
 @media print{.lockv{display:none!important}}
 .pdfbox{position:fixed;left:-10000px;top:0;width:186mm;background:transparent}.pdfbox .sg td{border-top:1px solid #000!important}
+
+/* phones: one compact bar, and 16px fields so the browser never zooms in when a field is tapped */
+@media(max-width:900px){
+ input,select,textarea,.items input,.items select{font-size:16px}
+ body.embed .top{padding:8px 12px;gap:8px;flex-wrap:nowrap}
+ body.embed .top h1{display:none}
+ .seg button{padding:6px 12px;font-size:13px}
+ .me{padding:5px 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48vw}
+ .pvbar .btn{padding:8px 11px;font-size:13px}
+}
 </style></head>
 <body>
 <div class="top"><h1>Invoice</h1><span class="tag">Donghae Overseas Sales Team</span><button class="me" id="meBtn" title="Change user"></button>
