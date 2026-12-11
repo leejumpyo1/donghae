@@ -207,7 +207,7 @@ const pad=n=>String(n).padStart(2,"0");
 const M=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 const dTxt=s=>{if(!s)return"";const[y,m,d]=s.split("-");return`${M[+m-1]} ${pad(+d)}, ${y}`};
 const get=p=>p.split(".").reduce((o,k)=>o[k],S),set=(p,v)=>{const k=p.split("."),l=k.pop();k.reduce((o,x)=>o[x],S)[l]=v};
-const refNo=()=>`OSA/E-PI-${String(new Date(S.doc.date).getFullYear()).slice(1)}${String(S.doc.no||"").replace(/\D/g,"")?String(S.doc.no).replace(/\D/g,"").padStart(3,"0"):"___"}${+S.doc.rev?"R"+S.doc.rev:""}`;
+const refNo=()=>`OSA/E-PI-${String(new Date(S.doc.date).getFullYear()).slice(1)}${String(S.doc.no||"").replace(/\D/g,"")?String(S.doc.no).replace(/\D/g,"").padStart(3,"0"):"___"}`;
 const payTxt=p=>p==="tt"?"T/T":p==="lc"?"irrevocable L/C at sight":"T/T or irrevocable L/C at sight";
 
 /* ---------- totals ---------- */
@@ -321,7 +321,7 @@ const STEPS={
   ["Issue",finalStep]]};
 function nextNo(){const m=String(lastNo()).match(/(\d{3})(?:R\d+)?$/);return m?String(+m[1]+1).padStart(3,"0"):""}
 function lastNo(){const r=HIST.filter(x=>x.status==="issued").sort((a,b)=>b.updated-a.updated)[0];return r?r.ref:""}
-function finalStep(){return`<h2>Number & issue</h2><div class="row3">${inp("doc.no","No. (3 digits)","text",`inputmode="numeric" maxlength="3" placeholder="${nextNo()||"___"}"`)}${inp("doc.rev","Revision (R)","number",'min="0"')}${inp("doc.date","Date","date")}</div>
+function finalStep(){return`<h2>Number & issue</h2><div class="row">${inp("doc.no","No. (3 digits)","text",`inputmode="numeric" maxlength="3" placeholder="${nextNo()||"___"}"`)}${inp("doc.date","Date","date")}</div>
  ${cb("doc.sign","Signature & company seal")}${cb("doc.orig","ORIGINAL stamp")}${cb("doc.wm","Watermark (logo in background)")}${lastNo()?`<p class="hint">Last used number: <b>${esc(lastNo())}</b>${!String(S.doc.no).replace(/\D/g,"")&&nextNo()?` <button class="btn sm" id="useNext" type="button">Use ${nextNo()}</button>`:""}</p>`:""}<p class="hint">Ref No: <b id="refb">${esc(refNo())}</b> — the prefix and year are added automatically; enter the last 3 digits from your log.</p>
  <div class="sum"><span>Total</span><span>${fmt(S.mode==="eq"?eqTotal():ptTotal())} USD</span></div>
  <p class="hint">Check the preview and press “Download PDF”.</p>
