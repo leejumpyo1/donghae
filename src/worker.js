@@ -51,6 +51,47 @@ export default {
 
     if (url.pathname === "/api/orders" && req.method === "GET") return J({ orders: await readAll(env) });
 
+    // Bulk import from the 물품청구 export parsed in the browser: new vouchers are added,
+    // existing ones only gain ticks (never lose them). Returns counts.
+    if (url.pathname === "/api/import" && req.method === "POST") {
+      const txt = await req.text();
+      if (txt.length > 2000000) return J({ error: "too_large" }, 413);
+      let body; try { body = JSON.parse(txt) } catch { return J({ error: "bad_json" }, 400) }
+      const list = Array.isArray(body && body.orders) ? body.orders : null;
+      if (!list) return J({ error: "bad_import" }, 400);
+      const inbox = (INBOX && INBOX.orders) || [];
+      const index = (await env.ORDERS.get("index", "json")) || { ids: [] };
+      let added = 0, updated = 0, skipped = 0, indexChanged = false;
+      for (const inc of list) {
+        if (!inc || !ID.test(String(inc.id || "")) || !Array.isArray(inc.items)) { skipped++; continue; }
+        const id = inc.id, st = await env.ORDERS.get("o:" + id, "json"), ib = inbox.find(o => o.id === id);
+        if (st && st.deleted) { skipped++; continue; }
+        let base = st;
+        if (!base && ib) base = { ...ib, items: (ib.items || []).map(it => ({ pn: it.pn || "", name: it.name || "", spec: it.spec || "", qty: it.qty || "", dept: it.dept || "", a: !!it.a, p: !!it.p, s: !!it.s, loc: it.loc || "", locN: "" })) };
+        if (!base) {
+          const o = { ...inc }; delete o.id; o.rev = 1; o.updated = Date.now();
+          o.items = inc.items.map(it => ({ pn: String(it.pn || ""), name: String(it.name || ""), spec: String(it.spec || ""), qty: String(it.qty || ""), dept: String(it.dept || ""), a: !!it.a, p: !!it.p, s: !!it.s, loc: "", locN: "" }));
+          await env.ORDERS.put("o:" + id, JSON.stringify(o));
+          if (!ib && !index.ids.includes(id)) { index.ids.push(id); indexChanged = true; }
+          added++; continue;
+        }
+        let changed = !st; const used = new Set();
+        for (const it of inc.items) {
+          const j = base.items.findIndex((x, n) => !used.has(n) && x.pn === String(it.pn || ""));
+          if (j < 0) continue; used.add(j);
+          const b = base.items[j];
+          for (const f of ["a", "p", "s"]) if (it[f] && !b[f]) { b[f] = true; changed = true; }
+        }
+        if (changed) {
+          delete base.id; base.rev = Math.max(base.rev || 1, (ib && ib.rev) || 1); base.updated = Date.now();
+          await env.ORDERS.put("o:" + id, JSON.stringify(base));
+          updated++;
+        }
+      }
+      if (indexChanged) await env.ORDERS.put("index", JSON.stringify(index));
+      return J({ ok: true, added, updated, skipped });
+    }
+
     const m = url.pathname.match(/^\/api\/orders\/([^/]+)$/);
     if (m && ID.test(m[1])) {
       const id = m[1];

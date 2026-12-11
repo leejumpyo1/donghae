@@ -337,6 +337,17 @@ table.pt.nar{table-layout:fixed;width:100%}
 #orders .po-chips .po-chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 #orders .pt-views .po-chip{height:40px;padding:0 14px;font-size:14px;border-radius:20px}
 @media(max-width:699px){#orders .pt-views .po-chip{height:36px;padding:0 13px;font-size:13px;border-radius:18px}}
+
+/* Orders — import */
+label.pt-up{display:inline-flex;align-items:center;cursor:pointer}
+label.pt-up[hidden]{display:none}
+.po-modal .bx.up{max-width:460px;max-height:85vh;overflow:auto}
+.po-modal .bx.up h3{margin:0 0 10px;font-size:18px}
+.po-modal .bx.up p{margin:6px 0}.po-modal .bx.up .mut{font-size:13px;color:var(--mute)}
+.po-modal .bx.up ul{margin:4px 0 10px;padding-left:18px;font-size:13px}.po-modal .bx.up .by{color:var(--mute)}
+.po-modal .bx.up .chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:12px 0}
+.po-modal .bx.up .chk input{width:18px;height:18px;margin-top:2px}
+@media(max-width:699px){.po-hb .po-btn{height:36px;padding:0 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -382,7 +393,7 @@ table.pt.nar{table-layout:fixed;width:100%}
  <section class="card" style="margin-top:20px"><h2 data-t="safeT" style="font-size:22px;margin:0 0 8px"></h2><div class="scroll" id="safe"></div></section>
 </section>
 <section class="wrap orders" id="orders" hidden>
- <div class="po-head"><h1 data-pt="title"></h1><div class="po-hb"><button class="po-btn pt-print" id="po-print" data-pt="print"></button><button class="po-btn" id="po-ref" data-pt="refresh"></button></div></div>
+ <div class="po-head"><h1 data-pt="title"></h1><div class="po-hb"><label class="po-btn pri pt-up" id="po-uplab"><span data-pt="upload"></span><input type="file" id="po-file" accept=".xlsx,.xls" hidden></label><button class="po-btn pt-print" id="po-print" data-pt="print"></button><button class="po-btn" id="po-ref" data-pt="refresh"></button></div></div>
  <div class="pt-views" id="po-views" hidden><button class="po-chip" data-view="table" data-pt="vTable"></button><button class="po-chip" data-view="stats" data-pt="vStats"></button></div>
  <div id="po-lock" hidden>
   <form class="po-lock" id="po-pinf" novalidate><label for="po-pin" data-pt="pinL"></label><div class="po-row"><input id="po-pin" type="password" inputmode="numeric" autocomplete="current-password"><button class="po-btn pri" type="submit" data-pt="enter"></button></div><p class="po-msg" id="po-pmsg" role="status"></p></form>
@@ -633,7 +644,7 @@ build();window.DIAG={render:l=>{if(l!==L||!done){done=true;lang(l)}}};let done=f
 {
 /* Orders tab — parts-order checklist as a spreadsheet-style table. Data via the Worker API (/api/orders), PIN kept on this device. */
 const PT={
- en:{title:"Parts orders",refresh:"Refresh",print:"Print",vTable:"Table",vStats:"Statistics",stTitle:"Statistics",stPeriod:"Period",stAll:"All time",st3:"Last 3 months",st6:"Last 6 months",st12:"Last 12 months",sVou:"Vouchers",sLines:"Part lines",sQty:"Pieces",sParts:"Different parts",topParts:"Most ordered parts",topNote:"Ranked by how many vouchers asked for the part; pieces = total quantity.",cVou:"Vouchers",cQty:"Pcs",byCountry:"By country",byMonth:"Vouchers per month",byDept:"By department (where to pick up)",byBy:"By requester",noCountry:"Not stated",printNote:"Printed",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: voucher, part no., name, PO…",
+ en:{title:"Parts orders",refresh:"Refresh",upload:"Upload export",upReading:"Reading the file…",upBad:"This doesn't look like the 물품청구 export (column {c} not found).",upNone:"No vouchers found in the file.",upTitle:"Import from export",upNew:"New vouchers",upUpd:"Vouchers with new 수령완료 statuses",upSame:"Already up to date",upCanc:"Cancelled lines skipped",upNoC:"No country found in the comment",upShipped:"Mark the new vouchers as already shipped (old requests)",upGo:"Add",upCancel:"Cancel",upDone:"Imported: {a} new, {u} updated.",upErr:"Import failed — check the connection.",upNothing:"Nothing new in this file.",print:"Print",vTable:"Table",vStats:"Statistics",stTitle:"Statistics",stPeriod:"Period",stAll:"All time",st3:"Last 3 months",st6:"Last 6 months",st12:"Last 12 months",sVou:"Vouchers",sLines:"Part lines",sQty:"Pieces",sParts:"Different parts",topParts:"Most ordered parts",topNote:"Ranked by how many vouchers asked for the part; pieces = total quantity.",cVou:"Vouchers",cQty:"Pcs",byCountry:"By country",byMonth:"Vouchers per month",byDept:"By department (where to pick up)",byBy:"By requester",noCountry:"Not stated",printNote:"Printed",pinL:"Enter PIN",enter:"Open",logout:"Log out on this device",q:"Search: voucher, part no., name, PO…",
   fOpen:"In progress",fWait:"Waiting for parts",fPack:"Pack / ship",fDone:"Shipped",fAll:"All",showD:"Show specs",hideD:"Hide specs",
   hV:"Voucher",hNo:"No",hPn:"Part no.",hName:"Part name",hPnName:"Part no. / name",hQty:"Qty",hDept:"Dept.",hLoc:"Loc.",hA:"Arrived",hP:"Packed",hS:"Shipped",hAs:"Arr",hPs:"Pack",hSs:"Ship",
   items:"items",one:"1 voucher",many:n=>n+" vouchers — several on one day",waitN:"Waiting",waitOf:"",shipN:"All arrived · to ship",
@@ -644,7 +655,7 @@ const PT={
   loading:"Loading…",wrong:"Wrong PIN.",net:"Can't reach the server — check the connection and press Refresh.",notcfg:"Storage is not set up on the server yet.",
   saveErr:"Not saved — check the connection.",needNo:"Enter the voucher number.",added:"Order added",
   wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},
- ko:{title:"부품 주문",refresh:"새로고침",print:"인쇄",vTable:"표",vStats:"통계",stTitle:"통계",stPeriod:"기간",stAll:"전체 기간",st3:"최근 3개월",st6:"최근 6개월",st12:"최근 12개월",sVou:"전표",sLines:"품목 건수",sQty:"수량 합계",sParts:"품목 종류",topParts:"자주 청구된 부품",topNote:"청구된 전표 수 기준 순위, 수량 = 총 신청수량.",cVou:"전표",cQty:"수량",byCountry:"국가별",byMonth:"월별 전표",byDept:"담당 부서별",byBy:"작성자별",noCountry:"미기재",printNote:"인쇄",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 전표, 품목코드, 품목명, PO…",
+ ko:{title:"부품 주문",refresh:"새로고침",upload:"엑셀 업로드",upReading:"파일 읽는 중…",upBad:"물품청구 엑셀 형식이 아닙니다 ({c} 열 없음).",upNone:"파일에 전표가 없습니다.",upTitle:"엑셀 가져오기",upNew:"새 전표",upUpd:"수령완료 상태가 바뀐 전표",upSame:"변경 없음",upCanc:"취소 행 제외",upNoC:"코멘트에서 국가를 찾지 못함",upShipped:"새 전표를 발송 완료로 표시 (지난 요청)",upGo:"추가",upCancel:"취소",upDone:"가져오기 완료: 새 전표 {a}, 업데이트 {u}.",upErr:"가져오기 실패 — 연결을 확인하세요.",upNothing:"새로운 내용이 없습니다.",print:"인쇄",vTable:"표",vStats:"통계",stTitle:"통계",stPeriod:"기간",stAll:"전체 기간",st3:"최근 3개월",st6:"최근 6개월",st12:"최근 12개월",sVou:"전표",sLines:"품목 건수",sQty:"수량 합계",sParts:"품목 종류",topParts:"자주 청구된 부품",topNote:"청구된 전표 수 기준 순위, 수량 = 총 신청수량.",cVou:"전표",cQty:"수량",byCountry:"국가별",byMonth:"월별 전표",byDept:"담당 부서별",byBy:"작성자별",noCountry:"미기재",printNote:"인쇄",pinL:"PIN 입력",enter:"열기",logout:"이 기기에서 로그아웃",q:"검색: 전표, 품목코드, 품목명, PO…",
   fOpen:"진행 중",fWait:"입고 대기",fPack:"포장·발송",fDone:"발송 완료",fAll:"전체",showD:"규격 보기",hideD:"규격 숨기기",
   hV:"전표일자-번호",hNo:"No",hPn:"품목코드",hName:"품목명",hPnName:"품목코드 / 품목명",hQty:"수량",hDept:"담당 부서",hLoc:"위치",hA:"입고",hP:"포장",hS:"발송",hAs:"입고",hPs:"포장",hSs:"발송",
   items:"품목",one:"1건",many:n=>n+"건 — 같은 날 여러 전표",waitN:"입고 대기",waitOf:"",shipN:"입고 완료 · 발송 대기",
@@ -708,7 +719,7 @@ function renderList(){NARROW=printing?false:innerWidth<700;const q=$("#po-q").va
  const cg=NARROW?`<colgroup><col><col style="width:30px"><col style="width:34px"><col style="width:34px"><col style="width:34px"></colgroup>`:"";
  $("#po-list").innerHTML=`<div class="pt-scroll"><table class="pt${NARROW?" nar":""}">${cg}<thead>${head()}</thead>${h}</table></div>`}
 function texts(){document.querySelectorAll("#orders [data-pt]").forEach(e=>e.textContent=t[e.dataset.pt]);$("#po-q").placeholder=t.q}
-function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;$("#po-views").hidden=locked;$("#po-print").hidden=locked;if(!locked){chips();if(typeof setView==="function")setView(view);else renderList()}}
+function draw(){texts();const locked=!pin;$("#po-lock").hidden=!locked;$("#po-app").hidden=locked;$("#po-views").hidden=locked;$("#po-print").hidden=locked;$("#po-uplab").hidden=locked;if(!locked){chips();if(typeof setView==="function")setView(view);else renderList()}}
 const status=m=>{$("#po-status").textContent=m||""};
 
 async function load(){if(!pin||busy)return;busy=true;status(t.loading);
@@ -779,6 +790,50 @@ root.addEventListener("click",e=>{const vb=e.target.closest("[data-view]");if(vb
  if(e.target.closest("#po-print")){if(view==="table"){NARROW=false;renderList()}window.print()}});
 addEventListener("beforeprint",()=>{if(!root.hidden&&view==="table"){NARROW=false;renderList()}});
 addEventListener("afterprint",()=>{if(!root.hidden&&view==="table")renderList()});
+/* ---- import the 물품청구 export directly in the browser ---- */
+const CWORDS=[["뉴칼레도니아","NC"],["뉴질랜드","NZ"],["사우디","SA"],["중국","CN"],["인도네시아","ID"],["필리핀","PH"],["태국","TH"],["호주","AU"],["베트남","VN"],["방글라데시","BD"],["캄보디아","KH"],["스리랑카","LK"],["러시아","RU"],["아르메니아","AM"],["몽골","MN"],["카자흐스탄","KZ"],["말레이시아","MY"],["코스타리카","CR"],["리비아","LY"],["WONDER 21","LY"]];
+function metaOf(c){const country=(CWORDS.find(([w])=>c.includes(w))||[])[1]||"";
+ const refs=[];for(const m of c.matchAll(/\b(PO|PI)\s*-?\s*(\d+(?:-\d+)?)/g)){const r=m[1]+"-"+m[2];if(!refs.includes(r))refs.push(r)}
+ const sh=[];if(/장비\s*적입/.test(c))sh.push("equip");if(/DHL|FEDEX/i.test(c))sh.push("dhl");if(c.includes("특송"))sh.push("express");if(c.includes("항공")||c.includes("항송"))sh.push("air");
+ return{country,ref:refs.join(", "),ship:sh,urgent:c.includes("긴급")}}
+let XLSXP=null;function loadXlsx(){return XLSXP||(XLSXP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="vendor/xlsx.full.min.js";sc.onload=()=>res(window.XLSX);sc.onerror=()=>{XLSXP=null;rej(new Error("xlsx"))};document.head.append(sc)}))}
+async function parseExport(file){const X=await loadXlsx();const wb=X.read(await file.arrayBuffer(),{type:"array"});const ws=wb.Sheets[wb.SheetNames[0]];
+ const rows=X.utils.sheet_to_json(ws,{header:1,raw:false,defval:""});
+ const hi=rows.findIndex(r=>r.some(v=>String(v).trim()==="전표일자-번호"));if(hi<0)throw{code:"bad",c:"전표일자-번호"};
+ const H=rows[hi].map(v=>String(v).trim()),col=n=>{const i=H.indexOf(n);if(i<0)throw{code:"bad",c:n};return i};
+ const C={v:col("전표일자-번호"),by:col("작성자"),pn:col("청구할 품목코드"),name:col("청구할 품목명"),spec:H.indexOf("규격명"),qty:col("신청수량"),dept:H.indexOf("담당 부서명"),st:col("진행상태"),com:H.indexOf("신청자 코멘트")};
+ const g=new Map();let canc=0;
+ for(const r of rows.slice(hi+1)){const v=String(r[C.v]||"").trim();if(!/^\d{4}\/\d{2}\/\d{2}-\d+$/.test(v)||!String(r[C.pn]||"").trim())continue;
+  const st=String(r[C.st]||"").trim();if(st==="취소"){canc++;continue}
+  if(!g.has(v)){const com=C.com>=0?String(r[C.com]||"").trim():"";const[d,n]=v.split("-");
+   g.set(v,{id:"v"+d.replace(/\//g,"")+"-"+n,no:v,by:String(r[C.by]||"").trim(),date:d.replace(/\//g,"-"),customer:com.split("\n")[0].trim(),note:com,...metaOf(com),items:[]})}
+  g.get(v).items.push({pn:String(r[C.pn]).trim(),name:String(r[C.name]||"").trim(),spec:C.spec>=0?String(r[C.spec]||"").trim():"",qty:String(r[C.qty]||"").trim(),dept:C.dept>=0?String(r[C.dept]||"").trim():"",a:st==="수령완료",p:false,s:false})}
+ return{list:[...g.values()],canc}}
+function importDialog(res){const all=res.list,nw=[],up=[];let same=0;
+ for(const o of all){const ex=orders[o.id];if(!ex){nw.push(o);continue}
+  const used=new Set();let gain=false;for(const it of o.items){const j=(ex.items||[]).findIndex((x,n)=>!used.has(n)&&x.pn===it.pn);if(j<0)continue;used.add(j);if(it.a&&!ex.items[j].a)gain=true}
+  gain?up.push(o):same++}
+ const noC=nw.filter(o=>o.note&&!o.country);
+ const m=document.createElement("div");m.className="po-modal";
+ const li=a=>a.slice(0,12).map(o=>`<li>${esc(o.no)} <span class="by">${esc(o.customer||"")}</span></li>`).join("")+(a.length>12?`<li>… +${a.length-12}</li>`:"");
+ m.innerHTML=`<div class="bx up" role="dialog" aria-modal="true"><h3>${esc(t.upTitle)}</h3>
+  <p><b>${nw.length}</b> ${esc(t.upNew)}</p>${nw.length?`<ul>${li(nw)}</ul>`:""}
+  <p><b>${up.length}</b> ${esc(t.upUpd)}</p><p class="mut">${esc(t.upSame)}: ${same} · ${esc(t.upCanc)}: ${res.canc}</p>
+  ${noC.length?`<p class="mut">${esc(t.upNoC)}: ${noC.map(o=>esc(o.no)).join(", ")}</p>`:""}
+  ${nw.length?`<label class="chk"><input type="checkbox" id="po-upship"> ${esc(t.upShipped)}</label>`:""}
+  <div class="acts"><button class="po-btn" data-x="0">${esc(t.upCancel)}</button>${nw.length||up.length?`<button class="po-btn pri" data-x="1">${esc(t.upGo)}</button>`:""}</div></div>`;
+ if(!nw.length&&!up.length)m.querySelector("h3").insertAdjacentHTML("afterend",`<p>${esc(t.upNothing)}</p>`);
+ m.addEventListener("click",async ev=>{const b=ev.target.closest("[data-x]");if(!b&&ev.target!==m)return;
+  const shipAll=!!(m.querySelector("#po-upship")||{}).checked;m.remove();if(!b||b.dataset.x!=="1")return;
+  if(shipAll)nw.forEach(o=>o.items.forEach(i=>{i.a=i.p=i.s=true}));
+  status(t.loading);
+  try{const r=await api("/api/import",{method:"POST",body:JSON.stringify({orders:[...nw,...up]})});status(t.upDone.replace("{a}",r.added).replace("{u}",r.updated));busy=false;await load();status(t.upDone.replace("{a}",r.added).replace("{u}",r.updated))}
+  catch(e){status(e.code==="pin"?t.wrong:t.upErr)}});
+ document.body.append(m);(m.querySelector('[data-x="1"]')||m.querySelector('[data-x="0"]')).focus()}
+$("#po-file").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+ status(t.upReading);
+ try{const res=await parseExport(f);status("");if(!res.list.length){status(t.upNone);return}importDialog(res)}
+ catch(err){status(err&&err.code==="bad"?t.upBad.replace("{c}",err.c):t.upErr)}});
 let first=true;
 window.ORD={render(l){L=l==="ko"?"ko":"en";t=PT[L];draw();if(first||!loaded){first=false;load()}}};
 }
