@@ -1,6 +1,7 @@
 // Donghae site Worker: serves the static guide and a small PIN-protected API for the parts-order checklist.
 // Orders that Claude adds live in src/orders.json (bundled, never served as a file); the warehouse ticks live in KV.
 import INBOX from "./orders.json";
+import { handleInvoice } from "./invoice.js";
 
 const J = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -46,6 +47,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(req);
+    if (url.pathname === "/api/inv" || url.pathname.startsWith("/api/inv/")) return handleInvoice(req, env, url);
     if (!env.ORDERS || !env.ORDERS_PIN) return J({ error: "not_configured", kv: !!env.ORDERS, pin: !!env.ORDERS_PIN, vars: Object.keys(env).filter(k => k !== "ASSETS") }, 503);
     if (!pinOk(req, env)) { await new Promise(r => setTimeout(r, 400)); return J({ error: "pin" }, 401); }
 
